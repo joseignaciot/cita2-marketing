@@ -129,7 +129,7 @@
       "priceYearlyKey": "addon_whatsapp.yearly",
       "price": 28,
       "yearly": 280,
-      "description": "WhatsApp Business API y bandeja de conversaciones para hablar con tus clientes por WhatsApp.",
+      "description": "WhatsApp Business API y bandeja de conversaciones para hablar con tus clientes por WhatsApp. Las tarifas por mensaje de Meta van aparte y se pagan directamente a Meta.",
       "highlights": [
         "WhatsApp Business API",
         "Bandeja de conversaciones",
@@ -178,7 +178,7 @@
     },
     {
       "question": "¿Hay algún coste oculto?",
-      "answer": "No. El precio que ves es lo que pagas. Sin comisiones por reserva, sin límites de citas, sin cargos extra por usuarios."
+      "answer": "No. El precio que ves es lo que pagas. Sin comisiones por reserva, sin límites de citas, sin cargos extra por usuarios. Si activas el módulo de WhatsApp, las tarifas por mensaje de Meta van aparte y se pagan directamente a Meta."
     },
     {
       "question": "¿Puedo cancelar cuando quiera?",
