@@ -29,6 +29,9 @@ const featureCategories = [
       { name: 'Bloqueos y vacaciones', desc: 'Bloquea días enteros, horas específicas o marca vacaciones fácilmente.' },
       { name: 'Duraciones personalizables', desc: 'Cada servicio con su duración exacta. El calendario se ajusta automáticamente.' },
       { name: 'Buffer entre citas', desc: 'Añade tiempo de descanso automático entre servicios.' },
+      { name: 'Categorías y orden de servicios', desc: 'Agrupa tus servicios por categoría y decide en qué orden los ven tus clientes en el motor de reservas.' },
+      { name: 'Selector de profesional', desc: 'Tus clientes pueden elegir con quién reservar. Si prefieres asignarlo tú, puedes ocultar el selector.' },
+      { name: 'Ausencias que liberan la hora', desc: 'Al marcar un no presentado, la hora del profesional queda libre para otra reserva.' },
     ]
   },
   {
@@ -49,7 +52,7 @@ const featureCategories = [
     features: [
       { name: 'Recordatorios email', desc: 'Emails automáticos 24h antes de la cita. Reducen ausencias un 40%. Incluido en el plan base.' },
       { name: 'Recordatorios SMS', desc: 'SMS de última hora (2h antes) para maximizar asistencia. Módulo opcional, +<span data-price-key="addon_sms.monthly">15</span>€/mes.' },
-      { name: 'WhatsApp Business', desc: 'Confirmaciones y recordatorios por WhatsApp. 90% tasa de apertura. Módulo opcional, +<span data-price-key="addon_whatsapp.monthly">28</span>€/mes.' },
+      { name: 'WhatsApp Business', desc: 'Confirmaciones, recordatorios y avisos de cancelación por WhatsApp, con un botón que lleva al enlace de tu reserva. Reintenta los avisos que Meta rechaza y muestra su estado de entrega. Módulo opcional, +<span data-price-key="addon_whatsapp.monthly">28</span>€/mes; las tarifas por mensaje de Meta van aparte.' },
       { name: 'Confirmaciones automáticas', desc: 'El cliente recibe un email de confirmación inmediatamente al reservar.' },
       { name: 'Mensajes personalizables', desc: 'Adapta el tono y contenido de todos los mensajes a tu marca.' },
       { name: 'Follow-ups post-cita', desc: 'Envía agradecimientos y solicita reseñas automáticamente.' },
@@ -59,12 +62,14 @@ const featureCategories = [
     title: 'Pagos y Facturación',
     icon: 'credit',
     features: [
-      { name: 'Pagos online con Stripe y Redsys', desc: 'Cobra al reservar con tarjeta. Módulo opcional de Cobros Online, +<span data-price-key="addon_payments.monthly">18</span>€/mes.' },
-      { name: 'Depósitos configurables', desc: 'Pide señal para reservas grandes o especiales. Requiere el módulo de Cobros Online.' },
+      { name: 'Pagos online con Stripe y Redsys', desc: 'Cobra al reservar con tarjeta. En Redsys puedes comprobar tu configuración con un botón «Probar configuración» y recibes un error claro si la clave no es correcta. Módulo opcional de Cobros Online, +<span data-price-key="addon_payments.monthly">18</span>€/mes.' },
+      { name: 'Depósitos configurables', desc: 'Pide señal para reservas grandes o especiales y explica a tu cliente por qué pides anticipo o garantía. Requiere el módulo de Cobros Online.' },
       { name: 'Bonos y paquetes', desc: 'Vende sesiones múltiples. El sistema controla sesiones usadas/pendientes.' },
       { name: 'Gift cards', desc: 'Vende regalos digitales para tu negocio. Perfecto para Navidad.' },
       { name: 'Facturación a tus clientes', desc: 'Emite facturas de tus reservas con PDF en el idioma del cliente y envío por email. La emisión automática es opcional: la activas tú.' },
       { name: 'Control de ingresos', desc: 'Dashboard con ingresos diarios, semanales y mensuales.' },
+      { name: 'Privacidad de importes', desc: 'Bloquea los importes en el panel y destápalos con un PIN, también en el calendario y solo en ese momento.' },
+      { name: 'Precios ocultos al cliente', desc: 'Si lo prefieres, no muestres los precios en tu página pública, en el correo ni en el pago online.' },
     ]
   },
   {

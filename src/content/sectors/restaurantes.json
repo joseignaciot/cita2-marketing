@@ -13,7 +13,7 @@
     {
       "icon": "chart",
       "title": "Plano de sala en vivo",
-      "description": "Mesas libres, ocupadas y reservadas con selector de hora. Decide en segundos si cabe un grupo antes de aceptar la reserva, y siéntalo sin papeleo con el walk-in rápido."
+      "description": "Mesas libres, ocupadas y reservadas con selector de hora. Decide en segundos si cabe un grupo antes de aceptar la reserva, y siéntalo sin papeleo con el walk-in rápido. Fija un margen para las llegadas con retraso: los no presentados liberan mesas y cubiertos."
     },
     {
       "icon": "bell",
@@ -33,7 +33,7 @@
     {
       "icon": "zap",
       "title": "Carta digital con página propia",
-      "description": "Una carta que actualizas al instante y que es tuya, sin comisión por ella."
+      "description": "Una carta que actualizas al instante y que es tuya, sin comisión por ella. Elige entre seis diseños con vista previa."
     }
   ],
   "testimonials": [

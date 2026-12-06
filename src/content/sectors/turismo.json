@@ -8,7 +8,7 @@
     {
       "icon": "credit",
       "title": "Precios por persona, categoría o grupo",
-      "description": "Tarifas por adulto, niño o senior, o precio fijo por grupo, con extras reutilizables entre actividades. El sistema calcula el precio y los extras suben el ticket de cada reserva."
+      "description": "Tarifas por adulto, niño o tarifa reducida con nombres y descripciones propios, o precio fijo por grupo, con extras reutilizables entre actividades. El sistema calcula el precio y los extras suben el ticket de cada reserva."
     },
     {
       "icon": "credit",
@@ -23,7 +23,7 @@
     {
       "icon": "calendar",
       "title": "Calendario con días cerrados por actividad",
-      "description": "Define qué días hay salidas, a qué horas y cuántas plazas, y cierra una sola actividad sin tocar el resto."
+      "description": "Define qué días hay salidas, a qué horas y cuántas plazas, y cierra una sola actividad sin tocar el resto. También puedes vender pases de día válidos todo el día, sin hora fija."
     },
     {
       "icon": "smartphone",
@@ -33,7 +33,7 @@
     {
       "icon": "zap",
       "title": "Widget de reservas para tu web",
-      "description": "Un widget de reservas por actividad que puedes insertar en tu propia web y vender desde ella."
+      "description": "Un widget de reservas por actividad que puedes insertar en tu propia web y vender desde ella. Sube la foto de cada actividad desde el panel, con encuadre 16:9."
     }
   ],
   "testimonials": [
