@@ -1,0 +1,63 @@
+---
+// Aviso de cookies. El consentimiento por defecto (denegado) se fija en el <head> de Layout,
+// antes de cargar gtag; aquí solo se recoge y se cambia la elección.
+---
+<div id="consent-banner" hidden>
+  <section
+    role="dialog"
+    aria-labelledby="consent-title"
+    class="fixed inset-x-0 bottom-0 z-[70] border-t border-gray-200 bg-white p-4 shadow-2xl md:inset-x-auto md:bottom-4 md:left-4 md:max-w-md md:rounded-2xl md:border md:p-5"
+  >
+    <h2 id="consent-title" class="mb-1 text-base font-semibold text-gray-900">Cookies analíticas</h2>
+    <p class="mb-4 text-sm text-gray-600">
+      Usamos Google Analytics para saber qué páginas se visitan. Solo guarda cookies si las aceptas.
+      <a href="/legal/cookies" class="text-blue-600 underline">Política de cookies</a>.
+    </p>
+    <div class="grid grid-cols-2 gap-3">
+      <button type="button" data-consent-choice="denied" class="rounded-lg border border-gray-900 bg-white px-4 py-2 text-sm font-semibold text-gray-900 hover:bg-gray-100">
+        Rechazar
+      </button>
+      <button type="button" data-consent-choice="granted" class="rounded-lg border border-gray-900 bg-white px-4 py-2 text-sm font-semibold text-gray-900 hover:bg-gray-100">
+        Aceptar
+      </button>
+    </div>
+  </section>
+</div>
+
+<script>
+  const KEY = 'cookie-consent';
+  const banner = document.getElementById('consent-banner');
+
+  const readChoice = () => {
+    try { return localStorage.getItem(KEY); } catch { return null; }
+  };
+
+  const deleteAnalyticsCookies = () => {
+    const host = location.hostname.replace(/^www\./, '');
+    document.cookie
+      .split(';')
+      .map((c) => c.split('=')[0].trim())
+      .filter((name) => name === '_ga' || name === '_gid' || name.startsWith('_ga_'))
+      .forEach((name) => {
+        const expired = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
+        document.cookie = expired;
+        document.cookie = `${expired}; domain=.${host}`;
+      });
+  };
+
+  const choose = (choice: string) => {
+    try { localStorage.setItem(KEY, choice); } catch { /* sin almacenamiento, se vuelve a preguntar */ }
+    (window as any).gtag?.('consent', 'update', { analytics_storage: choice });
+    if (choice === 'denied') deleteAnalyticsCookies();
+    if (banner) banner.hidden = true;
+  };
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement;
+    const button = target.closest<HTMLElement>('[data-consent-choice]');
+    if (button) choose(button.dataset.consentChoice!);
+    else if (target.closest('[data-consent-open]') && banner) banner.hidden = false;
+  });
+
+  if (banner && !readChoice()) banner.hidden = false;
+</script>

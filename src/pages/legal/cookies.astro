@@ -5,7 +5,7 @@ import Footer from '../../components/Footer.astro';
 
 const title = "Política de Cookies";
 const description = "Información sobre las cookies que utiliza agendadereservas.com, su finalidad y cómo gestionarlas.";
-const lastUpdated = "1 de abril de 2026";
+const lastUpdated = "9 de diciembre de 2026";
 ---
 
 <Layout title={`${title} - Agenda de Reservas`} description={description} noindex={true}>
@@ -39,7 +39,7 @@ const lastUpdated = "1 de abril de 2026";
         <table>
           <thead><tr><th>Cookie</th><th>Proveedor</th><th>Finalidad</th><th>Duración</th></tr></thead>
           <tbody>
-            <tr><td>_ga, _gid</td><td>Google Analytics</td><td>Análisis de visitas y comportamiento</td><td>2 años / 24h</td></tr>
+            <tr><td>_ga, _ga_*</td><td>Google Analytics</td><td>Análisis de visitas y comportamiento. Solo si las aceptas</td><td>2 años</td></tr>
             <tr><td>_gtm_*</td><td>Google Tag Manager</td><td>Gestión de etiquetas de análisis</td><td>Sesión</td></tr>
           </tbody>
         </table>
@@ -51,6 +51,9 @@ const lastUpdated = "1 de abril de 2026";
             <tr><td>_fbp</td><td>Meta (Facebook)</td><td>Seguimiento de conversiones publicitarias</td><td>90 días</td></tr>
           </tbody>
         </table>
+        <h2>Cambiar tu elección</h2>
+        <p>Puedes aceptar o rechazar las cookies analíticas en cualquier momento. Guardamos tu elección en el almacenamiento local de tu navegador.</p>
+        <p><button type="button" data-consent-open class="rounded-lg border border-gray-900 px-4 py-2 text-sm font-semibold text-gray-900 hover:bg-gray-100">Cambiar mi elección</button></p>
         <h2>Cómo gestionar las cookies</h2>
         <p>Puedes configurar tu navegador para bloquear o eliminar cookies:</p>
         <ul>
