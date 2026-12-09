@@ -28,7 +28,7 @@
     {
       "icon": "message",
       "title": "Recordatorios y confirmaciones por email y WhatsApp",
-      "description": "Elige el canal de cada reserva (email, WhatsApp o SMS) y llega a cada cliente donde responde. WhatsApp Business es un módulo opcional desde 28€/mes."
+      "description": "Elige el canal de cada reserva (email, WhatsApp o SMS) y llega a cada cliente donde responde. El email va incluido; WhatsApp Business (desde 28€/mes, más las tarifas por mensaje de Meta) y SMS (desde 15€/mes, con tu cuenta de Twilio) son módulos opcionales."
     },
     {
       "icon": "users",
