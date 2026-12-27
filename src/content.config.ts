@@ -13,7 +13,7 @@ const landings = defineCollection({
     // Hero Section
     heroTitle: z.string(),
     heroSubtitle: z.string(),
-    heroCta: z.string().default('Prueba gratis 14 días'),
+    heroCta: z.string().default('Prueba gratis 15 días'),
     heroCtaHref: z.string().default('https://app.agendadereservas.com'),
     heroSecondaryCta: z.object({
       text: z.string(),
