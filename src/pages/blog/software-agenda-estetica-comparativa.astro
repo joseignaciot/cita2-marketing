@@ -8,7 +8,7 @@ import Icon from '../../components/Icon.astro';
 import { Check, DoorOpen, ClipboardList, Ticket, MessageCircle, ChartColumn } from '@lucide/astro';
 
 const API_URL = 'https://api.agendadereservas.com';
-const FALLBACK_PRICING = { service_business: { monthly: 19, yearly: 190 } };
+const FALLBACK_PRICING = { service_business: { monthly: 29, yearly: 290 } };
 const FALLBACK_COMPETITORS = {
   agendapro: { price_per_employee: 49 },
   reservio:  { base_price: 31, price_per_staff: 26.25 }
@@ -96,7 +96,7 @@ const faqs = [
   },
   {
     question: '¿Qué funciones necesita un software de estética?',
-    answer: 'Las imprescindibles son: gestión de cabinas y equipos, ficha de cliente con historial de tratamientos, bonos de sesiones, recordatorios automáticos (para reducir ausencias), control de stock de productos, y estadísticas de ingresos por tratamiento/técnico. Todo esto lo incluye Agenda de Reservas en su plan único.'
+    answer: 'Las imprescindibles son: gestión de cabinas y equipos, ficha de cliente con historial de tratamientos, bonos de sesiones, recordatorios automáticos (para reducir ausencias), control de stock de productos, y estadísticas de ingresos por tratamiento/técnico. Todo esto lo incluye Agenda de Reservas en su plan base.'
   }
 ];
 ---
@@ -129,7 +129,7 @@ const faqs = [
                 Para la mayoría de centros de estética con 1-5 cabinas, <strong>Agenda de Reservas</strong> ofrece la mejor relación calidad-precio.
               </p>
               <ul class="space-y-2 text-blue-700 text-sm">
-                <li><Icon icon={Check} size={16} /> Precio fijo <span data-price-key="service_business.monthly">19</span>€/mes (no por empleado)</li>
+                <li><Icon icon={Check} size={16} /> Precio fijo <span data-price-key="service_business.monthly">29</span>€/mes (no por empleado)</li>
                 <li><Icon icon={Check} size={16} /> Gestión de cabinas incluida</li>
                 <li><Icon icon={Check} size={16} /> WhatsApp Business disponible (módulo opcional +<span data-price-key="addon_whatsapp.monthly">28</span>€/mes)</li>
                 <li><Icon icon={Check} size={16} /> Bonos de sesiones</li>
@@ -137,8 +137,8 @@ const faqs = [
             </div>
             <div class="bg-white rounded-xl p-6">
               <p class="text-sm text-gray-700 mb-2">Ahorro vs AgendaPro (3 esteticistas)</p>
-              <p class="text-4xl font-bold text-green-600">1.536€/año</p>
-              <p class="text-sm text-gray-700">Agenda de Reservas <span data-price-key="service_business.monthly">19</span>€/mes vs AgendaPro 147€/mes</p>
+              <p class="text-4xl font-bold text-green-600">1.416€/año</p>
+              <p class="text-sm text-gray-700">Agenda de Reservas <span data-price-key="service_business.monthly">29</span>€/mes vs AgendaPro 147€/mes</p>
             </div>
           </div>
         </div>
@@ -348,7 +348,7 @@ const faqs = [
         <div class="bg-gradient-to-br from-purple-600 to-pink-600 rounded-2xl p-12 text-center text-white">
           <h2 class="text-2xl font-bold mb-4">Prueba el mejor software para estética</h2>
           <p class="text-purple-100 mb-8 max-w-2xl mx-auto">
-            Gestión de cabinas, bonos de sesiones y todo lo que tu centro necesita, con WhatsApp Business como módulo opcional. 14 días gratis.
+            Gestión de cabinas, bonos de sesiones y todo lo que tu centro necesita, con WhatsApp Business como módulo opcional. 15 días gratis.
           </p>
           <a href="https://app.agendadereservas.com" class="inline-flex items-center gap-2 px-8 py-4 bg-white text-purple-600 rounded-full font-semibold hover:bg-purple-50 transition-colors text-lg">
             Crear cuenta gratuita
@@ -356,7 +356,7 @@ const faqs = [
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
           </a>
-          <p class="text-sm text-purple-200 mt-4">Sin tarjeta · Setup en 2 min · Precio fijo <span data-price-key="service_business.monthly">19</span>€/mes</p>
+          <p class="text-sm text-purple-200 mt-4">Sin tarjeta · Setup en 2 min · Precio fijo <span data-price-key="service_business.monthly">29</span>€/mes</p>
         </div>
       </article>
     </div>

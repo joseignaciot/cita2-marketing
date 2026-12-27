@@ -1,12 +1,12 @@
 ---
 title: "Software de Gestión para Peluquerías - Agenda de Reservas"
-description: "Software diseñado específicamente para peluquerías. Reservas online 24/7, recordatorios automáticos, WhatsApp como módulo opcional. Setup en 2 minutos. 19€/mes sin comisiones."
+description: "Software diseñado específicamente para peluquerías. Reservas online 24/7, recordatorios automáticos, WhatsApp como módulo opcional. Setup en 2 minutos. 29€/mes sin comisiones."
 sector: "peluquerias"
 keywords: ["software peluquería", "agenda peluquería", "reservas peluquería", "app peluquería"]
 
 heroTitle: "Software de gestión diseñado específicamente para peluquerías"
 heroSubtitle: "Olvídate de las llamadas a deshoras y las citas perdidas. Gestiona tu agenda online 24/7 con recordatorios automáticos y una página de reservas profesional que tus clientes adorarán."
-heroCta: "Prueba gratis 14 días"
+heroCta: "Prueba gratis 15 días"
 heroSecondaryCta:
   text: "Ver funcionalidades"
   href: "#producto"

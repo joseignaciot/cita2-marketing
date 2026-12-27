@@ -16,7 +16,7 @@ Elegir software de gestión para tu peluquería es una decisión importante. Vam
 
 | Característica | Agenda de Reservas | AgendaPro |
 |---|---|---|
-| **Precio mensual (base)** | <span data-price-key="service_business.monthly">19</span>€ plan único | Desde 49€/usuario |
+| **Precio mensual (base)** | <span data-price-key="service_business.monthly">29</span>€ plan base | Desde 49€/usuario |
 | **Setup** | Rápido, presets por sector | Más configuración inicial |
 | **WhatsApp Business** | <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-check inline-block shrink-0 align-[-0.125em] text-green-600"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg> Módulo opcional +<span data-price-key="addon_whatsapp.monthly">28</span>€/mes | <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-x inline-block shrink-0 align-[-0.125em] text-red-500"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg> No disponible |
 | **Comisiones** | <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-x inline-block shrink-0 align-[-0.125em] text-red-500"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg> Ninguna | <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-x inline-block shrink-0 align-[-0.125em] text-red-500"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg> Ninguna |
@@ -30,14 +30,14 @@ Elegir software de gestión para tu peluquería es una decisión importante. Vam
 
 **AgendaPro** cobra por "puesto de trabajo". Si tienes 3 empleados, pagas 3 licencias. Con precios desde 49€/mes por puesto, una peluquería con 3 sillas paga **147€/mes**.
 
-**Agenda de Reservas** tiene un plan base de **<span data-price-key="service_business.monthly">19</span>€/mes** para peluquerías, sin importar cuántos empleados tengas. Los módulos opcionales (WhatsApp +<span data-price-key="addon_whatsapp.monthly">28</span>€/mes, Cobros Online +<span data-price-key="addon_payments.monthly">18</span>€/mes) se añaden solo si los necesitas.
+**Agenda de Reservas** tiene un plan base de **<span data-price-key="service_business.monthly">29</span>€/mes** para peluquerías, sin importar cuántos empleados tengas. Los módulos opcionales (WhatsApp +<span data-price-key="addon_whatsapp.monthly">28</span>€/mes, Cobros Online +<span data-price-key="addon_payments.monthly">18</span>€/mes) se añaden solo si los necesitas.
 
 **Ejemplo de coste total:**
-- Agenda de Reservas solo base (3 empleados): <span data-price-key="service_business.monthly">19</span>€/mes
-- Agenda de Reservas con WhatsApp: <span data-price-calc="service_business.monthly+addon_whatsapp.monthly">47</span>€/mes
+- Agenda de Reservas solo base (3 empleados): <span data-price-key="service_business.monthly">29</span>€/mes
+- Agenda de Reservas con WhatsApp: <span data-price-calc="service_business.monthly+addon_whatsapp.monthly">57</span>€/mes
 - AgendaPro (3 empleados): 147€/mes
 
-El ahorro en el escenario con WhatsApp incluido sigue siendo significativo (<span data-price-vs="service_business.monthly+addon_whatsapp.monthly:147">100</span>€/mes).
+El ahorro en el escenario con WhatsApp incluido sigue siendo significativo (<span data-price-vs="service_business.monthly+addon_whatsapp.monthly:147">90</span>€/mes).
 
 ### Setup y curva de aprendizaje
 
@@ -51,7 +51,7 @@ Agenda de Reservas ofrece integración con WhatsApp Business API como módulo op
 
 AgendaPro no ofrece esta integración nativa.
 
-> **Nota:** El plan base de <span data-price-key="service_business.monthly">19</span>€ incluye recordatorios por email; el módulo de WhatsApp se contrata aparte.
+> **Nota:** El plan base de <span data-price-key="service_business.monthly">29</span>€ incluye recordatorios por email; el módulo de WhatsApp se contrata aparte.
 
 ### App nativa vs. Web app
 
@@ -80,6 +80,6 @@ AgendaPro tiene ventajas en app nativa y algunos flujos de trabajo más consolid
 
 ---
 
-**¿Aún indeciso?** Prueba Agenda de Reservas gratis 14 días. No requiere tarjeta. Si no te convence, nada pierdes.
+**¿Aún indeciso?** Prueba Agenda de Reservas gratis 15 días. No requiere tarjeta. Si no te convence, nada pierdes.
 
 [Empezar prueba gratuita →](https://app.agendadereservas.com)

@@ -9,7 +9,7 @@ import { Check } from '@lucide/astro';
 import Icon from '../../components/Icon.astro';
 
 const API_URL = 'https://api.agendadereservas.com';
-const FALLBACK_PRICING = { restaurant: { monthly: 24, yearly: 240 } };
+const FALLBACK_PRICING = { restaurant: { monthly: 39, yearly: 390 } };
 let apiPricing = FALLBACK_PRICING;
 try {
   const res = await fetch(`${API_URL}/pricing`, { signal: AbortSignal.timeout(3000) });
@@ -56,7 +56,7 @@ const hypotheticalExample = {
   description: "Ejemplo orientativo (restaurante con 120 reservas/mes, 4 pax de media):",
   theforkCost: "~480€/mes en fees de TheFork",
   agendaCost: `<span data-price-key="restaurant.monthly">${apiPricing.restaurant.monthly}</span>€/mes con Agenda de Reservas`,
-  saving: "~456€/mes · ~5.500€/año",
+  saving: "~441€/mes · ~5.300€/año",
   note: "* Basado en tarifa estándar ~1€/comensal. Tu coste real depende de tu contrato y plan con TheFork."
 };
 
@@ -98,7 +98,7 @@ const faqs = [
             TheFork cobra aproximadamente <strong>1€ por comensal</strong>. Para muchos restaurantes eso supone entre 200 y 600€ al mes. Cómo reducir esa dependencia con un canal de reservas directo.
           </p>
           <div class="mt-8 p-6 bg-green-50 rounded-2xl inline-block">
-            <p class="text-4xl font-bold text-green-700">Hasta 5.500€/año de ahorro</p>
+            <p class="text-4xl font-bold text-green-700">Hasta 5.300€/año de ahorro</p>
             <p class="text-green-600">Dependiendo del volumen de tu restaurante</p>
           </div>
         </header>
@@ -154,7 +154,7 @@ const faqs = [
                 <tr class="bg-green-50">
                   <td class="px-6 py-4 font-bold text-gray-900">Ahorro estimado (anual)*</td>
                   <td class="px-6 py-4 text-center text-gray-700">—</td>
-                  <td class="px-6 py-4 text-center text-2xl font-bold text-green-700">~4.500€</td>
+                  <td class="px-6 py-4 text-center text-2xl font-bold text-green-700">~4.300€</td>
                 </tr>
               </tbody>
             </table>
@@ -260,7 +260,7 @@ const faqs = [
         <div class="bg-gradient-to-br from-blue-600 to-blue-700 rounded-2xl p-12 text-center text-white">
           <h2 class="text-2xl font-bold mb-4">Empieza a construir tu canal de reservas directo</h2>
           <p class="text-blue-100 mb-8 max-w-2xl mx-auto">
-            Tu página de reservas propia, los datos de tus clientes, sin intermediarios. Prueba gratuita 14 días, sin tarjeta.
+            Tu página de reservas propia, los datos de tus clientes, sin intermediarios. Prueba gratuita 15 días, sin tarjeta.
           </p>
           <a href="https://app.agendadereservas.com" class="inline-flex items-center gap-2 px-8 py-4 bg-white text-blue-600 rounded-full font-semibold hover:bg-blue-50 transition-colors text-lg">
             Crear cuenta gratuita

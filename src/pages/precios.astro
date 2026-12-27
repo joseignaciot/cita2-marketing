@@ -5,7 +5,7 @@ import Footer from '../components/Footer.astro';
 import FAQ from '../components/FAQ.astro';
 import pricing from '../content/pricing.json';
 import Icon from '../components/Icon.astro';
-import { Check, X, Scissors, UtensilsCrossed, Compass, Bot, MessageCircle, Star, ChartColumn, Bell, Phone, Globe, Mail, CreditCard, ShieldCheck } from '@lucide/astro';
+import { Check, X, Scissors, UtensilsCrossed, Compass, Bot, MessageCircle, Star, ChartColumn, Bell, Phone, Globe, Mail, CreditCard, ShieldCheck, FileText, Inbox } from '@lucide/astro';
 
 // pricing.json "icon" fields are string keys (not emoji) — mapped to Lucide icons here.
 const contentIcons: Record<string, any> = {
@@ -21,10 +21,14 @@ const contentIcons: Record<string, any> = {
   globe: Globe,
   mail: Mail,
   card: CreditCard,
+  invoice: FileText,
+  shield: ShieldCheck,
+  inbox: Inbox,
 };
 
 const { pageTitle, pageDescription, businessTypes, includedFree, addons, pricingFAQs } = pricing;
-// pricing.json addon ids → /pricing API keys (live prices via DynamicPricing)
+// pricing.json addon ids → /pricing API keys (live prices via DynamicPricing).
+// Ids not listed here already match the API key suffix (addon_<id>), e.g. booking_engine.
 const addonKeyMap: Record<string, string> = { whatsapp: 'addon_whatsapp', sms: 'addon_sms', pagos: 'addon_payments' };
 
 // Mapea el id de cada plan (usado en pricing.json) a la clave de precios de la API dinámica
@@ -183,6 +187,10 @@ const canonicalUrl = 'https://agendadereservas.com/precios/';
             </div>
           ))}
         </div>
+        <p class="text-sm text-gray-600 text-center max-w-3xl mx-auto mt-8">
+          Las reservas online, la página pública de reservas y el chat con IA llegan con el módulo Motor de reservas online
+          (<span data-price-key="addon_booking_engine.monthly">30</span>€/mes), activo por defecto en las cuentas nuevas.
+        </p>
       </div>
     </section>
 
@@ -249,12 +257,12 @@ const canonicalUrl = 'https://agendadereservas.com/precios/';
           <div class="grid md:grid-cols-3 gap-6">
             <div class="bg-white/5 rounded-2xl p-5">
               <p class="text-sm text-gray-400 mb-1">Solo base</p>
-              <p class="text-3xl font-extrabold"><span data-price-key="service_business.monthly">19</span>€<span class="text-base font-normal text-gray-400">/mes</span></p>
+              <p class="text-3xl font-extrabold"><span data-price-key="service_business.monthly">29</span>€<span class="text-base font-normal text-gray-400">/mes</span></p>
               <p class="text-sm text-gray-500 mt-1 flex items-center gap-1"><Icon icon={Scissors} size={14} /> Peluquería o servicio</p>
             </div>
             <div class="bg-white/5 rounded-2xl p-5">
               <p class="text-sm text-gray-400 mb-1">Base + WhatsApp</p>
-              <p class="text-3xl font-extrabold"><span data-price-calc="restaurant.monthly+addon_whatsapp.monthly">52</span>€<span class="text-base font-normal text-gray-400">/mes</span></p>
+              <p class="text-3xl font-extrabold"><span data-price-calc="restaurant.monthly+addon_whatsapp.monthly">67</span>€<span class="text-base font-normal text-gray-400">/mes</span></p>
               <p class="text-sm text-gray-500 mt-1 flex items-center gap-1"><Icon icon={UtensilsCrossed} size={14} /> Restaurante + WhatsApp</p>
             </div>
             <div class="bg-white/5 rounded-2xl p-5 border border-white/10">
@@ -280,7 +288,7 @@ const canonicalUrl = 'https://agendadereservas.com/precios/';
             Si en los primeros 30 días decides que Agenda de Reservas no es para ti, te devolvemos el 100% del dinero. Sin preguntas.
           </p>
           <p class="text-sm text-green-600">
-            Además puedes probar 14 días gratis sin tarjeta antes de pagar nada.
+            Además puedes probar 15 días gratis sin tarjeta antes de pagar nada.
           </p>
         </div>
       </div>
@@ -304,7 +312,7 @@ const canonicalUrl = 'https://agendadereservas.com/precios/';
             <tbody>
               <tr class="border-b border-gray-100">
                 <td class="p-5 text-sm text-gray-700">Precio mensual</td>
-                <td class="p-5 text-center text-sm font-bold text-green-700 bg-blue-50/30">desde <span data-price-key="service_business.monthly">19</span>€</td>
+                <td class="p-5 text-center text-sm font-bold text-green-700 bg-blue-50/30">desde <span data-price-key="service_business.monthly">29</span>€</td>
                 <td class="p-5 text-center text-sm text-gray-600"><span data-competitor-key="booksy.monthly_fee">35</span>€/empleado*</td>
                 <td class="p-5 text-center text-sm text-gray-600"><span data-competitor-key="restoo.monthly_fee">39</span>€*</td>
                 <td class="p-5 text-center text-sm text-gray-600">~<span data-competitor-total="thefork">475</span>€**</td>
@@ -340,9 +348,9 @@ const canonicalUrl = 'https://agendadereservas.com/precios/';
               <tr class="bg-green-50">
                 <td class="p-5 text-sm font-bold text-gray-900">Ahorro anual</td>
                 <td class="p-5 text-center text-sm font-bold text-gray-400 bg-blue-50/30">—</td>
-                <td class="p-5 text-center text-sm font-bold text-green-700">hasta <span data-price-saving-annual="service_business.monthly:105">1.032</span>€</td>
-                <td class="p-5 text-center text-sm font-bold text-green-700">hasta <span data-price-saving-annual="service_business.monthly:39">240</span>€</td>
-                <td class="p-5 text-center text-sm font-bold text-green-700">hasta <span data-price-saving-annual="service_business.monthly:475">5.472</span>€</td>
+                <td class="p-5 text-center text-sm font-bold text-green-700">hasta <span data-price-saving-annual="service_business.monthly:105">912</span>€</td>
+                <td class="p-5 text-center text-sm font-bold text-green-700">hasta <span data-price-saving-annual="service_business.monthly:39">120</span>€</td>
+                <td class="p-5 text-center text-sm font-bold text-green-700">hasta <span data-price-saving-annual="service_business.monthly:475">5.352</span>€</td>
               </tr>
             </tbody>
           </table>
@@ -368,7 +376,7 @@ const canonicalUrl = 'https://agendadereservas.com/precios/';
           href={appUrl}
           class="inline-block px-10 py-4 bg-white text-blue-700 rounded-2xl font-bold text-lg hover:bg-gray-50 transition-colors shadow-lg"
         >
-          Empezar prueba gratuita 14 días →
+          Empezar prueba gratuita 15 días →
         </a>
         <p class="text-blue-200 text-sm mt-4">Sin tarjeta · Setup en 2 minutos · Cancela cuando quieras</p>
       </div>

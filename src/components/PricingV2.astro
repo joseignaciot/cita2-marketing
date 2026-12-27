@@ -2,7 +2,7 @@
 // PricingV2 - Modular pricing section
 // Prices loaded from API at build time, with static fallback
 import Icon from './Icon.astro';
-import { Scissors, UtensilsCrossed, Mountain, MessageCircle, CreditCard, Smartphone, Lock, X, Infinity as InfinityIcon, Check } from '@lucide/astro';
+import { Scissors, UtensilsCrossed, Mountain, MessageCircle, CreditCard, Smartphone, Lock, X, Infinity as InfinityIcon, Check, Globe, Phone, FileText, ShieldCheck, Inbox } from '@lucide/astro';
 
 const API_URL = 'https://api.agendadereservas.com';
 
@@ -14,15 +14,25 @@ interface PricingConfig {
   addon_whatsapp:       PlanPrice;
   addon_sms:            PlanPrice;
   addon_payments:       PlanPrice;
+  addon_voice_assistant:     PlanPrice;
+  addon_booking_engine:      PlanPrice;
+  addon_invoicing:           PlanPrice;
+  addon_invoicing_certified: PlanPrice;
+  addon_email_inbox:         PlanPrice;
 }
 
 const FALLBACK: PricingConfig = {
-  service_business:     { monthly: 19, yearly: 190 },
-  restaurant:           { monthly: 24, yearly: 240 },
+  service_business:     { monthly: 29, yearly: 290 },
+  restaurant:           { monthly: 39, yearly: 390 },
   tourism_activities:   { monthly: 29, yearly: 290 },
   addon_whatsapp:       { monthly: 28, yearly: 280 },
   addon_sms:            { monthly: 15, yearly: 150 },
   addon_payments:       { monthly: 18, yearly: 180 },
+  addon_voice_assistant:     { monthly: 29, yearly: 290 },
+  addon_booking_engine:      { monthly: 30, yearly: 330 },
+  addon_invoicing:           { monthly: 29, yearly: 290 },
+  addon_invoicing_certified: { monthly: 42, yearly: 420 },
+  addon_email_inbox:         { monthly: 29, yearly: 290 },
 };
 
 let pricing: PricingConfig = FALLBACK;
@@ -30,7 +40,7 @@ try {
   const res = await fetch(`${API_URL}/pricing`, { signal: AbortSignal.timeout(3000) });
   if (res.ok) {
     const data = await res.json();
-    if (data?.pricing) pricing = data.pricing;
+    if (data?.pricing) pricing = { ...FALLBACK, ...data.pricing };
   }
 } catch {
   // Build-time fetch failed — use fallback values
@@ -80,6 +90,12 @@ const plans = [
 
 const addons = [
   {
+    key: 'addon_booking_engine' as const,
+    icon: Globe,
+    name: 'Motor de reservas online',
+    features: ['Página pública de reservas', 'Chat con IA', 'API OCTO', 'Activo por defecto en las cuentas nuevas'],
+  },
+  {
     key: 'addon_whatsapp' as const,
     icon: MessageCircle,
     name: 'WhatsApp',
@@ -97,16 +113,39 @@ const addons = [
     name: 'SMS Twilio',
     features: ['Recordatorios por SMS', 'Confirmaciones instantáneas', 'Requiere cuenta Twilio propia'],
   },
+  {
+    key: 'addon_voice_assistant' as const,
+    icon: Phone,
+    name: 'Asistente de voz',
+    features: ['Gestión de reservas por teléfono'],
+  },
+  {
+    key: 'addon_invoicing' as const,
+    icon: FileText,
+    name: 'Facturación',
+    features: ['Emite facturas completas y simplificadas a tus clientes'],
+  },
+  {
+    key: 'addon_invoicing_certified' as const,
+    icon: ShieldCheck,
+    name: 'Facturación certificada',
+    features: ['Registro de facturas ante Hacienda con TicketBAI o Verifactu'],
+  },
+  {
+    key: 'addon_email_inbox' as const,
+    icon: Inbox,
+    name: 'Bandeja de correo',
+    features: ['Correo del negocio conectado', 'Presupuestos creados desde el email'],
+  },
 ];
 
 const baseFeatures = [
-  'Reservas online ilimitadas',
+  'Reservas ilimitadas',
   'Clientes y CRM ilimitados',
   'Calendario multivista',
-  'Página de reservas personalizable',
   'Equipo ilimitado de usuarios',
   'Estadísticas y dashboard',
-  'Chat con IA, traducción y Communication Hub incluidos',
+  'Traducción y Communication Hub incluidos',
   'Soporte en español',
   'App móvil incluida',
 ];
@@ -164,12 +203,15 @@ const baseFeatures = [
             href="https://app.agendadereservas.com"
             class={plan.btnClass}
           >
-            Empezar gratis 14 días
+            Empezar gratis 15 días
           </a>
         </div>
       ))}
     </div>
-
+    <p class="text-sm text-gray-500 text-center max-w-3xl mx-auto -mt-8 mb-16">
+      Las reservas online, la página pública de reservas y el chat con IA llegan con el módulo Motor de reservas online
+      (<span data-price-key="addon_booking_engine.monthly">{pricing.addon_booking_engine.monthly}</span>€/mes), activo por defecto en las cuentas nuevas.
+    </p>
 
     <!-- Addons section -->
     <div class="max-w-5xl mx-auto mb-16">
@@ -207,7 +249,7 @@ const baseFeatures = [
 
     <!-- Example total -->
     <div class="max-w-2xl mx-auto bg-gray-900 rounded-2xl p-8 text-white mb-16">
-      <h4 class="text-lg font-bold mb-4">Ejemplo: Peluquería completa</h4>
+      <h4 class="text-lg font-bold mb-4">Ejemplo: Peluquería con WhatsApp y cobros online</h4>
       <div class="space-y-2 text-sm">
         <div class="flex justify-between text-gray-300">
           <span>Plan Servicios</span>

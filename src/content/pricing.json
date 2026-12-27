@@ -1,21 +1,21 @@
 {
   "pageTitle": "Precios - Agenda de Reservas | Software de Gestión de Citas",
-  "pageDescription": "Servicios desde 19€/mes, restaurantes 24€/mes, turismo 29€/mes. IA, hub de comunicación e informes incluidos. Módulos opcionales de WhatsApp, SMS y cobro online.",
+  "pageDescription": "Servicios y turismo desde 29€/mes, restaurantes 39€/mes. Hub de comunicación e informes incluidos. Módulos opcionales: motor de reservas online, WhatsApp, SMS, cobros online, asistente de voz y facturación.",
   "businessTypes": [
     {
       "colorCls": "blue",
       "examples": "Peluquerías, Estética, Fisioterapia, Dentistas…",
-      "yearly": 190,
-      "monthly": 19,
+      "yearly": 290,
+      "monthly": 29,
       "label": "Servicios",
       "icon": "scissors",
-      "saving": 38,
+      "saving": 58,
       "id": "servicios",
       "features": [
-        "Reservas online ilimitadas",
+        "Reservas ilimitadas",
         "Calendario multivista",
         "CRM de clientes completo",
-        "Página de reservas personalizada",
+        "Página de reservas online: con el módulo Motor de reservas",
         "Gestión de servicios y precios",
         "Dashboard y estadísticas",
         "Usuarios ilimitados",
@@ -25,18 +25,18 @@
     {
       "colorCls": "amber",
       "examples": "Restaurantes, Cafeterías, Bares, Bodegas…",
-      "yearly": 240,
-      "monthly": 24,
+      "yearly": 390,
+      "monthly": 39,
       "label": "Restaurantes",
       "icon": "utensils",
-      "saving": 48,
+      "saving": 78,
       "id": "restaurantes",
       "features": [
-        "Reservas online ilimitadas",
+        "Reservas ilimitadas",
         "Gestión de mesas y planos",
         "Gestión de turnos y shifts",
         "CRM de clientes",
-        "Página de reservas personalizada",
+        "Página de reservas online: con el módulo Motor de reservas",
         "Dashboard y estadísticas",
         "Usuarios ilimitados",
         "Soporte en español"
@@ -57,7 +57,7 @@
         "Precios por composición (adultos/niños)",
         "Manifest de participantes",
         "Guías y recursos gestionables",
-        "Página de reservas multidioma",
+        "Página de reservas multidioma: con el módulo Motor de reservas",
         "Dashboard y estadísticas",
         "Usuarios ilimitados",
         "Soporte en español"
@@ -68,10 +68,9 @@
     {
       "id": "ia",
       "icon": "bot",
-      "name": "Todo lo que usa IA",
-      "description": "Chat widget con IA en tu web, traducción automática, importar carta con IA y asistente del panel.",
+      "name": "Funciones con IA del panel",
+      "description": "Traducción automática, importar carta con IA y asistente del panel. El chat con IA de tu web llega con el módulo Motor de reservas online.",
       "highlights": [
-        "Chat widget IA en tu web",
         "Traducción automática",
         "Importar carta con IA",
         "Asistente del panel"
@@ -106,21 +105,25 @@
       "icon": "bell",
       "name": "Recordatorios por email",
       "description": "Recordatorios automáticos por email para reducir ausencias."
-    },
-    {
-      "id": "asistente-voz",
-      "icon": "phone",
-      "name": "Asistente de voz",
-      "description": "Reservas por teléfono con IA (Retell). Incluido / gratis por ahora."
-    },
-    {
-      "id": "widget-reservas",
-      "icon": "globe",
-      "name": "Widget de reservas embebido",
-      "description": "Widget de reservas para insertar en tu propia web. Incluido / gratis por ahora."
     }
   ],
   "addons": [
+    {
+      "id": "booking_engine",
+      "icon": "globe",
+      "name": "Motor de reservas online",
+      "priceKey": "addon_booking_engine.monthly",
+      "priceYearlyKey": "addon_booking_engine.yearly",
+      "price": 30,
+      "yearly": 330,
+      "description": "Página pública de reservas, chat con IA y API OCTO. Activo por defecto en las cuentas nuevas.",
+      "highlights": [
+        "Página pública de reservas",
+        "Chat con IA",
+        "API OCTO",
+        "Widget para insertar en tu web, sin coste adicional"
+      ]
+    },
     {
       "id": "whatsapp",
       "icon": "chat",
@@ -165,16 +168,71 @@
         "Enlace de pago para clientes",
         "Reembolsos desde el panel"
       ]
+    },
+    {
+      "id": "voice_assistant",
+      "icon": "phone",
+      "name": "Asistente de voz",
+      "priceKey": "addon_voice_assistant.monthly",
+      "priceYearlyKey": "addon_voice_assistant.yearly",
+      "price": 29,
+      "yearly": 290,
+      "description": "Gestión de reservas por teléfono.",
+      "highlights": [
+        "Reservas por teléfono con IA"
+      ]
+    },
+    {
+      "id": "invoicing",
+      "icon": "invoice",
+      "name": "Facturación",
+      "priceKey": "addon_invoicing.monthly",
+      "priceYearlyKey": "addon_invoicing.yearly",
+      "price": 29,
+      "yearly": 290,
+      "description": "Emite facturas completas y simplificadas a tus clientes.",
+      "highlights": [
+        "Facturas completas",
+        "Facturas simplificadas"
+      ]
+    },
+    {
+      "id": "invoicing_certified",
+      "icon": "shield",
+      "name": "Facturación certificada",
+      "priceKey": "addon_invoicing_certified.monthly",
+      "priceYearlyKey": "addon_invoicing_certified.yearly",
+      "price": 42,
+      "yearly": 420,
+      "description": "Registro de facturas ante Hacienda con TicketBAI o Verifactu.",
+      "highlights": [
+        "TicketBAI",
+        "Verifactu"
+      ]
+    },
+    {
+      "id": "email_inbox",
+      "icon": "inbox",
+      "name": "Bandeja de correo",
+      "priceKey": "addon_email_inbox.monthly",
+      "priceYearlyKey": "addon_email_inbox.yearly",
+      "price": 29,
+      "yearly": 290,
+      "description": "Correo del negocio conectado y presupuestos creados desde el email.",
+      "highlights": [
+        "Correo del negocio conectado",
+        "Presupuestos creados desde el email"
+      ]
     }
   ],
   "pricingFAQs": [
     {
       "question": "¿Por qué el precio varía según el tipo de negocio?",
-      "answer": "Cada sector tiene funcionalidades y complejidad diferente. Servicios (<span data-price-key=\"service_business.monthly\">19</span>€) accede a gestión básica de citas. Restaurantes (<span data-price-key=\"restaurant.monthly\">24</span>€) incluye planos de sala y turnos. Turismo (<span data-price-key=\"tourism_activities.monthly\">29</span>€) tiene reservas multidioma, composición de grupos y manifest de actividades. Pagas solo por lo que usas."
+      "answer": "Cada sector tiene funcionalidades y complejidad diferente. Servicios (<span data-price-key=\"service_business.monthly\">29</span>€) accede a gestión básica de citas. Restaurantes (<span data-price-key=\"restaurant.monthly\">39</span>€) incluye planos de sala y turnos. Turismo (<span data-price-key=\"tourism_activities.monthly\">29</span>€) tiene reservas multidioma, composición de grupos y manifest de actividades. Pagas solo por lo que usas."
     },
     {
       "question": "¿Los módulos add-on son obligatorios?",
-      "answer": "No. Los módulos de WhatsApp (+<span data-price-key=\"addon_whatsapp.monthly\">28</span>€), SMS (+<span data-price-key=\"addon_sms.monthly\">15</span>€) y Cobros online (+<span data-price-key=\"addon_payments.monthly\">18</span>€) son completamente opcionales. Puedes empezar con el plan base y añadirlos cuando los necesites, sin cambiar de plan. Todo lo que usa IA, el Communication Hub, las encuestas y los informes ya vienen incluidos gratis en el plan base."
+      "answer": "No. Todos los módulos son opcionales: WhatsApp (+<span data-price-key=\"addon_whatsapp.monthly\">28</span>€), SMS (+<span data-price-key=\"addon_sms.monthly\">15</span>€), Cobros online (+<span data-price-key=\"addon_payments.monthly\">18</span>€), Asistente de voz (+<span data-price-key=\"addon_voice_assistant.monthly\">29</span>€), Facturación (+<span data-price-key=\"addon_invoicing.monthly\">29</span>€), Facturación certificada (+<span data-price-key=\"addon_invoicing_certified.monthly\">42</span>€) y Bandeja de correo (+<span data-price-key=\"addon_email_inbox.monthly\">29</span>€). El Motor de reservas online (+<span data-price-key=\"addon_booking_engine.monthly\">30</span>€), que aporta la página pública de reservas y el chat con IA, viene activo por defecto en las cuentas nuevas. Puedes empezar con el plan base y añadir módulos cuando los necesites, sin cambiar de plan. El Communication Hub, las encuestas y los informes ya vienen incluidos en el plan base."
     },
     {
       "question": "¿Hay algún coste oculto?",
@@ -186,11 +244,11 @@
     },
     {
       "question": "¿Hay descuento por pago anual?",
-      "answer": "Sí. Al pagar anualmente obtienes el equivalente a 2 meses gratis. Servicios: <span data-price-key=\"service_business.yearly\">190</span>€/año (≈<span data-price-permonth-yearly=\"service_business.yearly\">15,83</span>€/mes), Restaurantes: <span data-price-key=\"restaurant.yearly\">240</span>€/año (<span data-price-permonth-yearly=\"restaurant.yearly\">20,00</span>€/mes), Turismo: <span data-price-key=\"tourism_activities.yearly\">290</span>€/año (≈<span data-price-permonth-yearly=\"tourism_activities.yearly\">24,17</span>€/mes)."
+      "answer": "Sí. Al pagar anualmente, los planes tienen el equivalente a 2 meses gratis. Servicios: <span data-price-key=\"service_business.yearly\">290</span>€/año (≈<span data-price-permonth-yearly=\"service_business.yearly\">24,17</span>€/mes), Restaurantes: <span data-price-key=\"restaurant.yearly\">390</span>€/año (<span data-price-permonth-yearly=\"restaurant.yearly\">32,50</span>€/mes), Turismo: <span data-price-key=\"tourism_activities.yearly\">290</span>€/año (≈<span data-price-permonth-yearly=\"tourism_activities.yearly\">24,17</span>€/mes). Los módulos también, salvo el Motor de reservas online: <span data-price-key=\"addon_booking_engine.yearly\">330</span>€/año, el equivalente a 1 mes gratis."
     },
     {
       "question": "¿Necesito tarjeta para la prueba?",
-      "answer": "No. Los 14 días de prueba son completamente gratis, sin tarjeta de crédito. Solo pedimos datos de pago si decides continuar."
+      "answer": "No. Los 15 días de prueba son completamente gratis, sin tarjeta de crédito. Solo pedimos datos de pago si decides continuar."
     }
   ]
 }

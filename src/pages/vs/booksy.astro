@@ -11,7 +11,7 @@ import { Check } from '@lucide/astro';
 
 // Precio de build-time: leer de pricing.json para coherencia con el resto del sitio
 const svcPlan = pricingData.businessTypes.find(bt => bt.id === 'servicios');
-const svcPrice = svcPlan?.monthly ?? 19; // fallback si la estructura cambia
+const svcPrice = svcPlan?.monthly ?? 29; // fallback si la estructura cambia
 const whatsappAddon = pricingData.addons.find(a => a.id === 'whatsapp');
 const whatsappPrice = whatsappAddon?.price ?? 28;
 
@@ -24,7 +24,7 @@ const booksyCost = (employees: number) => booksyBase + booksyExtra * (employees 
 const annualSaving3 = Math.round((booksyCost(3) - svcPrice) * 12);
 
 const pageTitle = 'Alternativa a Booksy: precios reales y comparativa (2026)';
-const pageDescription = 'Booksy cuesta 34,99 € + IVA al mes y 8 € por cada empleado extra. Agenda de Reservas: desde 19 €/mes fijo para todo el equipo, sin comisiones.';
+const pageDescription = 'Booksy cuesta 34,99 € + IVA al mes y 8 € por cada empleado extra. Agenda de Reservas: desde 29 €/mes fijo para todo el equipo, sin comisiones.';
 const canonicalUrl = 'https://agendadereservas.com/vs/booksy/';
 
 const schema = {
@@ -240,7 +240,7 @@ const savings = [1, 2, 3, 5].map((employees) => ({
           {[
             {
               q: '¿Booksy cobra por empleado?',
-              a: `Sí, a partir del primer usuario. Booksy cuesta ${fmt(booksyBase)}€ + IVA al mes con un usuario y suma ${booksyExtra}€ + IVA al mes por cada empleado adicional. Una peluquería con 3 empleados paga unos ${fmt(booksyCost(3))}€/mes más IVA, y con 5 empleados unos ${fmt(booksyCost(5))}€. Agenda de Reservas cobra <span data-price-key="service_business.monthly">19</span>€/mes para todo tu equipo sin importar cuántos sois.`
+              a: `Sí, a partir del primer usuario. Booksy cuesta ${fmt(booksyBase)}€ + IVA al mes con un usuario y suma ${booksyExtra}€ + IVA al mes por cada empleado adicional. Una peluquería con 3 empleados paga unos ${fmt(booksyCost(3))}€/mes más IVA, y con 5 empleados unos ${fmt(booksyCost(5))}€. Agenda de Reservas cobra <span data-price-key="service_business.monthly">29</span>€/mes para todo tu equipo sin importar cuántos sois.`
             },
             {
               q: '¿Booksy tiene WhatsApp Business integrado?',
@@ -248,7 +248,7 @@ const savings = [1, 2, 3, 5].map((employees) => ({
             },
             {
               q: '¿Cuál es más barato para una peluquería con 3 empleados?',
-              a: `Agenda de Reservas: <span data-price-key="service_business.monthly">19</span>€/mes fijo. Booksy: ${fmt(booksyCost(3))}€/mes + IVA (${fmt(booksyBase)}€ + 2 × ${booksyExtra}€). El ahorro anual con 3 empleados es de unos ${annualSaving3}€, sin contar las comisiones de Boost (30% de la primera visita de cada cliente nuevo de Booksy, máx. 50€) ni las tarifas de pago (2% + 0,15€ por pago móvil).`
+              a: `Agenda de Reservas: <span data-price-key="service_business.monthly">29</span>€/mes fijo. Booksy: ${fmt(booksyCost(3))}€/mes + IVA (${fmt(booksyBase)}€ + 2 × ${booksyExtra}€). El ahorro anual con 3 empleados es de unos ${annualSaving3}€, sin contar las comisiones de Boost (30% de la primera visita de cada cliente nuevo de Booksy, máx. 50€) ni las tarifas de pago (2% + 0,15€ por pago móvil).`
             },
             {
               q: '¿Puedo migrar de Booksy a Agenda de Reservas sin perder datos?',
@@ -283,7 +283,7 @@ const savings = [1, 2, 3, 5].map((employees) => ({
         <p class="text-gray-400 mb-2">Sin comisiones · Sin permanencia · Soporte humano en español</p>
         <p class="text-gray-500 text-sm mb-8">Migración gratuita desde Booksy</p>
         <a href="https://app.agendadereservas.com" class="inline-block bg-white text-gray-900 font-bold px-10 py-4 rounded-2xl hover:bg-gray-100 transition-colors">
-          Prueba gratis 14 días — sin tarjeta
+          Prueba gratis 15 días — sin tarjeta
         </a>
       </div>
     </section>

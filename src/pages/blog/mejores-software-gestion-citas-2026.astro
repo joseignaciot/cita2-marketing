@@ -9,7 +9,7 @@ import { Check, Trophy, X, Star } from '@lucide/astro';
 
 const API_URL = 'https://api.agendadereservas.com';
 const FALLBACK_PRICING = {
-  service_business:     { monthly: 19, yearly: 190 },
+  service_business:     { monthly: 29, yearly: 290 },
   addon_whatsapp:       { monthly: 28, yearly: 280 },
 };
 let apiPricing = FALLBACK_PRICING;
@@ -200,8 +200,8 @@ const faqs = [
                     </div>
                   </td>
                   <td class="px-6 py-4 text-center">
-                    <span class="text-2xl font-bold text-gray-900"><span data-price-key="service_business.monthly">19</span>€</span>
-                    <p class="text-xs text-gray-700">Plan único</p>
+                    <span class="text-2xl font-bold text-gray-900"><span data-price-key="service_business.monthly">29</span>€</span>
+                    <p class="text-xs text-gray-700">Plan base</p>
                   </td>
                   <td class="px-6 py-4 text-center">
                     <span class="text-lg font-bold text-blue-600">4.9</span>
@@ -232,7 +232,7 @@ const faqs = [
                   <td class="px-6 py-4 text-center">
                     <span class="text-sm text-red-600">+15€/mes extra</span>
                   </td>
-                  <td class="px-6 py-4 text-center text-lg font-bold text-red-600">-1.536€</td>
+                  <td class="px-6 py-4 text-center text-lg font-bold text-red-600">-1.416€</td>
                 </tr>
                 <tr>
                   <td class="px-6 py-4">
@@ -252,7 +252,7 @@ const faqs = [
                   <td class="px-6 py-4 text-center">
                     <span class="text-sm text-gray-700"><Icon icon={X} size={16} /> No</span>
                   </td>
-                  <td class="px-6 py-4 text-center text-lg font-bold text-red-600">-528€</td>
+                  <td class="px-6 py-4 text-center text-lg font-bold text-red-600">-408€</td>
                 </tr>
                 <tr>
                   <td class="px-6 py-4">
@@ -272,7 +272,7 @@ const faqs = [
                   <td class="px-6 py-4 text-center">
                     <span class="text-sm text-gray-700"><Icon icon={X} size={16} /> No</span>
                   </td>
-                  <td class="px-6 py-4 text-center text-lg font-bold text-red-600">-5.772€</td>
+                  <td class="px-6 py-4 text-center text-lg font-bold text-red-600">-4.452€</td>
                 </tr>
               </tbody>
             </table>
@@ -281,7 +281,7 @@ const faqs = [
 
         <!-- CTA Box -->
         <div class="bg-gradient-to-br from-blue-600 to-blue-700 rounded-2xl p-8 text-center text-white mb-16">
-          <h3 class="text-2xl font-bold mb-4">Prueba el ganador gratis 14 días</h3>
+          <h3 class="text-2xl font-bold mb-4">Prueba el ganador gratis 15 días</h3>
           <p class="text-blue-100 mb-6 max-w-2xl mx-auto">
             Agenda de Reservas lidera la comparativa con mejor relación calidad-precio. Setup en 2 minutos, sin tarjeta de crédito.
           </p>
@@ -417,7 +417,7 @@ const faqs = [
           Tras analizar las opciones, <strong>Agenda de Reservas</strong> ofrece la mejor relación calidad-precio para la mayoría de negocios de servicios. Precio fijo por negocio, sin comisiones, y soporte en español. El módulo de WhatsApp Business está disponible como opcional (+<span data-price-key="addon_whatsapp.monthly">28</span>€/mes) si lo necesitas.
           </p>
           <a href="https://app.agendadereservas.com" class="btn-apple-primary text-lg px-12 py-5 inline-flex">
-            Prueba Agenda de Reservas gratis 14 días
+            Prueba Agenda de Reservas gratis 15 días
             <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>

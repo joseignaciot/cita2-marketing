@@ -11,14 +11,14 @@ import { Check, X, User, Link2, MessageCircle } from '@lucide/astro';
 
 // Precios de build-time desde pricing.json — fuente de verdad
 const svcPlan = pricingData.businessTypes.find(bt => bt.id === 'servicios');
-const svcPrice = svcPlan?.monthly ?? 19;
+const svcPrice = svcPlan?.monthly ?? 29;
 const whatsappAddon = pricingData.addons.find(a => a.id === 'whatsapp');
 const whatsappPrice = whatsappAddon?.price ?? 28;
 const pagosAddon = pricingData.addons.find(a => a.id === 'pagos');
 const pagosPrice = pagosAddon?.price ?? 18;
 
 const pageTitle = 'Alternativa a Treatwell sin comisiones | Agenda de Reservas';
-const pageDescription = 'Treatwell cobra comisión por cada reserva. Con Agenda de Reservas pagas 19€/mes fijo, sin comisiones y con los datos de tus clientes siempre tuyos.';
+const pageDescription = 'Treatwell cobra comisión por cada reserva. Con Agenda de Reservas pagas 29€/mes fijo, sin comisiones y con los datos de tus clientes siempre tuyos.';
 const canonicalUrl = 'https://agendadereservas.com/vs/treatwell/';
 
 // Tabla de escenarios de coste Treatwell (estimación orientativa)
@@ -51,7 +51,7 @@ const comparativa = [
   { feature: 'RGPD / alojamiento UE',        treatwell: `${tableIcon('warn','text-amber-500')} Treatwell Group (con sede en UK/UE)`,agenda: `${tableIcon('check','text-green-600')} Servidores UE, RGPD conforme`,   winner: 'agenda' },
   { feature: 'WhatsApp Business API',        treatwell: `${tableIcon('x','text-red-500')} No integrado`,                        agenda: `${tableIcon('check','text-green-600')} Disponible (+<span data-price-key="addon_whatsapp.monthly">${whatsappPrice}</span>€/mes)`, winner: 'agenda' },
   { feature: 'Reservas 24/7 en tu web propia',treatwell:`${tableIcon('warn','text-amber-500')} Solo en la plataforma Treatwell`,    agenda: `${tableIcon('check','text-green-600')} Widget en tu web + enlace directo`, winner: 'agenda' },
-  { feature: 'Prueba gratuita',              treatwell: `${tableIcon('warn','text-amber-500')} No estándar (contactar ventas)`,     agenda: `${tableIcon('check','text-green-600')} 14 días sin tarjeta`,            winner: 'agenda' },
+  { feature: 'Prueba gratuita',              treatwell: `${tableIcon('warn','text-amber-500')} No estándar (contactar ventas)`,     agenda: `${tableIcon('check','text-green-600')} 15 días sin tarjeta`,            winner: 'agenda' },
   { feature: 'Marketplace de captación',     treatwell: `${tableIcon('check','text-green-600')} Sí — visibilidad en Treatwell.com`,  agenda: `${tableIcon('x','text-red-500')} No (reservas directas)`,          winner: 'treatwell' },
   { feature: 'Gestión de personal/agenda',   treatwell: `${tableIcon('check','text-green-600')} Básica`,                             agenda: `${tableIcon('check','text-green-600')} Completa (multi-staff)`,          winner: 'agenda' },
   { feature: 'Pagos online',                 treatwell: `${tableIcon('check','text-green-600')} Integrado en el marketplace`,        agenda: `${tableIcon('check','text-green-600')} Stripe (+<span data-price-key="addon_payments.monthly">${pagosPrice}</span>€/mes)`,   winner: 'empate' },
@@ -68,7 +68,7 @@ const schema = {
           name: '¿Treatwell cobra comisión por cada reserva?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Sí. Treatwell funciona como un marketplace: no cobra cuota mensual fija, sino una comisión por cada reserva gestionada a través de su plataforma. La comisión exacta depende de tu contrato, pero se estima entre el 20 % y el 25 % del valor de cada servicio. En contraste, Agenda de Reservas cobra una cuota fija de 19 €/mes sin ninguna comisión por reserva.'
+            text: 'Sí. Treatwell funciona como un marketplace: no cobra cuota mensual fija, sino una comisión por cada reserva gestionada a través de su plataforma. La comisión exacta depende de tu contrato, pero se estima entre el 20 % y el 25 % del valor de cada servicio. En contraste, Agenda de Reservas cobra una cuota fija de 29 €/mes sin ninguna comisión por reserva.'
           }
         },
         {
@@ -170,7 +170,7 @@ const schema = {
           </p>
           <div class="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="https://app.agendadereservas.com" class="btn-apple-primary px-8 py-4">
-              Probar gratis 14 días — sin tarjeta
+              Probar gratis 15 días — sin tarjeta
             </a>
             <a href="#comparativa" class="btn-apple-secondary px-8 py-4">
               Ver comparativa completa ↓
@@ -447,7 +447,7 @@ const schema = {
         </ol>
         <div class="mt-8 bg-blue-50 rounded-2xl p-6 border border-blue-100">
           <p class="text-sm text-gray-700">
-            <strong>Prueba gratuita de 14 días:</strong> puedes configurar tu cuenta, importar clientes y hacer pruebas reales sin pagar nada y sin introducir tarjeta.
+            <strong>Prueba gratuita de 15 días:</strong> puedes configurar tu cuenta, importar clientes y hacer pruebas reales sin pagar nada y sin introducir tarjeta.
             Si durante la prueba tienes dudas, el equipo de soporte en español te ayuda por email o chat en menos de 2 horas en horario laboral.
           </p>
         </div>
@@ -470,7 +470,7 @@ const schema = {
               {[
                 'Acabas de abrir y no tienes clientes propios todavía.',
                 'Quieres visibilidad inmediata en el marketplace de Treatwell.',
-                'El volumen de reservas es bajo y la comisión no supera <span data-price-key="service_business.monthly">19</span>€/mes.',
+                'El volumen de reservas es bajo y la comisión no supera <span data-price-key="service_business.monthly">29</span>€/mes.',
                 'Tu prioridad es la captación de nuevos clientes, no la gestión.',
               ].map(item => (
                 <li class="flex items-start gap-2">
@@ -484,7 +484,7 @@ const schema = {
             <h3 class="font-bold text-gray-900 text-lg mb-4">Elige Agenda de Reservas si...</h3>
             <ul class="space-y-3 text-sm text-gray-800">
               {[
-                'Tienes clientela recurrente y las comisiones ya superan <span data-price-key="service_business.monthly">19</span>€/mes.',
+                'Tienes clientela recurrente y las comisiones ya superan <span data-price-key="service_business.monthly">29</span>€/mes.',
                 'Quieres que los datos de tus clientes sean siempre tuyos.',
                 'Necesitas reservas 24/7 en tu propia web, bajo tu marca.',
                 'Quieres WhatsApp Business para recordatorios automáticos.',
@@ -517,7 +517,7 @@ const schema = {
           {[
             {
               q: '¿Treatwell cobra comisión por cada reserva?',
-              a: 'Sí. Treatwell funciona como marketplace: no cobra cuota mensual fija, sino una comisión por cada reserva gestionada en su plataforma. La comisión exacta depende del contrato individual; se estima entre el 20 % y el 25 % del valor del servicio. Verifica las condiciones actuales en treatwell.es. Agenda de Reservas, en cambio, cobra una cuota fija de <span data-price-key="service_business.monthly">19</span>€/mes sin ninguna comisión.'
+              a: 'Sí. Treatwell funciona como marketplace: no cobra cuota mensual fija, sino una comisión por cada reserva gestionada en su plataforma. La comisión exacta depende del contrato individual; se estima entre el 20 % y el 25 % del valor del servicio. Verifica las condiciones actuales en treatwell.es. Agenda de Reservas, en cambio, cobra una cuota fija de <span data-price-key="service_business.monthly">29</span>€/mes sin ninguna comisión.'
             },
             {
               q: '¿Qué pasa con mis clientes si dejo Treatwell?',
@@ -570,7 +570,7 @@ const schema = {
             {
               href: '/precios',
               label: 'ver todos los planes de Agenda de Reservas',
-              desc: 'Planes desde <span data-price-key="service_business.monthly">19</span>€/mes. Prueba 14 días sin tarjeta.',
+              desc: 'Planes desde <span data-price-key="service_business.monthly">29</span>€/mes. Prueba 15 días sin tarjeta.',
             },
             {
               href: '/guias/reducir-ausencias',
@@ -600,7 +600,7 @@ const schema = {
           </span>
         </h2>
         <p class="text-gray-400 mb-2">Sin comisiones · Sin permanencia · Soporte humano en español</p>
-        <p class="text-gray-500 text-sm mb-8">Prueba gratis 14 días — sin tarjeta de crédito</p>
+        <p class="text-gray-500 text-sm mb-8">Prueba gratis 15 días — sin tarjeta de crédito</p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
           <a
             href="https://app.agendadereservas.com"

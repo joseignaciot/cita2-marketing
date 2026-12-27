@@ -9,12 +9,12 @@ import { Check, TriangleAlert, Trophy } from '@lucide/astro';
 
 // Precios leídos de pricing.json en build-time
 const svcPlan = pricingData.businessTypes.find(bt => bt.id === 'servicios');
-const svcPrice = svcPlan?.monthly ?? 19;
+const svcPrice = svcPlan?.monthly ?? 29;
 const reservioProPrice = 63; // competidor — verificado reservio.com/es abril 2026
 const savingAnnual = (reservioProPrice - svcPrice) * 12;
 
 const pageTitle = 'Reservio vs Agenda de Reservas (2026) | Soporte local en español';
-const pageDescription = 'Reservio (alemán) vs Agenda de Reservas (española). WhatsApp disponible, soporte en español nativo y 19€/mes para todo tu equipo. Precios reales 2026.';
+const pageDescription = 'Reservio (alemán) vs Agenda de Reservas (española). WhatsApp disponible, soporte en español nativo y 29€/mes para todo tu equipo. Precios reales 2026.';
 const canonicalUrl = 'https://agendadereservas.com/vs/reservio/';
 
 const schema = {
@@ -29,8 +29,8 @@ const schema = {
 };
 
 const comparisonRows = [
-  { feature: 'Precio plan básico', agendadereservas: `<span data-price-key="service_business.monthly">${svcPrice}</span>€/mes (IA, comunicaciones e informes incluidos)`, reservio: '0€ (limitado) / 31€ (pro)', winner: 'agendadereservas' },
-  { feature: 'Precio plan premium', agendadereservas: `<span data-price-key="service_business.monthly">${svcPrice}</span>€ (\u00fanico plan)`, reservio: `${reservioProPrice}€/mes (max 5 staff)`, winner: 'agendadereservas' },
+  { feature: 'Precio plan básico', agendadereservas: `<span data-price-key="service_business.monthly">${svcPrice}</span>€/mes (comunicaciones e informes incluidos)`, reservio: '0€ (limitado) / 31€ (pro)', winner: 'agendadereservas' },
+  { feature: 'Precio plan premium', agendadereservas: `<span data-price-key="service_business.monthly">${svcPrice}</span>€ (plan base)`, reservio: `${reservioProPrice}€/mes (max 5 staff)`, winner: 'agendadereservas' },
   { feature: 'Usuarios/staff', agendadereservas: 'Ilimitados', reservio: 'Limitado por plan', winner: 'agendadereservas' },
   { feature: 'Reservas mensuales', agendadereservas: 'Ilimitadas', reservio: 'Limitadas en plan gratis', winner: 'agendadereservas' },
   { feature: 'Soporte en español', agendadereservas: `${tableIcon('check','text-green-600')} Nativo (chat/email)`, reservio: `${tableIcon('warn','text-amber-500')} Inglés/Alemán principal`, winner: 'agendadereservas' },
@@ -136,7 +136,7 @@ const comparisonRows = [
     <section class="py-16 bg-blue-600 text-white text-center">
       <div class="container mx-auto px-4">
         <h2 class="text-2xl font-bold mb-4">¿Prefieres soporte local?</h2>
-        <p class="mb-6">Prueba Agenda de Reservas gratis 14 días. Sin tarjeta.</p>
+        <p class="mb-6">Prueba Agenda de Reservas gratis 15 días. Sin tarjeta.</p>
         <a href="https://app.agendadereservas.com" class="inline-block px-8 py-4 bg-white text-blue-600 rounded-lg font-semibold hover:bg-gray-100">
           Empezar prueba gratuita →
         </a>

@@ -17,7 +17,7 @@ import {
 } from '../utils/pricingCalculations.js';
 
 // ─── Constantes de referencia ────────────────────────────────────────────────
-const OUR_PRICE     = 19;
+const OUR_PRICE     = 29;
 const AGENDAPRO_PPE = 49;
 const RESERVIO_BASE = 31;
 const RESERVIO_PPS  = 26.25;
@@ -35,7 +35,7 @@ describe('buildPricingTable – tabla comparativa estética', () => {
     assert.equal(table.length, 3);
   });
 
-  it('nuestro precio es siempre 19€ sin importar nº de empleados', () => {
+  it('nuestro precio es siempre 29€ sin importar nº de empleados', () => {
     for (const row of table) assert.equal(row.agendadereservas, OUR_PRICE);
   });
 
@@ -52,9 +52,9 @@ describe('buildPricingTable – tabla comparativa estética', () => {
   });
 
   it('ahorro anual vs AgendaPro es correcto (diferencia mensual × 12)', () => {
-    assert.equal(table[0].savingVsAgendaproAnnual, (49  - 19) * 12); // 360
-    assert.equal(table[1].savingVsAgendaproAnnual, (147 - 19) * 12); // 1.536
-    assert.equal(table[2].savingVsAgendaproAnnual, (245 - 19) * 12); // 2.712
+    assert.equal(table[0].savingVsAgendaproAnnual, (49  - 29) * 12); // 240
+    assert.equal(table[1].savingVsAgendaproAnnual, (147 - 29) * 12); // 1.416
+    assert.equal(table[2].savingVsAgendaproAnnual, (245 - 29) * 12); // 2.592
   });
 
   it('ningún ahorro es negativo (siempre somos más baratos que AgendaPro)', () => {
@@ -68,25 +68,25 @@ describe('buildPricingTable – tabla comparativa estética', () => {
 
 // ─── 2. annualSaving – cálculo de ahorro anual (data-price-saving-annual) ────
 describe('annualSaving – ahorro anual en banners comparativos', () => {
-  it('(147 - 19) × 12 = 1.536€ — caso peluquerías vs AgendaPro', () => {
-    assert.equal(annualSaving(19, 147), 1536);
+  it('(147 - 29) × 12 = 1.416€ — caso peluquerías vs AgendaPro', () => {
+    assert.equal(annualSaving(29, 147), 1416);
   });
 
-  it('(49 - 19) × 12 = 360€ — 1 empleado', () => {
-    assert.equal(annualSaving(19, 49), 360);
+  it('(49 - 29) × 12 = 240€ — 1 empleado', () => {
+    assert.equal(annualSaving(29, 49), 240);
   });
 
-  it('(245 - 19) × 12 = 2.712€ — 5 empleados vs AgendaPro', () => {
-    assert.equal(annualSaving(19, 245), 2712);
+  it('(245 - 29) × 12 = 2.592€ — 5 empleados vs AgendaPro', () => {
+    assert.equal(annualSaving(29, 245), 2592);
   });
 
-  it('restaurantes (24€) vs TheFork (~175€): (175 - 24) × 12 = 1.812€', () => {
-    assert.equal(annualSaving(24, 175), 1812);
+  it('restaurantes (39€) vs TheFork (~175€): (175 - 39) × 12 = 1.632€', () => {
+    assert.equal(annualSaving(39, 175), 1632);
   });
 
   it('el resultado es siempre positivo cuando nuestro precio es menor', () => {
-    assert.ok(annualSaving(19, 147) > 0);
-    assert.ok(annualSaving(24, 175) > 0);
+    assert.ok(annualSaving(29, 147) > 0);
+    assert.ok(annualSaving(39, 175) > 0);
     assert.ok(annualSaving(29, 50) > 0); // turismo
   });
 
@@ -99,20 +99,20 @@ describe('annualSaving – ahorro anual en banners comparativos', () => {
 describe('resolvePricing – merge datos de API con valores por defecto', () => {
   it('usa fallbacks completos cuando la API devuelve null', () => {
     const { pricing, competitors } = resolvePricing(null, DEFAULT_PRICING, DEFAULT_COMPETITORS);
-    assert.equal(pricing.service_business.monthly, 19);
-    assert.equal(pricing.restaurant.monthly, 24);
+    assert.equal(pricing.service_business.monthly, 29);
+    assert.equal(pricing.restaurant.monthly, 39);
     assert.equal(competitors.agendapro.price_per_employee, 49);
     assert.equal(competitors.reservio.base_price, 31);
   });
 
   it('override correcto cuando la API sube nuestro precio', () => {
     const apiData = {
-      pricing:     { service_business: { monthly: 22, yearly: 220 } },
+      pricing:     { service_business: { monthly: 32, yearly: 320 } },
       competitors: {},
     };
     const { pricing } = resolvePricing(apiData, DEFAULT_PRICING, DEFAULT_COMPETITORS);
-    assert.equal(pricing.service_business.monthly, 22);
-    assert.equal(pricing.restaurant.monthly, 24); // sin cambiar
+    assert.equal(pricing.service_business.monthly, 32);
+    assert.equal(pricing.restaurant.monthly, 39); // sin cambiar
   });
 
   it('override de competitor mantiene otros del fallback', () => {
@@ -129,7 +129,7 @@ describe('resolvePricing – merge datos de API con valores por defecto', () => 
     const apiData = { pricing: { service_business: { monthly: 25, yearly: 250 } } };
     const { pricing } = resolvePricing(apiData, DEFAULT_PRICING, DEFAULT_COMPETITORS);
     assert.equal(pricing.addon_whatsapp.monthly, 28);
-    assert.equal(pricing.restaurant.monthly, 24);
+    assert.equal(pricing.restaurant.monthly, 39);
     assert.equal(pricing.tourism_activities.monthly, 29);
   });
 
@@ -143,12 +143,12 @@ describe('resolvePricing – merge datos de API con valores por defecto', () => 
 
 // ─── 4. DEFAULT_PRICING – integridad de valores actuales de la BD ─────────────
 describe('DEFAULT_PRICING – valores actuales en system_settings', () => {
-  it('service_business.monthly = 19€', () => {
-    assert.equal(DEFAULT_PRICING.service_business.monthly, 19);
+  it('service_business.monthly = 29€', () => {
+    assert.equal(DEFAULT_PRICING.service_business.monthly, 29);
   });
 
-  it('restaurant.monthly = 24€', () => {
-    assert.equal(DEFAULT_PRICING.restaurant.monthly, 24);
+  it('restaurant.monthly = 39€', () => {
+    assert.equal(DEFAULT_PRICING.restaurant.monthly, 39);
   });
 
   it('tourism_activities.monthly = 29€', () => {
@@ -172,6 +172,31 @@ describe('DEFAULT_PRICING – valores actuales en system_settings', () => {
   it('addon_whatsapp.yearly equivale a 10 meses', () => {
     assert.equal(DEFAULT_PRICING.addon_whatsapp.yearly,
                  DEFAULT_PRICING.addon_whatsapp.monthly * 10);
+  });
+
+  it('módulos de pago: asistente de voz, facturación y bandeja de correo', () => {
+    assert.deepEqual(DEFAULT_PRICING.addon_voice_assistant,     { monthly: 29, yearly: 290 });
+    assert.deepEqual(DEFAULT_PRICING.addon_invoicing,           { monthly: 29, yearly: 290 });
+    assert.deepEqual(DEFAULT_PRICING.addon_invoicing_certified, { monthly: 42, yearly: 420 });
+    assert.deepEqual(DEFAULT_PRICING.addon_email_inbox,         { monthly: 29, yearly: 290 });
+  });
+
+  it('motor de reservas online: 30€/mes y anual de 11 meses (1 mes gratis)', () => {
+    assert.deepEqual(DEFAULT_PRICING.addon_booking_engine, { monthly: 30, yearly: 330 });
+    assert.equal(DEFAULT_PRICING.addon_booking_engine.yearly,
+                 DEFAULT_PRICING.addon_booking_engine.monthly * 11);
+  });
+
+  it('widget de reservas y dominio propio no tienen coste', () => {
+    assert.deepEqual(DEFAULT_PRICING.addon_booking_widget, { monthly: 0, yearly: 0 });
+    assert.deepEqual(DEFAULT_PRICING.addon_custom_domain,  { monthly: 0, yearly: 0 });
+  });
+
+  it('el anual equivale a 10 meses en todo salvo el motor de reservas', () => {
+    for (const [key, price] of Object.entries(DEFAULT_PRICING)) {
+      if (key === 'addon_booking_engine') continue;
+      assert.equal(price.yearly, price.monthly * 10, key);
+    }
   });
 });
 
@@ -199,7 +224,7 @@ describe('DEFAULT_COMPETITORS – integridad de datos de competidores', () => {
 describe('buildPricingTable – tamaños de equipo custom', () => {
   it('funciona con tamaños [2, 4, 6]', () => {
     const table = buildPricingTable({
-      ourMonthly: 19, agendaproPPE: 49,
+      ourMonthly: 29, agendaproPPE: 49,
       reservioBase: 31, reservioPPS: 26.25,
       sizes: [2, 4, 6],
     });
@@ -211,10 +236,10 @@ describe('buildPricingTable – tamaños de equipo custom', () => {
 
   it('nuestro precio es siempre flat independientemente del tamaño', () => {
     const table = buildPricingTable({
-      ourMonthly: 19, agendaproPPE: 49,
+      ourMonthly: 29, agendaproPPE: 49,
       reservioBase: 31, reservioPPS: 26.25,
       sizes: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
     });
-    for (const row of table) assert.equal(row.agendadereservas, 19);
+    for (const row of table) assert.equal(row.agendadereservas, 29);
   });
 });

@@ -23,7 +23,7 @@ const featureCategories = [
     title: 'Reservas y Agenda',
     icon: 'calendar',
     features: [
-      { name: 'Página de reservas personalizada', desc: 'Tu propia URL con tu logo, colores y servicios. Los clientes reservan 24/7 sin llamar.' },
+      { name: 'Página de reservas personalizada', desc: 'Tu propia URL con tu logo, colores y servicios. Los clientes reservan 24/7 sin llamar. Con el módulo Motor de reservas online, +<span data-price-key="addon_booking_engine.monthly">30</span>€/mes.' },
       { name: 'Calendario multivista', desc: 'Vista diaria, semanal y mensual. Arrastra y suelta para reorganizar citas.' },
       { name: 'Múltiples calendarios', desc: 'Gestiona varias sillas, cabinas, profesionales o salas desde un solo panel.' },
       { name: 'Bloqueos y vacaciones', desc: 'Bloquea días enteros, horas específicas o marca vacaciones fácilmente.' },
@@ -66,7 +66,7 @@ const featureCategories = [
       { name: 'Depósitos configurables', desc: 'Pide señal para reservas grandes o especiales y explica a tu cliente por qué pides anticipo o garantía. Requiere el módulo de Cobros Online.' },
       { name: 'Bonos y paquetes', desc: 'Vende sesiones múltiples. El sistema controla sesiones usadas/pendientes.' },
       { name: 'Gift cards', desc: 'Vende regalos digitales para tu negocio. Perfecto para Navidad.' },
-      { name: 'Facturación a tus clientes', desc: 'Emite facturas de tus reservas con PDF en el idioma del cliente y envío por email. La emisión automática es opcional: la activas tú.' },
+      { name: 'Facturación a tus clientes', desc: 'Emite facturas de tus reservas con PDF en el idioma del cliente y envío por email. La emisión automática es opcional: la activas tú. Módulo opcional de Facturación, +<span data-price-key="addon_invoicing.monthly">29</span>€/mes.' },
       { name: 'Control de ingresos', desc: 'Dashboard con ingresos diarios, semanales y mensuales.' },
       { name: 'Privacidad de importes', desc: 'Bloquea los importes en el panel y destápalos con un PIN, también en el calendario y solo en ese momento.' },
       { name: 'Precios ocultos al cliente', desc: 'Si lo prefieres, no muestres los precios en tu página pública, en el correo ni en el pago online.' },
@@ -93,7 +93,7 @@ const featureCategories = [
       { name: 'Stripe y Redsys', desc: 'Procesamiento de pagos seguro. Parte del módulo opcional de Cobros Online.' },
       { name: 'Zapier (próximamente)', desc: 'Conecta con 5,000+ aplicaciones más.' },
       { name: 'API REST', desc: 'Para desarrolladores: integra Agenda de Reservas con tus sistemas.' },
-      { name: 'Widgets embed', desc: 'Inserta tu calendario de reservas en cualquier web.' },
+      { name: 'Widgets embed', desc: 'Inserta tu calendario de reservas en cualquier web. Sin coste adicional sobre el módulo Motor de reservas online.' },
     ]
   }
 ];
@@ -110,11 +110,11 @@ const featureCategories = [
           Todo lo que incluye Agenda de Reservas
         </h1>
         <p class="text-xl text-gray-600 max-w-2xl mx-auto mb-8">
-          Un plan base por tipo de negocio con todo lo esencial incluido, sin límites de citas ni usuarios. WhatsApp, SMS y cobros online, disponibles como módulos opcionales.
+          Un plan base por tipo de negocio con todo lo esencial incluido, sin límites de citas ni usuarios. El motor de reservas online, WhatsApp, SMS, cobros online y facturación, disponibles como módulos opcionales.
         </p>
         <div class="flex flex-wrap justify-center gap-4">
           <a href="https://app.agendadereservas.com" class="px-8 py-4 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors">
-            Prueba gratis 14 días →
+            Prueba gratis 15 días →
           </a>
           <a href="#funcionalidades" class="px-8 py-4 bg-white text-blue-600 border-2 border-blue-600 rounded-lg font-semibold hover:bg-blue-50 transition-colors">
             Ver todas las funciones
@@ -148,7 +148,7 @@ const featureCategories = [
     <section class="py-16 bg-blue-600 text-white">
       <div class="container mx-auto px-4 max-w-4xl text-center">
         <h2 class="text-2xl md:text-3xl font-bold mb-6">
-          Todo esto por <span data-price-key="service_business.monthly">19</span>€/mes
+          Plan base desde <span data-price-key="service_business.monthly">29</span>€/mes
         </h2>
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8 text-sm">
           <div class="bg-white/10 rounded-lg p-4">
@@ -169,7 +169,7 @@ const featureCategories = [
           </div>
         </div>
         <p class="text-blue-100">
-          Sin comisiones · Sin límites ocultos · Sin costes extra
+          Sin comisiones · Sin límites ocultos · Módulos opcionales aparte
         </p>
       </div>
     </section>
@@ -189,14 +189,14 @@ const featureCategories = [
               </tr>
             </thead>
             <tbody class="text-sm">
-              <tr class="border-t"><td class="p-4">Reservas online</td><td class="p-4 text-center text-green-600"><Icon icon={Check} size={16} /></td><td class="p-4 text-center text-green-600"><Icon icon={Check} size={16} /></td><td class="p-4 text-center text-green-600"><Icon icon={Check} size={16} /></td></tr>
+              <tr class="border-t"><td class="p-4">Reservas online</td><td class="p-4 text-center text-yellow-500"><Icon icon={Coins} size={16} /></td><td class="p-4 text-center text-green-600"><Icon icon={Check} size={16} /></td><td class="p-4 text-center text-green-600"><Icon icon={Check} size={16} /></td></tr>
               <tr class="border-t bg-gray-50"><td class="p-4">Recordatorios email</td><td class="p-4 text-center text-green-600"><Icon icon={Check} size={16} /></td><td class="p-4 text-center text-green-600"><Icon icon={Check} size={16} /></td><td class="p-4 text-center text-green-600"><Icon icon={Check} size={16} /></td></tr>
               <tr class="border-t"><td class="p-4">WhatsApp Business</td><td class="p-4 text-center text-yellow-500"><Icon icon={Coins} size={16} /></td><td class="p-4 text-center text-red-500"><Icon icon={X} size={16} /></td><td class="p-4 text-center text-red-500"><Icon icon={X} size={16} /></td></tr>
               <tr class="border-t bg-gray-50"><td class="p-4">Recordatorios SMS</td><td class="p-4 text-center text-yellow-500"><Icon icon={Coins} size={16} /></td><td class="p-4 text-center text-yellow-500"><Icon icon={Coins} size={16} /></td><td class="p-4 text-center text-yellow-500"><Icon icon={Coins} size={16} /></td></tr>
               <tr class="border-t"><td class="p-4">Pagos online</td><td class="p-4 text-center text-yellow-500"><Icon icon={Coins} size={16} /></td><td class="p-4 text-center text-green-600"><Icon icon={Check} size={16} /></td><td class="p-4 text-center text-green-600"><Icon icon={Check} size={16} /></td></tr>
               <tr class="border-t bg-gray-50"><td class="p-4">Bonos/paquetes</td><td class="p-4 text-center text-green-600"><Icon icon={Check} size={16} /></td><td class="p-4 text-center text-red-500"><Icon icon={X} size={16} /></td><td class="p-4 text-center text-yellow-500"><Icon icon={TriangleAlert} size={16} /></td></tr>
               <tr class="border-t"><td class="p-4">Usuarios ilimitados</td><td class="p-4 text-center text-green-600"><Icon icon={Check} size={16} /></td><td class="p-4 text-center text-red-500"><Icon icon={X} size={16} /></td><td class="p-4 text-center text-red-500"><Icon icon={X} size={16} /></td></tr>
-              <tr class="border-t bg-gray-50"><td class="p-4">Precio (3 empleados)</td><td class="p-4 text-center font-bold text-green-600"><span data-price-key="service_business.monthly">19</span>€</td><td class="p-4 text-center font-bold">147€</td><td class="p-4 text-center font-bold">63€</td></tr>
+              <tr class="border-t bg-gray-50"><td class="p-4">Precio (3 empleados)</td><td class="p-4 text-center font-bold text-green-600"><span data-price-key="service_business.monthly">29</span>€</td><td class="p-4 text-center font-bold">147€</td><td class="p-4 text-center font-bold">63€</td></tr>
             </tbody>
           </table>
         </div>
@@ -213,7 +213,7 @@ const featureCategories = [
           ¿Listo para probar todas estas funcionalidades?
         </h2>
         <p class="text-gray-600 mb-8 max-w-xl mx-auto">
-          14 días gratis, sin tarjeta. Acceso completo a todas las funciones.
+          15 días gratis, sin tarjeta. Acceso completo a todas las funciones.
         </p>
         <a 
           href="https://app.agendadereservas.com"

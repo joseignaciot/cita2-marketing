@@ -28,7 +28,7 @@ const schema = {
       operatingSystem: 'Web',
       offers: {
         '@type': 'Offer',
-        price: '24',
+        price: '39',
         priceCurrency: 'EUR',
         priceValidUntil: '2026-12-31'
       },
@@ -41,7 +41,7 @@ const schema = {
           name: '¿Realmente ahorro dinero vs ElTenedor?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Sí. ElTenedor cobra 12-15% por reserva. Si facturas 10.000€/mes en reservas online, pagas 1.200-1.500€ de comisión. Con Agenda de Reservas pagas 24€ fijos. Ahorro mensual: hasta 1.476€.'
+            text: 'Sí. ElTenedor cobra 12-15% por reserva. Si facturas 10.000€/mes en reservas online, pagas 1.200-1.500€ de comisión. Con Agenda de Reservas pagas 39€ fijos. Ahorro mensual: hasta 1.461€.'
           }
         },
         {
@@ -87,7 +87,7 @@ const schema = {
     <HeroV2
       title={heroTitle}
       subtitle={heroSubtitle}
-      ctaText="Prueba gratis 14 días"
+      ctaText="Prueba gratis 15 días"
       ctaHref="https://app.agendadereservas.com"
       secondaryCta={{ text: 'Ver comparativa real', href: '#comparativa' }}
     />
@@ -197,7 +197,7 @@ const schema = {
           <!-- Agenda de Reservas -->
           <div class="bg-white rounded-2xl border-2 border-green-400 p-6 shadow-lg relative">
             <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full">
-              Mejor precio <Icon icon={Check} size={16} />
+              Cuota fija, sin comisiones <Icon icon={Check} size={16} />
             </div>
             <div class="flex items-center gap-2 mb-4">
               <Icon icon={CalendarDays} size={24} class="text-green-600" />
@@ -209,7 +209,7 @@ const schema = {
             <div class="space-y-3 text-sm mb-4">
               <div class="flex justify-between">
                 <span class="text-gray-500">Cuota mensual</span>
-                <span class="font-semibold text-green-600"><span data-price-key="restaurant.monthly">24</span>€/mes</span>
+                <span class="font-semibold text-green-600"><span data-price-key="restaurant.monthly">39</span>€/mes</span>
               </div>
               <div class="flex justify-between">
                 <span class="text-gray-500">Comisión por comensal</span>
@@ -221,7 +221,7 @@ const schema = {
               </div>
               <div class="border-t pt-3 flex justify-between">
                 <span class="font-bold">Total con WhatsApp</span>
-                <span class="font-extrabold text-green-600 text-lg"><span data-price-calc="restaurant.monthly+addon_whatsapp.monthly">52</span>€/mes</span>
+                <span class="font-extrabold text-green-600 text-lg"><span data-price-calc="restaurant.monthly+addon_whatsapp.monthly">67</span>€/mes</span>
               </div>
             </div>
             <ul class="text-xs text-gray-600 space-y-1">
@@ -234,9 +234,9 @@ const schema = {
 
         <div class="text-center mt-10">
           <p class="text-xl font-bold text-gray-900">
-            Ahorro vs TheFork: <span class="text-green-600">hasta <span data-price-saving-annual="restaurant.monthly+addon_whatsapp.monthly:475">5.076</span>€/año</span>
+            Ahorro vs TheFork: <span class="text-green-600">hasta <span data-price-saving-annual="restaurant.monthly+addon_whatsapp.monthly:475">4.896</span>€/año</span>
           </p>
-          <p class="text-sm text-gray-500 mt-1">(475€ TheFork - <span data-price-calc="restaurant.monthly+addon_whatsapp.monthly">52</span>€) × 12 meses</p>
+          <p class="text-sm text-gray-500 mt-1">(475€ TheFork - <span data-price-calc="restaurant.monthly+addon_whatsapp.monthly">67</span>€) × 12 meses</p>
         </div>
       </div>
     </section>
@@ -280,10 +280,10 @@ const schema = {
 
     <section class="section-apple bg-gray-900">
       <div class="container-apple text-center">
-        <h2 class="text-headline text-white mb-4">Deja de pagar comisiones.<br/><span class="text-green-400">Empieza hoy por <span data-price-key="restaurant.monthly">24</span>€/mes.</span></h2>
+        <h2 class="text-headline text-white mb-4">Deja de pagar comisiones.<br/><span class="text-green-400">Empieza hoy por <span data-price-key="restaurant.monthly">39</span>€/mes.</span></h2>
         <p class="text-gray-400 mb-8">Únete a 200+ restaurantes que ya gestionan sus reservas sin TheFork.</p>
         <a href="https://app.agendadereservas.com" class="inline-block bg-white text-gray-900 font-bold px-10 py-4 rounded-2xl hover:bg-gray-100 transition-colors">
-          Prueba gratis 14 días — sin tarjeta
+          Prueba gratis 15 días — sin tarjeta
         </a>
       </div>
     </section>

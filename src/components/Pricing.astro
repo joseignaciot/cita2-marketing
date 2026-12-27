@@ -21,18 +21,18 @@ const defaultPlans: PricingPlan[] = [
   {
     name: 'Profesional',
     priceKey: 'service_business.monthly',
-    priceValue: 19,
+    priceValue: 29,
     period: '/mes',
     description: 'Todo lo que necesitas para gestionar tu negocio sin complicaciones.',
     features: [
-      'Reservas online ilimitadas',
+      'Reservas ilimitadas',
       'Recordatorios automáticos por email',
       'Calendario visual',
       'CRM clientes completo',
-      'Página de reservas personalizada',
-      'Chat con IA, traducción y asistente del panel',
+      'Traducción y asistente del panel',
       'Communication Hub (historial, plantillas, informes)',
-      'Soporte por email y chat'
+      'Soporte por email y chat',
+      'Reservas online y chat con IA: módulo Motor de reservas online (+<span data-price-key="addon_booking_engine.monthly">30</span>€/mes)'
     ],
     cta: 'Empezar prueba gratis',
     ctaHref: 'https://app.agendadereservas.com',
@@ -42,7 +42,7 @@ const defaultPlans: PricingPlan[] = [
 
 const { 
   title = 'Precio simple, sin sorpresas', 
-  subtitle = 'Un plan, todo incluido. Sin comisiones por reserva ni límites ocultos.',
+  subtitle = 'Un plan base por negocio. Sin comisiones por reserva ni límites ocultos.',
   plans = defaultPlans 
 } = Astro.props;
 ---
@@ -99,9 +99,7 @@ const {
                 <svg class={`w-5 h-5 mt-0.5 ${plan.popular ? 'text-primary-200' : 'text-success'}`} fill="currentColor" viewBox="0 0 20 20">
                   <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
                 </svg>
-                <span class={plan.popular ? 'text-primary-50' : 'text-gray-600'}>
-                  {feature}
-                </span>
+                <span class={plan.popular ? 'text-primary-50' : 'text-gray-600'} set:html={feature} />
               </li>
             ))}
           </ul>

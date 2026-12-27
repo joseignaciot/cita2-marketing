@@ -10,14 +10,14 @@ import { Check, X, Globe, MessageCircle, Lock, Euro, Timer, Receipt } from '@luc
 
 // Precios de build-time desde pricing.json — fuente de verdad
 const svcPlan = pricingData.businessTypes.find(bt => bt.id === 'servicios');
-const svcPrice = svcPlan?.monthly ?? 19;
+const svcPrice = svcPlan?.monthly ?? 29;
 const whatsappAddon = pricingData.addons.find(a => a.id === 'whatsapp');
 const whatsappPrice = whatsappAddon?.price ?? 28;
 const pagosAddon = pricingData.addons.find(a => a.id === 'pagos');
 const pagosPrice = pagosAddon?.price ?? 18;
 
 const pageTitle = 'Alternativa a Acuity Scheduling en español | Agenda de Reservas';
-const pageDescription = 'Acuity Scheduling sin soporte en español y con datos en EE.UU. Agenda de Reservas: la alternativa con RGPD, WhatsApp nativo y soporte humano en español desde 19€/mes.';
+const pageDescription = 'Acuity Scheduling sin soporte en español y con datos en EE.UU. Agenda de Reservas: la alternativa con RGPD, WhatsApp nativo y soporte humano en español desde 29€/mes.';
 const canonicalUrl = 'https://agendadereservas.com/vs/acuity/';
 
 // Tabla comparativa Acuity Scheduling vs Agenda de Reservas
@@ -94,7 +94,7 @@ const comparativa = [
   {
     feature: 'Prueba gratuita',
     acuity: '7 días',
-    agenda: '14 días sin tarjeta',
+    agenda: '15 días sin tarjeta',
     winner: 'agenda',
   },
   {
@@ -138,7 +138,7 @@ const schema = {
           name: '¿Cuánto cuesta Acuity Scheduling en euros?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Acuity Scheduling factura en dólares americanos (USD), no en euros. A junio de 2026, los planes orientativos son: Emerging ~16 USD/mes (1 profesional), Growing ~27 USD/mes (hasta 6 calendarios) y Powerhouse ~61 USD/mes (hasta 36 calendarios). Al convertir a euros, el tipo de cambio añade variabilidad al coste mensual. Verifica los precios actuales en acuityscheduling.com. Agenda de Reservas cobra en euros: desde <span data-price-key="service_business.monthly">19</span>€/mes con todos los profesionales incluidos.'
+            text: 'Acuity Scheduling factura en dólares americanos (USD), no en euros. A junio de 2026, los planes orientativos son: Emerging ~16 USD/mes (1 profesional), Growing ~27 USD/mes (hasta 6 calendarios) y Powerhouse ~61 USD/mes (hasta 36 calendarios). Al convertir a euros, el tipo de cambio añade variabilidad al coste mensual. Verifica los precios actuales en acuityscheduling.com. Agenda de Reservas cobra en euros: desde <span data-price-key="service_business.monthly">29</span>€/mes con todos los profesionales incluidos.'
           }
         },
         {
@@ -146,7 +146,7 @@ const schema = {
           name: '¿Cuál es la mejor alternativa a Acuity Scheduling para negocios de servicios en España?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Para negocios de servicios presenciales en España (peluquerías, clínicas, fisioterapia, spas, estudios de tatuaje), Agenda de Reservas es la alternativa más completa a Acuity: interfaz y soporte al 100 % en español, recordatorios por WhatsApp Business, gestión de múltiples profesionales incluida en el precio base, cobro online opcional y servidores en la UE conformes al RGPD, todo desde 19€/mes sin comisiones por reserva y con 14 días de prueba sin tarjeta.'
+            text: 'Para negocios de servicios presenciales en España (peluquerías, clínicas, fisioterapia, spas, estudios de tatuaje), Agenda de Reservas es la alternativa más completa a Acuity: interfaz y soporte al 100 % en español, recordatorios por WhatsApp Business, gestión de múltiples profesionales incluida en el precio base, cobro online opcional y servidores en la UE conformes al RGPD, todo desde 29€/mes sin comisiones por reserva y con 15 días de prueba sin tarjeta.'
           }
         }
       ]
@@ -226,7 +226,7 @@ const schema = {
           </p>
           <div class="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="https://app.agendadereservas.com" class="btn-apple-primary px-8 py-4">
-              Probar gratis 14 dias — sin tarjeta
+              Probar gratis 15 dias — sin tarjeta
             </a>
             <a href="#comparativa" class="btn-apple-secondary px-8 py-4">
               Ver comparativa completa
@@ -372,7 +372,7 @@ const schema = {
             },
             {
               titulo: 'Prueba gratuita más corta',
-              desc: 'Acuity ofrece 7 días de prueba, frente a los 14 días sin tarjeta de Agenda de Reservas. Evaluar un software de gestión de agenda en 7 días es justo: necesitas al menos una semana completa de operación real para valorar recordatorios, flujo de reservas y experiencia del cliente.',
+              desc: 'Acuity ofrece 7 días de prueba, frente a los 15 días sin tarjeta de Agenda de Reservas. Evaluar un software de gestión de agenda en 7 días es justo: necesitas al menos una semana completa de operación real para valorar recordatorios, flujo de reservas y experiencia del cliente.',
               icono: Timer,
               tipo: 'problema',
             },
@@ -548,11 +548,11 @@ const schema = {
             },
             {
               q: '¿Cuánto cuesta Acuity Scheduling en euros?',
-              a: 'Acuity Scheduling factura en dólares americanos (USD), no en euros. Los planes orientativos son: Emerging ~16 USD/mes (1 profesional), Growing ~27 USD/mes (hasta 6 calendarios) y Powerhouse ~61 USD/mes (hasta 36 calendarios). Al convertir a euros, el tipo de cambio añade variabilidad. Verifica los precios actuales en acuityscheduling.com. Agenda de Reservas cobra en euros: desde <span data-price-key="service_business.monthly">19</span>€/mes con todos los profesionales incluidos.'
+              a: 'Acuity Scheduling factura en dólares americanos (USD), no en euros. Los planes orientativos son: Emerging ~16 USD/mes (1 profesional), Growing ~27 USD/mes (hasta 6 calendarios) y Powerhouse ~61 USD/mes (hasta 36 calendarios). Al convertir a euros, el tipo de cambio añade variabilidad. Verifica los precios actuales en acuityscheduling.com. Agenda de Reservas cobra en euros: desde <span data-price-key="service_business.monthly">29</span>€/mes con todos los profesionales incluidos.'
             },
             {
               q: '¿Cuál es la mejor alternativa a Acuity Scheduling para negocios de servicios en España?',
-              a: 'Para negocios de servicios presenciales en España (peluquerías, clínicas, fisioterapia, spas, estudios de tatuaje), Agenda de Reservas es la alternativa más completa: interfaz y soporte al 100 % en español, recordatorios por WhatsApp Business disponibles, gestión de múltiples profesionales incluida en el precio base, cobro online opcional y servidores en la UE conformes al RGPD, todo desde <span data-price-key="service_business.monthly">19</span>€/mes sin comisiones por reserva y con 14 días de prueba gratuita sin tarjeta.'
+              a: 'Para negocios de servicios presenciales en España (peluquerías, clínicas, fisioterapia, spas, estudios de tatuaje), Agenda de Reservas es la alternativa más completa: interfaz y soporte al 100 % en español, recordatorios por WhatsApp Business disponibles, gestión de múltiples profesionales incluida en el precio base, cobro online opcional y servidores en la UE conformes al RGPD, todo desde <span data-price-key="service_business.monthly">29</span>€/mes sin comisiones por reserva y con 15 días de prueba gratuita sin tarjeta.'
             }
           ].map(({ q, a }) => (
             <div class="border border-gray-200 rounded-xl overflow-hidden bg-white">
@@ -598,7 +598,7 @@ const schema = {
             {
               href: '/precios',
               label: 'ver planes de Agenda de Reservas',
-              desc: 'Planes desde <span data-price-key="service_business.monthly">19</span>€/mes. Prueba 14 días sin tarjeta de crédito.',
+              desc: 'Planes desde <span data-price-key="service_business.monthly">29</span>€/mes. Prueba 15 días sin tarjeta de crédito.',
             },
           ].map(({ href, label, desc }) => (
             <a
@@ -623,7 +623,7 @@ const schema = {
           </span>
         </h2>
         <p class="text-gray-400 mb-2">WhatsApp · Multi-profesional · RGPD · Soporte humano en español</p>
-        <p class="text-gray-500 text-sm mb-8">Prueba gratis 14 dias — sin tarjeta de crédito</p>
+        <p class="text-gray-500 text-sm mb-8">Prueba gratis 15 dias — sin tarjeta de crédito</p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
           <a
             href="https://app.agendadereservas.com"

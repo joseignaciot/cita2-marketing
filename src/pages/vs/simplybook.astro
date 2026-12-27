@@ -11,14 +11,14 @@ import { Check, X } from '@lucide/astro';
 
 // Precios de build-time desde pricing.json — fuente de verdad
 const svcPlan = pricingData.businessTypes.find(bt => bt.id === 'servicios');
-const svcPrice = svcPlan?.monthly ?? 19;
+const svcPrice = svcPlan?.monthly ?? 29;
 const whatsappAddon = pricingData.addons.find(a => a.id === 'whatsapp');
 const whatsappPrice = whatsappAddon?.price ?? 28;
 const pagosAddon = pricingData.addons.find(a => a.id === 'pagos');
 const pagosPrice = pagosAddon?.price ?? 12;
 
 const pageTitle = 'Alternativa a SimplyBook para negocios en España | Agenda de Reservas';
-const pageDescription = 'SimplyBook.me es una herramienta global sin soporte nativo en español. Agenda de Reservas: soporte en español <2h, RGPD, WhatsApp y precios en EUR desde 19€/mes.';
+const pageDescription = 'SimplyBook.me es una herramienta global sin soporte nativo en español. Agenda de Reservas: soporte en español <2h, RGPD, WhatsApp y precios en EUR desde 29€/mes.';
 const canonicalUrl = 'https://agendadereservas.com/vs/simplybook/';
 
 // Tabla comparativa de funciones
@@ -68,7 +68,7 @@ const comparativa = [
   {
     feature: 'Plan gratuito',
     simplybook: `${tableIcon('check','text-green-600')} Plan Free (hasta 50 reservas/mes, funciones limitadas)`,
-    agenda: `${tableIcon('check','text-green-600')} Prueba 14 días completa, sin tarjeta`,
+    agenda: `${tableIcon('check','text-green-600')} Prueba 15 días completa, sin tarjeta`,
     winner: 'empate',
   },
   {
@@ -219,7 +219,7 @@ const schema = {
           </p>
           <div class="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="https://app.agendadereservas.com" class="btn-apple-primary px-8 py-4">
-              Probar gratis 14 días — sin tarjeta
+              Probar gratis 15 días — sin tarjeta
             </a>
             <a href="#comparativa" class="btn-apple-secondary px-8 py-4">
               Ver comparativa completa ↓
@@ -309,7 +309,7 @@ const schema = {
             <h3 class="font-bold text-gray-900 text-base mb-4">Agenda de Reservas — prueba gratuita</h3>
             <ul class="space-y-2 text-sm text-gray-800">
               {[
-                '14 días con acceso completo sin tarjeta',
+                '15 días con acceso completo sin tarjeta',
                 'Reservas ilimitadas durante la prueba',
                 'Staff/usuarios ilimitados',
                 'CRM de clientes completo',
@@ -329,7 +329,7 @@ const schema = {
         </div>
         <p class="text-sm text-gray-600">
           La principal diferencia en el modelo de prueba: SimplyBook.me tiene un plan gratuito permanente
-          pero limitado (50 reservas/mes), mientras que Agenda de Reservas ofrece 14 días con acceso
+          pero limitado (50 reservas/mes), mientras que Agenda de Reservas ofrece 15 días con acceso
           total para que evalúes la herramienta con tu negocio real, sin restricciones de volumen.
         </p>
       </div>
@@ -633,7 +633,7 @@ const schema = {
             {
               href: '/precios',
               label: 'ver planes de Agenda de Reservas',
-              desc: 'Planes desde <span data-price-key="service_business.monthly">19</span>€/mes. Prueba 14 días completa sin tarjeta de crédito.',
+              desc: 'Planes desde <span data-price-key="service_business.monthly">29</span>€/mes. Prueba 15 días completa sin tarjeta de crédito.',
             },
           ].map(({ href, label, desc }) => (
             <a
@@ -659,7 +659,7 @@ const schema = {
         </h2>
         <p class="text-gray-400 mb-2">Sin comisiones · Sin permanencia · Empresa española</p>
         <p class="text-gray-500 text-sm mb-8">
-          Prueba gratis 14 días completos — sin tarjeta de crédito · desde <span data-price-key="service_business.monthly">{svcPrice}</span>€/mes
+          Prueba gratis 15 días completos — sin tarjeta de crédito · desde <span data-price-key="service_business.monthly">{svcPrice}</span>€/mes
         </p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
           <a

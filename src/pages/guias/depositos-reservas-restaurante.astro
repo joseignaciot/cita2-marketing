@@ -116,7 +116,7 @@ const schema = {
   description={pageDescription}
   canonicalUrl={canonicalUrl}
   schema={schema}
-  aiDescription="Guía práctica para que restaurantes en España configuren el cobro automático de depósitos y anticipos en reservas de grupos o eventos. Incluye cuánto cobrar, cómo comunicarlo, política de cancelación y cómo activarlo con el módulo de Cobros Online (Stripe) de Agenda de Reservas: plan Restaurante 24€/mes + 18€/mes por el módulo de Cobros Online, sin comisiones por reserva."
+  aiDescription="Guía práctica para que restaurantes en España configuren el cobro automático de depósitos y anticipos en reservas de grupos o eventos. Incluye cuánto cobrar, cómo comunicarlo, política de cancelación y cómo activarlo con el módulo de Cobros Online (Stripe) de Agenda de Reservas: plan Restaurante 39€/mes + 18€/mes por el módulo de Cobros Online, sin comisiones por reserva."
 >
   <Header />
 
@@ -537,21 +537,21 @@ const schema = {
           ¿Cuánto cuesta el sistema de cobro online para restaurantes?
         </h2>
         <p class="text-lg text-gray-700 mb-6 leading-relaxed">
-          El coste total para un restaurante que quiere gestionar reservas y cobrar depósitos es de <span data-price-calc="restaurant.monthly+addon_payments.monthly">42</span>€/mes: el <a href="/precios" class="text-blue-600 hover:underline font-medium">plan Restaurante desde <span data-price-key="restaurant.monthly">24</span>€/mes</a> más el módulo de Cobros Online por <span data-price-key="addon_payments.monthly">18</span>€/mes adicionales. Sin comisiones por reserva ni por cobro procesado desde Agenda de Reservas (Stripe aplica sus propias tarifas de pasarela, que suelen ser del 1,4% + 0,25€ para tarjetas europeas).
+          El coste total para un restaurante que quiere gestionar reservas y cobrar depósitos es de <span data-price-calc="restaurant.monthly+addon_payments.monthly">57</span>€/mes: el <a href="/precios" class="text-blue-600 hover:underline font-medium">plan Restaurante desde <span data-price-key="restaurant.monthly">39</span>€/mes</a> más el módulo de Cobros Online por <span data-price-key="addon_payments.monthly">18</span>€/mes adicionales. Sin comisiones por reserva ni por cobro procesado desde Agenda de Reservas (Stripe aplica sus propias tarifas de pasarela, que suelen ser del 1,4% + 0,25€ para tarjetas europeas).
         </p>
 
         <div class="grid sm:grid-cols-2 gap-4 mb-8">
           <div class="bg-white border-2 border-blue-600 rounded-2xl p-6 shadow-sm">
             <p class="text-sm font-medium text-blue-600 mb-1">Plan Restaurante</p>
-            <p class="text-3xl font-bold text-gray-900 mb-1"><span data-price-key="restaurant.monthly">24</span>€<span class="text-base font-normal text-gray-500">/mes</span></p>
+            <p class="text-3xl font-bold text-gray-900 mb-1"><span data-price-key="restaurant.monthly">39</span>€<span class="text-base font-normal text-gray-500">/mes</span></p>
             <p class="text-xs text-gray-500 mb-4">Precio fijo, sin comisiones por comensal</p>
             <ul class="space-y-2 text-sm text-gray-700">
               {[
-                'Reservas online ilimitadas',
+                'Reservas ilimitadas',
                 'Gestión de mesas y planos de sala',
                 'Gestión de turnos y shifts (comida, cena…)',
                 'CRM de comensales',
-                'Página de reservas personalizada',
+                'Página de reservas online (módulo Motor de reservas)',
                 'Dashboard y estadísticas',
                 'Usuarios ilimitados',
                 'Soporte en español'
@@ -589,13 +589,13 @@ const schema = {
 
         <div class="bg-gray-50 border border-gray-200 rounded-xl p-5 mb-6 text-sm text-gray-700">
           <h3 class="font-semibold text-gray-900 mb-2">Coste total del sistema con depósito vs. impacto de los no-shows</h3>
-          <p class="mb-2">Con el plan completo (plan Restaurante + módulo Cobros Online) el gasto mensual es de <strong><span data-price-calc="restaurant.monthly+addon_payments.monthly">42</span>€ fijos</strong>. Si el sistema evita un solo no-show de un grupo de 10 personas con ticket medio de 35€, la facturación recuperada (350€) cubre más de 8 meses de suscripción del plan completo.</p>
+          <p class="mb-2">Con el plan completo (plan Restaurante + módulo Cobros Online) el gasto mensual es de <strong><span data-price-calc="restaurant.monthly+addon_payments.monthly">57</span>€ fijos</strong>. Si el sistema evita un solo no-show de un grupo de 10 personas con ticket medio de 35€, la facturación recuperada (350€) cubre más de 6 meses de suscripción del plan completo.</p>
           <p class="text-gray-500 text-xs">La tarifa de procesamiento de Stripe para tarjetas europeas es habitualmente 1,4% + 0,25€ por transacción exitosa. Esta tarifa la cobra Stripe, no Agenda de Reservas, y es ajena a la suscripción mensual.</p>
         </div>
 
         <div class="bg-blue-50 border-l-4 border-blue-600 rounded-r-xl p-5">
           <p class="text-blue-900 font-medium text-sm">
-            Todos los planes incluyen 14 días de prueba gratuita sin tarjeta de crédito. Puedes configurar los turnos, el depósito y el cobro online antes de decidir si continúas.
+            Todos los planes incluyen 15 días de prueba gratuita sin tarjeta de crédito. Puedes configurar los turnos, el depósito y el cobro online antes de decidir si continúas.
           </p>
         </div>
       </section>
@@ -698,24 +698,24 @@ const schema = {
           Activa el cobro de depósitos en tu restaurante
         </h2>
         <p class="text-blue-100 mb-8 max-w-xl mx-auto leading-relaxed">
-          14 días de prueba gratuita sin tarjeta. Configura los turnos, el umbral de depósito y el cobro online antes de decidir. Soporte en español incluido.
+          15 días de prueba gratuita sin tarjeta. Configura los turnos, el umbral de depósito y el cobro online antes de decidir. Soporte en español incluido.
         </p>
         <div class="flex flex-wrap justify-center gap-4">
           <a
             href="https://app.agendadereservas.com"
             class="inline-block bg-white text-blue-700 font-semibold px-8 py-4 rounded-xl hover:bg-blue-50 transition-colors shadow-sm"
           >
-            Empieza gratis — 14 días sin tarjeta
+            Empieza gratis — 15 días sin tarjeta
           </a>
           <a
             href="/precios"
             class="inline-block bg-white/10 text-white font-medium px-8 py-4 rounded-xl border border-white/30 hover:bg-white/20 transition-colors"
           >
-            Ver plan Restaurante desde <span data-price-key="restaurant.monthly">24</span>€/mes
+            Ver plan Restaurante desde <span data-price-key="restaurant.monthly">39</span>€/mes
           </a>
         </div>
         <p class="text-blue-200 text-sm mt-6">
-          Plan Restaurante <span data-price-key="restaurant.monthly">24</span>€/mes · Módulo Cobros Online <span data-price-key="addon_payments.monthly">18</span>€/mes · Sin comisiones · RGPD europeo
+          Plan Restaurante <span data-price-key="restaurant.monthly">39</span>€/mes · Módulo Cobros Online <span data-price-key="addon_payments.monthly">18</span>€/mes · Sin comisiones · RGPD europeo
         </p>
       </section>
 

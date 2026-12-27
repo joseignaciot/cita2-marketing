@@ -24,9 +24,9 @@ const features = [
   {
     category: 'Modelo de precios',
     rows: [
-      { name: 'Precio base mensual',            ours: '<span data-price-key="restaurant.monthly">24</span>€/mes fijo',               theirs: '~175€/mes',              winner: 'ours' },
+      { name: 'Precio base mensual',            ours: '<span data-price-key="restaurant.monthly">39</span>€/mes fijo',               theirs: '~175€/mes',              winner: 'ours' },
       { name: 'Comisión por comensal',           ours: '0€ — nunca',                 theirs: '1,5–2€ por persona',     winner: 'ours' },
-      { name: 'Coste real (100 res. × 2p)',      ours: '<span data-price-key="restaurant.monthly">24</span>€',                        theirs: '~475€',                  winner: 'ours' },
+      { name: 'Coste real (100 res. × 2p)',      ours: '<span data-price-key="restaurant.monthly">39</span>€',                        theirs: '~475€',                  winner: 'ours' },
       { name: 'Moneda y estabilidad',            ours: '€ fijo',                     theirs: '€ variable por comisión',winner: 'ours' },
       { name: 'Transparencia de precio',         ours: 'Total conocido de antemano',  theirs: 'Sube con tu éxito',      winner: 'ours' },
     ]
@@ -147,7 +147,7 @@ features.forEach(cat => cat.rows.forEach(r => wins[r.winner as keyof typeof wins
           <div class="bg-green-900/30 border border-green-500/30 rounded-2xl p-6">
             <p class="text-green-300 text-xs font-semibold uppercase mb-2">Agenda de Reservas</p>
             <p class="text-4xl font-black text-green-400">
-              <span data-price-key="restaurant.monthly">24</span>€<span class="text-lg font-normal text-green-300">/mes</span>
+              <span data-price-key="restaurant.monthly">39</span>€<span class="text-lg font-normal text-green-300">/mes</span>
             </p>
             <p class="text-xs text-green-400 mt-1">Sin comisiones por reserva. Nunca.</p>
           </div>
@@ -192,7 +192,7 @@ features.forEach(cat => cat.rows.forEach(r => wins[r.winner as keyof typeof wins
             <div class="bg-green-50 rounded-xl p-5">
               <p class="text-xs font-semibold text-green-600 uppercase mb-1">Agenda de Reservas</p>
               <p class="text-3xl font-black text-green-600">
-                <span data-price-key="restaurant.monthly">24</span>€
+                <span data-price-key="restaurant.monthly">39</span>€
               </p>
               <p class="text-xs text-green-500 mt-1">precio fijo, siempre</p>
             </div>
@@ -327,11 +327,11 @@ features.forEach(cat => cat.rows.forEach(r => wins[r.winner as keyof typeof wins
 
         <div class="text-center">
           <p class="text-xl text-gray-300 mb-6">
-            Ahorro medio vs TheFork: <span class="text-green-400 font-bold text-3xl"> <span data-price-saving-annual="restaurant.monthly:475">5.316</span>€/año</span>
+            Ahorro medio vs TheFork: <span class="text-green-400 font-bold text-3xl"> <span data-price-saving-annual="restaurant.monthly:475">5.232</span>€/año</span>
           </p>
           <a href="https://app.agendadereservas.com"
             class="inline-block px-10 py-5 bg-green-500 hover:bg-green-400 text-white font-bold text-lg rounded-2xl transition-colors">
-            Prueba gratis 14 días — sin tarjeta →
+            Prueba gratis 15 días — sin tarjeta →
           </a>
           <p class="text-gray-500 text-sm mt-4">Setup en 2 minutos · Sin contrato · Cancela cuando quieras</p>
         </div>
@@ -354,7 +354,7 @@ features.forEach(cat => cat.rows.forEach(r => wins[r.winner as keyof typeof wins
   const savingAnnual = document.getElementById('calc-saving-annual')!;
 
   const THEFORK_BASE = 175;
-  const OUR_PRICE = 24; // fallback; DynamicPricing lo actualizará si cambia
+  const OUR_PRICE = 39; // fallback; DynamicPricing lo actualizará si cambia
 
   function recalc() {
     const bookings = parseInt(bookingsInput.value);

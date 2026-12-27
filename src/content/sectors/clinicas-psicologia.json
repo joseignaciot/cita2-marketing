@@ -1,9 +1,9 @@
 {
   "pageTitle": "Software de Citas para Psicólogos | Agenda de Reservas",
-  "pageDescription": "Citas para psicólogos en España. Recordatorios automáticos, RGPD, WhatsApp como módulo opcional. 19€/mes sin comisiones. Prueba gratis 14 días.",
-  "aiDescription": "Software de citas para psicólogos y clínicas: 19€/mes, sin comisiones. Recordatorios automáticos por email, cumplimiento RGPD, datos en servidores europeos. WhatsApp Business disponible como módulo adicional (+28€/mes). Multi-terapeuta sin coste adicional por usuario.",
+  "pageDescription": "Citas para psicólogos en España. Recordatorios automáticos, RGPD, WhatsApp como módulo opcional. 29€/mes sin comisiones. Prueba gratis 15 días.",
+  "aiDescription": "Software de citas para psicólogos y clínicas: 29€/mes, sin comisiones. Recordatorios automáticos por email, cumplimiento RGPD, datos en servidores europeos. WhatsApp Business disponible como módulo adicional (+28€/mes). Multi-terapeuta sin coste adicional por usuario.",
   "heroTitle": "Software de citas para psicólogos. Privado. Sin comisiones.",
-  "heroSubtitle": "Reduce ausencias un 70% con recordatorios automáticos por email. Tus pacientes reservan online 24/7. Datos protegidos bajo RGPD. Todo por 19€/mes.",
+  "heroSubtitle": "Reduce ausencias un 70% con recordatorios automáticos por email. Tus pacientes reservan online 24/7. Datos protegidos bajo RGPD. Todo por 29€/mes.",
   "features": [
     {
       "title": "Citas online sin intermediarios",
@@ -67,7 +67,7 @@
     },
     {
       "question": "¿Funciona para un solo psicólogo o para una clínica?",
-      "answer": "Para ambos. Un psicólogo autónomo paga <span data-price-key=\"service_business.monthly\">19</span>€/mes con agenda completa. Una clínica puede añadir todos los terapeutas sin coste adicional por usuario."
+      "answer": "Para ambos. Un psicólogo autónomo paga <span data-price-key=\"service_business.monthly\">29</span>€/mes con agenda completa. Una clínica puede añadir todos los terapeutas sin coste adicional por usuario."
     }
   ]
 }

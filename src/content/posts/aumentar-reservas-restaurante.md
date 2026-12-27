@@ -85,7 +85,7 @@ Agenda de Reservas está pensado para ser tu canal de reservas directo, compleme
 - **Recordatorios automáticos**: reduce los no-shows sin llamar uno a uno
 - **Datos de tus clientes**: email y teléfono quedan en tu base de datos, no en la de la plataforma
 
-El coste del plan Restaurantes es de **<span data-price-key="restaurant.monthly">24</span>€/mes** (consulta la [página de precios](/precios) para la tarifa actualizada). Sin comisiones por reserva.
+El coste del plan Restaurantes es de **<span data-price-key="restaurant.monthly">39</span>€/mes** (consulta la [página de precios](/precios) para la tarifa actualizada). Sin comisiones por reserva.
 
 ## Una transición razonable
 
@@ -99,6 +99,6 @@ El objetivo no es eliminar TheFork del día a uno, sino tener un canal propio qu
 
 ---
 
-¿Quieres ver cómo quedaría tu página de reservas? [Prueba Agenda de Reservas gratis 14 días →](https://app.agendadereservas.com)
+¿Quieres ver cómo quedaría tu página de reservas? [Prueba Agenda de Reservas gratis 15 días →](https://app.agendadereservas.com)
 
 *Sin tarjeta. Sin comisiones. Sin compromiso.*

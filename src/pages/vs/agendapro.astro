@@ -9,7 +9,7 @@ import { Check, Coins, Trophy, Handshake, Target, Heart } from '@lucide/astro';
 
 // Precios de build-time leídos desde pricing.json
 const svcPlan = pricingData.businessTypes.find(bt => bt.id === 'servicios');
-const svcPrice = svcPlan?.monthly ?? 19;
+const svcPrice = svcPlan?.monthly ?? 29;
 const agendaProPerSeat = 49; // competidor — precio verificado
 const saving1 = agendaProPerSeat - svcPrice;
 const saving3 = agendaProPerSeat * 3 - svcPrice;
@@ -17,7 +17,7 @@ const saving5 = agendaProPerSeat * 5 - svcPrice;
 const savingAnnual3 = saving3 * 12;
 
 const pageTitle = 'AgendaPro vs Agenda de Reservas (2026) | Sin pago por puesto';
-const pageDescription = 'AgendaPro cobra desde 49€/puesto. Agenda de Reservas: 19€/mes para todo el equipo, con WhatsApp disponible como módulo. Comparativa con precios y funciones reales 2026.';
+const pageDescription = 'AgendaPro cobra desde 49€/puesto. Agenda de Reservas: 29€/mes para todo el equipo, con WhatsApp disponible como módulo. Comparativa con precios y funciones reales 2026.';
 const canonicalUrl = 'https://agendadereservas.com/vs/agendapro/';
 
 const schema = {
@@ -45,7 +45,7 @@ const comparisonData = [
   {
     category: 'Precios',
     features: [
-      { name: 'Coste mensual base', cita2: `<span data-price-key="service_business.monthly">${svcPrice}</span>€ plan único`, agendapro: `Desde ${agendaProPerSeat}€/puesto`, winner: 'cita2' },
+      { name: 'Coste mensual base', cita2: `<span data-price-key="service_business.monthly">${svcPrice}</span>€ plan base`, agendapro: `Desde ${agendaProPerSeat}€/puesto`, winner: 'cita2' },
       { name: 'Coste 3 empleados', cita2: `<span data-price-key="service_business.monthly">${svcPrice}</span>€`, agendapro: `${agendaProPerSeat * 3}€`, winner: 'cita2' },
       { name: 'Coste 5 empleados', cita2: `<span data-price-key="service_business.monthly">${svcPrice}</span>€`, agendapro: `${agendaProPerSeat * 5}€`, winner: 'cita2' },
       { name: 'Comisiones por reserva', cita2: '0%', agendapro: '0%', winner: 'tie' },
@@ -56,7 +56,7 @@ const comparisonData = [
     category: 'Funcionalidades Core',
     features: [
       { name: 'Calendario y agenda', cita2: `${tableIcon('check','text-green-600')} Avanzado`, agendapro: `${tableIcon('check','text-green-600')} Avanzado`, winner: 'tie' },
-      { name: 'Reservas online', cita2: `${tableIcon('check','text-green-600')} Incluido`, agendapro: `${tableIcon('check','text-green-600')} Incluido`, winner: 'tie' },
+      { name: 'Reservas online', cita2: `${tableIcon('check','text-green-600')} Módulo (+<span data-price-key="addon_booking_engine.monthly">30</span>€/mes)`, agendapro: `${tableIcon('check','text-green-600')} Incluido`, winner: 'agendapro' },
       { name: 'Recordatorios email', cita2: `${tableIcon('check','text-green-600')} Incluido`, agendapro: `${tableIcon('check','text-green-600')} Incluido`, winner: 'tie' },
       { name: 'Recordatorios SMS', cita2: `${tableIcon('check','text-green-600')} Disponible (+<span data-price-key="addon_sms.monthly">15</span>€/mes)`, agendapro: `${tableIcon('warn','text-amber-500')} Pago aparte`, winner: 'cita2' },
       { name: 'WhatsApp Business', cita2: `${tableIcon('check','text-green-600')} Disponible (+<span data-price-key="addon_whatsapp.monthly">28</span>€/mes)`, agendapro: `${tableIcon('x','text-red-500')} No`, winner: 'cita2' },
@@ -252,7 +252,7 @@ comparisonData.forEach(cat => {
           ¿Aún indeciso?
         </h2>
         <p class="text-gray-600 mb-8 max-w-xl mx-auto">
-          Prueba Agenda de Reservas gratis durante 14 días. No requiere tarjeta. Si no te convence, nada pierdes.
+          Prueba Agenda de Reservas gratis durante 15 días. No requiere tarjeta. Si no te convence, nada pierdes.
         </p>
         <a 
           href="https://app.agendadereservas.com"

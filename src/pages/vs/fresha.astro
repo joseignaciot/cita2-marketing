@@ -11,14 +11,14 @@ import { Check, X } from '@lucide/astro';
 
 // Precios de build-time desde pricing.json — fuente de verdad
 const svcPlan = pricingData.businessTypes.find(bt => bt.id === 'servicios');
-const svcPrice = svcPlan?.monthly ?? 19;
+const svcPrice = svcPlan?.monthly ?? 29;
 const whatsappAddon = pricingData.addons.find(a => a.id === 'whatsapp');
 const whatsappPrice = whatsappAddon?.price ?? 28;
 const pagosAddon = pricingData.addons.find(a => a.id === 'pagos');
 const pagosPrice = pagosAddon?.price ?? 18;
 
 const pageTitle = 'Alternativa a Fresha sin comisiones | Agenda de Reservas';
-const pageDescription = 'Fresha dice ser gratis pero cobra hasta un 20% por clientes nuevos del marketplace. Con Agenda de Reservas pagas 19€/mes fijo, sin comisiones nunca.';
+const pageDescription = 'Fresha dice ser gratis pero cobra hasta un 20% por clientes nuevos del marketplace. Con Agenda de Reservas pagas 29€/mes fijo, sin comisiones nunca.';
 const canonicalUrl = 'https://agendadereservas.com/vs/fresha/';
 
 // Tabla de escenarios de coste real de Fresha según % de clientes por marketplace.
@@ -48,7 +48,7 @@ const comparativa = [
   { feature: 'RGPD / alojamiento UE',           fresha: `${tableIcon('warn','text-amber-500')} Empresa con sede en UK (post-Brexit)`,       agenda: `${tableIcon('check','text-green-600')} Servidores UE, RGPD conforme`,           winner: 'agenda' },
   { feature: 'WhatsApp Business API',           fresha: `${tableIcon('x','text-red-500')} No integrado de forma nativa`,               agenda: `${tableIcon('check','text-green-600')} Disponible (+<span data-price-key="addon_whatsapp.monthly">${whatsappPrice}</span>€/mes)`,       winner: 'agenda' },
   { feature: 'Reservas en tu web propia',       fresha: `${tableIcon('warn','text-amber-500')} Widget básico; prioridad al marketplace`,   agenda: `${tableIcon('check','text-green-600')} Widget en tu web + enlace directo`,     winner: 'agenda' },
-  { feature: 'Prueba gratuita',                 fresha: `${tableIcon('check','text-green-600')} Gratis sin límite de tiempo (sin marketplace)`, agenda: `${tableIcon('check','text-green-600')} 14 días sin tarjeta`,                 winner: 'empate' },
+  { feature: 'Prueba gratuita',                 fresha: `${tableIcon('check','text-green-600')} Gratis sin límite de tiempo (sin marketplace)`, agenda: `${tableIcon('check','text-green-600')} 15 días sin tarjeta`,                 winner: 'empate' },
   { feature: 'Marketplace de captación',        fresha: `${tableIcon('check','text-green-600')} Sí — visibilidad en Fresha.com`,             agenda: `${tableIcon('x','text-red-500')} No (reservas directas)`,                winner: 'fresha' },
   { feature: 'Gestión de personal/agenda',      fresha: `${tableIcon('check','text-green-600')} Completa`,                                    agenda: `${tableIcon('check','text-green-600')} Completa (multi-staff)`,               winner: 'empate' },
   { feature: 'Pagos online',                    fresha: `${tableIcon('check','text-green-600')} Integrado (comisión en marketplace)`,         agenda: `${tableIcon('check','text-green-600')} Stripe (+<span data-price-key="addon_payments.monthly">${pagosPrice}</span>€/mes)`,         winner: 'empate' },
@@ -65,7 +65,7 @@ const schema = {
           name: '¿Fresha cobra comisión a las peluquerías?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Fresha no cobra cuota mensual, pero sí aplica una comisión de aproximadamente el 20 % sobre las reservas que llegan a través de su marketplace (Fresha.com). Si todos tus clientes ya te conocen y reservan directamente, el coste es cero. Si dependes del marketplace para conseguir clientes nuevos, esa comisión puede superar con creces los 19 €/mes de Agenda de Reservas. Verifica las condiciones actuales en fresha.com.'
+            text: 'Fresha no cobra cuota mensual, pero sí aplica una comisión de aproximadamente el 20 % sobre las reservas que llegan a través de su marketplace (Fresha.com). Si todos tus clientes ya te conocen y reservan directamente, el coste es cero. Si dependes del marketplace para conseguir clientes nuevos, esa comisión puede superar con creces los 29 €/mes de Agenda de Reservas. Verifica las condiciones actuales en fresha.com.'
           }
         },
         {
@@ -73,7 +73,7 @@ const schema = {
           name: '¿Puedo usar Fresha sin el marketplace y sin pagar comisión?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Sí. Fresha permite usar su software de gestión de citas de forma gratuita sin activar el marketplace. En ese caso no pagas ninguna comisión. El inconveniente es que tampoco apareces en Fresha.com para captar clientes nuevos. Si ya tienes tu propia base de clientes, Fresha gratuito (sin marketplace) o Agenda de Reservas (19 €/mes fijo, con más funciones y soporte en español) son las alternativas más económicas.'
+            text: 'Sí. Fresha permite usar su software de gestión de citas de forma gratuita sin activar el marketplace. En ese caso no pagas ninguna comisión. El inconveniente es que tampoco apareces en Fresha.com para captar clientes nuevos. Si ya tienes tu propia base de clientes, Fresha gratuito (sin marketplace) o Agenda de Reservas (29 €/mes fijo, con más funciones y soporte en español) son las alternativas más económicas.'
           }
         },
         {
@@ -171,7 +171,7 @@ const schema = {
           </p>
           <div class="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="https://app.agendadereservas.com" class="btn-apple-primary px-8 py-4">
-              Probar gratis 14 dias — sin tarjeta
+              Probar gratis 15 dias — sin tarjeta
             </a>
             <a href="#comparativa" class="btn-apple-secondary px-8 py-4">
               Ver comparativa completa ↓
@@ -302,7 +302,7 @@ const schema = {
         <div class="mt-6 bg-white rounded-2xl p-5 border border-gray-200">
           <p class="text-sm text-gray-700">
             <strong>Conclusion:</strong> Si el 0 % de tus reservas viene del marketplace de Fresha, el software es efectivamente gratuito y Agenda de Reservas resulta mas cara.
-            A partir de un 25 % de reservas por marketplace, el coste de Fresha ya supera los <span data-price-key="service_business.monthly">19</span>€/mes de Agenda de Reservas.
+            A partir de un 25 % de reservas por marketplace, el coste de Fresha ya supera los <span data-price-key="service_business.monthly">29</span>€/mes de Agenda de Reservas.
             Con un 50 % vía marketplace, el coste se multiplica hasta los {escenariosPct[2].costeFresha}€/mes.
           </p>
         </div>
@@ -479,7 +479,7 @@ const schema = {
             <ul class="space-y-3 text-sm text-gray-800">
               {[
                 'Tienes clientela recurrente y la comision del marketplace ya te duele.',
-                'Quieres un coste fijo y predecible: <span data-price-key="service_business.monthly">19</span>€/mes, siempre.',
+                'Quieres un coste fijo y predecible: <span data-price-key="service_business.monthly">29</span>€/mes, siempre.',
                 'Necesitas soporte real en espanol con respuesta rapida.',
                 'Quieres que los datos de tus clientes sean siempre tuyos.',
                 'Buscas WhatsApp Business para recordatorios automaticos y fidelizacion.',
@@ -503,11 +503,11 @@ const schema = {
           {[
             {
               q: '¿Fresha cobra comision a las peluquerias?',
-              a: 'Fresha no cobra cuota mensual, pero si aplica una comision de aproximadamente el 20 % sobre las reservas que llegan a traves de su marketplace (Fresha.com). Si todos tus clientes ya te conocen y reservan directamente, el coste es cero. Si dependes del marketplace para conseguir clientes nuevos, esa comision puede superar con creces los <span data-price-key="service_business.monthly">19</span>€/mes de Agenda de Reservas. Verifica las condiciones actuales en fresha.com.'
+              a: 'Fresha no cobra cuota mensual, pero si aplica una comision de aproximadamente el 20 % sobre las reservas que llegan a traves de su marketplace (Fresha.com). Si todos tus clientes ya te conocen y reservan directamente, el coste es cero. Si dependes del marketplace para conseguir clientes nuevos, esa comision puede superar con creces los <span data-price-key="service_business.monthly">29</span>€/mes de Agenda de Reservas. Verifica las condiciones actuales en fresha.com.'
             },
             {
               q: '¿Puedo usar Fresha sin el marketplace y sin pagar comision?',
-              a: 'Si. Fresha permite usar su software de gestion de citas de forma gratuita sin activar el marketplace. En ese caso no pagas ninguna comision. El inconveniente es que tampoco apareces en Fresha.com para captar clientes nuevos. Si ya tienes tu propia base de clientes, Fresha gratuito (sin marketplace) o Agenda de Reservas (<span data-price-key="service_business.monthly">19</span>€/mes fijo, con soporte en espanol) son las alternativas mas economicas.'
+              a: 'Si. Fresha permite usar su software de gestion de citas de forma gratuita sin activar el marketplace. En ese caso no pagas ninguna comision. El inconveniente es que tampoco apareces en Fresha.com para captar clientes nuevos. Si ya tienes tu propia base de clientes, Fresha gratuito (sin marketplace) o Agenda de Reservas (<span data-price-key="service_business.monthly">29</span>€/mes fijo, con soporte en espanol) son las alternativas mas economicas.'
             },
             {
               q: '¿Que pasa con mis clientes si dejo Fresha?',
@@ -561,7 +561,7 @@ const schema = {
             {
               href: '/precios',
               label: 'ver todos los planes de Agenda de Reservas',
-              desc: 'Planes desde <span data-price-key="service_business.monthly">19</span>€/mes. Prueba 14 dias sin tarjeta.',
+              desc: 'Planes desde <span data-price-key="service_business.monthly">29</span>€/mes. Prueba 15 dias sin tarjeta.',
             },
           ].map(({ href, label, desc }) => (
             <a
@@ -586,7 +586,7 @@ const schema = {
           </span>
         </h2>
         <p class="text-gray-400 mb-2">Sin comisiones · Sin marketplace · Soporte humano en espanol</p>
-        <p class="text-gray-500 text-sm mb-8">Prueba gratis 14 dias — sin tarjeta de credito</p>
+        <p class="text-gray-500 text-sm mb-8">Prueba gratis 15 dias — sin tarjeta de credito</p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
           <a
             href="https://app.agendadereservas.com"

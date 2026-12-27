@@ -10,7 +10,7 @@ import { Check, Coins, MessageCircle, Palette } from '@lucide/astro';
 
 const API_URL = 'https://api.agendadereservas.com';
 const FALLBACK_PRICING = {
-  service_business:     { monthly: 19, yearly: 190 },
+  service_business:     { monthly: 29, yearly: 290 },
   addon_whatsapp:       { monthly: 28, yearly: 280 },
 };
 let pricing = FALLBACK_PRICING;
@@ -106,7 +106,7 @@ const comparison = [
 const faqs = [
   {
     question: '¿Cuál es el mejor software para peluquería pequeña?',
-    answer: 'Para peluquerías con 1-3 peluqueros, Agenda de Reservas es la mejor opción: precio plano por negocio (no por peluquero), con WhatsApp Business disponible como módulo opcional. AgendaPro cuesta 49€ por cada peluquero, así que para 3 son 147€/mes. Agenda de Reservas incluye todas las funciones esenciales: reservas online, recordatorios por email, historial de coloraciones y gestión de técnicos.'
+    answer: 'Para peluquerías con 1-3 peluqueros, Agenda de Reservas es la mejor opción: precio plano por negocio (no por peluquero), con WhatsApp Business disponible como módulo opcional. AgendaPro cuesta 49€ por cada peluquero, así que para 3 son 147€/mes. Agenda de Reservas incluye recordatorios por email, historial de coloraciones y gestión de técnicos; las reservas online llegan con el módulo Motor de reservas online.'
   },
   {
     question: '¿Cómo reducir ausencias en peluquería?',
@@ -118,7 +118,7 @@ const faqs = [
   },
   {
     question: '¿Qué funciones necesita una peluquería?',
-    answer: 'Las imprescindibles son: reservas online 24/7, recordatorios automáticos (WhatsApp/email), historial de coloraciones y tratamientos por cliente, gestión de técnicos/peluqueros, comisiones automáticas, y estadísticas de ocupación e ingresos. Todo esto lo incluye Agenda de Reservas en su plan único. [Ver precios →](/precios)'
+    answer: 'Las imprescindibles son: reservas online 24/7, recordatorios automáticos (WhatsApp/email), historial de coloraciones y tratamientos por cliente, gestión de técnicos/peluqueros, comisiones automáticas, y estadísticas de ocupación e ingresos. Todo esto lo ofrece Agenda de Reservas con su plan base y sus módulos opcionales. [Ver precios →](/precios)'
   },
   {
     question: '¿Agenda de Reservas o AgendaPro para peluquería?',
@@ -145,7 +145,7 @@ const faqs = [
             Análisis completo de los mejores programas de gestión para peluquerías. Comparamos Agenda de Reservas, AgendaPro, Phorest y más. Precios reales, funciones y valoraciones.
           </p>
           <div class="mt-8 p-6 bg-green-50 rounded-2xl inline-block">
-            <p class="text-4xl font-bold text-green-700">Ahorra <span data-price-saving-annual="service_business.monthly:147">1.536</span>€/año</p>
+            <p class="text-4xl font-bold text-green-700">Ahorra <span data-price-saving-annual="service_business.monthly:147">1.416</span>€/año</p>
             <p class="text-green-600">Agenda de Reservas vs AgendaPro (3 peluqueros)</p>
           </div>
         </header>
@@ -158,7 +158,7 @@ const faqs = [
           </p>
           <div class="grid md:grid-cols-2 gap-4">
             <ul class="space-y-2 text-blue-700 text-sm">
-              <li><Icon icon={Check} size={16} /> <span data-price-key="service_business.monthly">19</span>€/mes plan base (no por peluquero)</li>
+              <li><Icon icon={Check} size={16} /> <span data-price-key="service_business.monthly">29</span>€/mes plan base (no por peluquero)</li>
               <li><Icon icon={Check} size={16} /> WhatsApp Business disponible (+<span data-price-key="addon_whatsapp.monthly">28</span>€/mes, módulo opcional)</li>
               <li><Icon icon={Check} size={16} /> Setup rápido, presets por sector</li>
               <li><Icon icon={Check} size={16} /> Historial de coloraciones</li>
@@ -167,7 +167,7 @@ const faqs = [
               <p class="text-sm text-gray-700 mb-2">Coste mensual (3 peluqueros)</p>
               <div class="flex items-center justify-center gap-4">
                 <div>
-                  <p class="text-2xl font-bold text-blue-600"><span data-price-key="service_business.monthly">19</span>€</p>
+                  <p class="text-2xl font-bold text-blue-600"><span data-price-key="service_business.monthly">29</span>€</p>
                   <p class="text-xs text-blue-600">Agenda de Reservas</p>
                 </div>
                 <span class="text-gray-400">vs</span>
@@ -232,7 +232,7 @@ const faqs = [
                 <span class="text-2xl"><Icon icon={Coins} size={16} /></span>
               </div>
               <h3 class="font-semibold text-gray-900 mb-2">Precio por peluquería, no por peluquero</h3>
-              <p class="text-gray-600 text-sm"><span data-price-key="service_business.monthly">19</span>€/mes ya sea que tengas 1 o 5 peluqueros. AgendaPro cobra 49€ por cada uno. Con 3 peluqueros ahorras 1.536€/año.</p>
+              <p class="text-gray-600 text-sm"><span data-price-key="service_business.monthly">29</span>€/mes ya sea que tengas 1 o 5 peluqueros. AgendaPro cobra 49€ por cada uno. Con 3 peluqueros ahorras 1.416€/año.</p>
             </div>
             <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
               <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4">
@@ -307,11 +307,11 @@ const faqs = [
               <ul class="space-y-3 text-sm">
                 <li class="flex justify-between">
                   <span class="text-gray-600">Coste Agenda de Reservas</span>
-                  <span class="font-medium">228€/año</span>
+                  <span class="font-medium">348€/año</span>
                 </li>
                 <li class="flex justify-between">
                   <span class="text-gray-600">Ahorro vs AgendaPro (3 empleados)</span>
-                  <span class="font-medium text-green-600">+<span data-price-saving-annual="service_business.monthly:147">1.536</span>€/año</span>
+                  <span class="font-medium text-green-600">+<span data-price-saving-annual="service_business.monthly:147">1.416</span>€/año</span>
                 </li>
                 <li class="flex justify-between">
                   <span class="text-gray-600">Ahorro en gestión (estimado)</span>
@@ -319,7 +319,7 @@ const faqs = [
                 </li>
                 <li class="border-t pt-2 flex justify-between font-bold">
                   <span class="text-gray-900">Ahorro directo mínimo</span>
-                  <span class="text-green-700 text-lg">+1.308€/año</span>
+                  <span class="text-green-700 text-lg">+1.068€/año</span>
                 </li>
               </ul>
               <p class="text-xs text-gray-400 mt-3">El ahorro real en tiempo y ausencias depende del volumen y situación de partida de cada peluquería.</p>
@@ -358,7 +358,7 @@ const faqs = [
         <div class="bg-gradient-to-br from-pink-600 to-purple-600 rounded-2xl p-12 text-center text-white">
           <h2 class="text-2xl font-bold mb-4">Prueba el mejor software para peluquerías</h2>
           <p class="text-pink-100 mb-8 max-w-2xl mx-auto">
-            Gestión de técnicos, historial de coloraciones, WhatsApp Business y todo lo que tu peluquería necesita. 14 días gratis.
+            Gestión de técnicos, historial de coloraciones, WhatsApp Business y todo lo que tu peluquería necesita. 15 días gratis.
           </p>
           <a href="https://app.agendadereservas.com" class="inline-flex items-center gap-2 px-8 py-4 bg-white text-pink-600 rounded-full font-semibold hover:bg-pink-50 transition-colors text-lg">
             Crear cuenta gratuita
@@ -366,7 +366,7 @@ const faqs = [
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
           </a>
-          <p class="text-sm text-pink-200 mt-4">Sin tarjeta · Setup en 2 minutos · Precio fijo <span data-price-key="service_business.monthly">19</span>€/mes</p>
+          <p class="text-sm text-pink-200 mt-4">Sin tarjeta · Setup en 2 minutos · Precio fijo <span data-price-key="service_business.monthly">29</span>€/mes</p>
         </div>
       </article>
     </div>

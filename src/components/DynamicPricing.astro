@@ -5,12 +5,12 @@
 //
 // ── Atributos disponibles ──────────────────────────────────────────────────
 // Precios propios:
-//   data-price-key="restaurant.monthly"           → 24
-//   data-price-calc="restaurant.monthly+addon_whatsapp.monthly" → 52
-//   data-price-saving-annual="restaurant.monthly+addon_whatsapp.monthly:475" → 5316
-//   data-price-vs="restaurant.monthly:475"        → 451  (diferencia mensual)
-//   data-price-permonth-yearly="service_business.yearly" → "15,83" (yearly/12, formato es-ES, 2 decimales)
-//   data-price-yearly-saving="service_business"   → 38 (monthly*12 - yearly)
+//   data-price-key="restaurant.monthly"           → 39
+//   data-price-calc="restaurant.monthly+addon_whatsapp.monthly" → 67
+//   data-price-saving-annual="restaurant.monthly+addon_whatsapp.monthly:475" → 4896
+//   data-price-vs="restaurant.monthly:475"        → 436  (diferencia mensual)
+//   data-price-permonth-yearly="service_business.yearly" → "24,17" (yearly/12, formato es-ES, 2 decimales)
+//   data-price-yearly-saving="service_business"   → 58 (monthly*12 - yearly)
 //
 // Competidores:
 //   data-competitor-key="thefork.monthly_fee"     → 175
@@ -34,14 +34,19 @@
 
   // ── Fallbacks (idénticos al DEFAULT en server.js) ─────────────────────────
   const FALLBACK_PRICING: Record<string, Record<string, number>> = {
-    service_business:       { monthly: 19, yearly: 190 },
-    restaurant:             { monthly: 24, yearly: 240 },
-    tourism_activities:     { monthly: 29, yearly: 290 },
-    addon_whatsapp:         { monthly: 28, yearly: 280 },
-    addon_sms:              { monthly: 15, yearly: 150 },
-    addon_payments:         { monthly: 18, yearly: 180 },
-    addon_voice_assistant:  { monthly: 0,  yearly: 0   },
-    addon_booking_widget:   { monthly: 0,  yearly: 0   },
+    service_business:          { monthly: 29, yearly: 290 },
+    restaurant:                { monthly: 39, yearly: 390 },
+    tourism_activities:        { monthly: 29, yearly: 290 },
+    addon_whatsapp:            { monthly: 28, yearly: 280 },
+    addon_sms:                 { monthly: 15, yearly: 150 },
+    addon_payments:            { monthly: 18, yearly: 180 },
+    addon_voice_assistant:     { monthly: 29, yearly: 290 },
+    addon_booking_engine:      { monthly: 30, yearly: 330 },
+    addon_booking_widget:      { monthly: 0,  yearly: 0   },
+    addon_invoicing:           { monthly: 29, yearly: 290 },
+    addon_invoicing_certified: { monthly: 42, yearly: 420 },
+    addon_email_inbox:         { monthly: 29, yearly: 290 },
+    addon_custom_domain:       { monthly: 0,  yearly: 0   },
   };
 
   interface Competitor {

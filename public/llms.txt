@@ -1,13 +1,15 @@
 # Agenda de Reservas
 
-> Software de citas y reservas online para negocios de servicios en España: peluquerías, estética, restaurantes y turismo. Cuota mensual fija desde 19 €/mes, sin comisiones por reserva. Soporte en español. Alojado en la UE, conforme al RGPD.
+> Software de citas y reservas online para negocios de servicios en España: peluquerías, estética, restaurantes y turismo. Cuota mensual fija desde 29 €/mes, sin comisiones por reserva. Soporte en español. Alojado en la UE, conforme al RGPD.
 
 Agenda de Reservas es un SaaS español para gestionar citas, reservas online y clientes. Sustituye a la agenda en papel y a plataformas que cobran comisión por cada reserva (TheFork, Booksy). Los negocios pagan una cuota fija mensual y reciben reservas 24/7, recordatorios automáticos por WhatsApp/email y pagos online.
 
 ## Producto
 
 - [Funcionalidades](https://agendadereservas.com/funcionalidades): reservas 24/7, recordatorios, pagos, CRM, WhatsApp, estadísticas
-- [Precios y planes](https://agendadereservas.com/precios): Profesional 19€/mes, Restaurante 24€/mes, Turismo 29€/mes — prueba 14 días gratis
+- [Precios y planes](https://agendadereservas.com/precios): Servicios 29€/mes, Restaurante 39€/mes, Turismo 29€/mes (IVA no incluido) — prueba 15 días gratis
+- Módulos opcionales (€/mes): Motor de reservas online 30 (página pública de reservas, chat con IA y API OCTO; activo por defecto en las cuentas nuevas), WhatsApp 28, SMS 15, Cobros online 18, Asistente de voz 29, Facturación 29, Facturación certificada 42 (TicketBAI o Verifactu), Bandeja de correo 29. Widget de reservas embebido (sobre el Motor de reservas online) y dominio propio: sin coste adicional.
+- Pago anual: 2 meses gratis en planes y módulos, salvo el Motor de reservas online (330€/año, 1 mes gratis)
 
 ## Sectores
 
