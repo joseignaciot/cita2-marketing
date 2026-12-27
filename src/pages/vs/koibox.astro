@@ -79,7 +79,7 @@ const comparativa = [
   {
     feature: 'Reservas en tu web propia',
     koibox: `${tableIcon('check','text-green-600')} Widget de reservas`,
-    agenda: `${tableIcon('check','text-green-600')} Widget + enlace directo personalizado`,
+    agenda: `${tableIcon('check','text-green-600')} Módulo (+<span data-price-key="addon_booking_engine.monthly">30</span>€/mes): widget + enlace directo personalizado`,
     winner: 'empate',
   },
   {
@@ -107,7 +107,7 @@ const schema = {
           name: '¿Koibox y Agenda de Reservas tienen las mismas funciones para peluquerías?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Ambos cubren las funciones esenciales: reservas online, agenda de empleados, CRM de clientes, recordatorios automáticos y estadísticas. Koibox está muy orientado al sector de la belleza y tiene integraciones específicas para ello. Agenda de Reservas añade la flexibilidad de sectores múltiples, usuarios ilimitados en todos los planes y una prueba gratuita de 15 días sin tarjeta. La principal diferencia práctica para muchos negocios es el precio mensual y la ausencia de permanencia forzada en Agenda de Reservas.'
+            text: 'Ambos cubren las funciones esenciales: reservas online, agenda de empleados, CRM de clientes, recordatorios automáticos y estadísticas. Koibox está muy orientado al sector de la belleza y tiene integraciones específicas para ello. Agenda de Reservas añade la flexibilidad de sectores múltiples, usuarios ilimitados en todos los planes y una prueba gratuita de 15 días sin tarjeta. El precio mensual es similar; la principal diferencia práctica para muchos negocios es la ausencia de permanencia forzada en Agenda de Reservas.'
           }
         },
         {
@@ -457,7 +457,7 @@ const schema = {
           ¿Es Agenda de Reservas una buena alternativa a Koibox?
         </h2>
         <p class="text-gray-700 mb-8 text-lg">
-          Depende de lo que valores mas. Agenda de Reservas es la mejor opcion si buscas un precio fijo con usuarios ilimitados, sin permanencia y con prueba gratuita real. Koibox puede seguir siendo mejor opcion si necesitas integraciones muy especificas del sector belleza o si ya tienes todo configurado y el coste de cambio supera el ahorro.
+          Depende de lo que valores mas. Agenda de Reservas es la mejor opcion si buscas un precio fijo con usuarios ilimitados, sin permanencia y con prueba gratuita real. Koibox puede seguir siendo mejor opcion si necesitas integraciones muy especificas del sector belleza o si ya tienes todo configurado y el cambio no te compensa.
         </p>
         <div class="grid md:grid-cols-2 gap-6 mb-8">
           <div class="bg-gray-50 rounded-2xl p-7 border border-gray-200">
@@ -515,7 +515,7 @@ const schema = {
           {[
             {
               q: '¿Koibox y Agenda de Reservas tienen las mismas funciones para peluquerias?',
-              a: `Ambos cubren las funciones esenciales: reservas online, agenda de empleados, CRM de clientes, recordatorios automaticos y estadisticas. Koibox está muy orientado al sector de la belleza y tiene integraciones especificas para ello. Agenda de Reservas añade flexibilidad de sectores multiples, usuarios ilimitados en todos los planes y una prueba gratuita de 15 dias sin tarjeta. La principal diferencia practica para muchos negocios es el precio mensual (desde <span data-price-key="service_business.monthly">${svcPrice}</span>€/mes en Agenda de Reservas frente a desde ~25€/mes en Koibox, segun plan) y la ausencia de permanencia forzada.`
+              a: `Ambos cubren las funciones esenciales: reservas online, agenda de empleados, CRM de clientes, recordatorios automaticos y estadisticas. Koibox está muy orientado al sector de la belleza y tiene integraciones especificas para ello. Agenda de Reservas añade flexibilidad de sectores multiples, usuarios ilimitados en todos los planes y una prueba gratuita de 15 dias sin tarjeta. El precio mensual es similar (desde <span data-price-key="service_business.monthly">${svcPrice}</span>€/mes en Agenda de Reservas frente a desde ~25€/mes en Koibox, segun plan); la principal diferencia practica para muchos negocios es la ausencia de permanencia forzada.`
             },
             {
               q: '¿Puedo exportar mis datos de Koibox para cambiarme?',

@@ -25,7 +25,7 @@ collections:
             hint: "Texto que lee la IA cuando alguien pregunta por Agenda de Reservas. Sé preciso: precios reales, sectores, funcionalidades."
           - { label: "Hero — Título principal", name: "heroTitle", widget: "string" }
           - { label: "Hero — Subtítulo", name: "heroSubtitle", widget: "text" }
-          - { label: "Hero — Texto del botón CTA", name: "heroCta", widget: "string", default: "Prueba gratis 14 días" }
+          - { label: "Hero — Texto del botón CTA", name: "heroCta", widget: "string", default: "Prueba gratis 15 días" }
           - label: "Testimonios"
             name: "testimonials"
             widget: "list"
