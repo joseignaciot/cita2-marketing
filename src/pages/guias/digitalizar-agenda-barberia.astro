@@ -66,7 +66,7 @@ const schema = {
           '@type': 'HowToStep',
           position: 4,
           name: 'Conecta tu agenda con WhatsApp para que los clientes reserven sin llamar',
-          text: 'Integra WhatsApp Business API para que los clientes puedan ver disponibilidad y confirmar su cita directamente desde el chat, sin necesidad de llamar ni instalar una app.'
+          text: 'Integra WhatsApp Business API para que los clientes puedan ver disponibilidad y confirmar su cita directamente desde el chat, sin necesidad de llamar ni instalar una app. Las respuestas automáticas en el chat requieren, además del módulo WhatsApp, el módulo Asistente con IA.'
         }
       ]
     },
@@ -393,7 +393,8 @@ const schema = {
                 'Un numero de telefono dedicado a tu barberia (puede ser el mismo que ya usas)',
                 'Verificar tu cuenta de empresa en Meta Business Manager',
                 'Activar el módulo de WhatsApp Business API en Agenda de Reservas (+<span data-price-key="addon_whatsapp.monthly">28</span>€/mes)',
-                'Configurar los mensajes automaticos de confirmacion y recordatorio'
+                'Configurar los mensajes automaticos de confirmacion y recordatorio',
+                'Para que el sistema responda y reserve de forma automática en el chat, activar también el módulo Asistente con IA (+<span data-price-key="addon_ai_assistant.monthly">29</span>€/mes, 100 conversaciones al mes incluidas)'
               ].map(item => (
                 <li class="flex items-start gap-2">
                   <svg class="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
@@ -442,7 +443,7 @@ const schema = {
             <p class="text-xs text-gray-500 mb-4">Opcional, se añade al plan base</p>
             <ul class="space-y-2 text-sm text-gray-700">
               {[
-                'Reservas desde WhatsApp',
+                'Reservas desde WhatsApp (con el módulo Asistente con IA)',
                 'Recordatorios por WhatsApp',
                 'Confirmaciones automaticas',
                 'API oficial de Meta'

@@ -1,6 +1,6 @@
 {
   "pageTitle": "Precios - Agenda de Reservas | Software de Gestión de Citas",
-  "pageDescription": "Servicios y turismo desde 29€/mes, restaurantes 39€/mes. Reservas online, hub de comunicación e informes incluidos. Módulos opcionales: WhatsApp, SMS, cobros online, asistente de voz y facturación.",
+  "pageDescription": "Servicios y turismo desde 29€/mes, restaurantes 39€/mes. Reservas online, hub de comunicación e informes incluidos. Módulos opcionales: WhatsApp, asistente con IA, SMS, cobros online, asistente de voz y facturación.",
   "businessTypes": [
     {
       "colorCls": "blue",
@@ -69,11 +69,10 @@
       "id": "reservas-online",
       "icon": "globe",
       "name": "Reservas online",
-      "description": "Página pública de reservas, widget para insertar en tu web, chat con IA para tus clientes y API OCTO. Sin coste adicional.",
+      "description": "Página pública de reservas, widget para insertar en tu web y API OCTO. Sin coste adicional.",
       "highlights": [
         "Página pública de reservas",
         "Widget para insertar en tu web",
-        "Chat con IA en tu web",
         "API OCTO"
       ]
     },
@@ -81,9 +80,8 @@
       "id": "ia",
       "icon": "bot",
       "name": "Funciones con IA",
-      "description": "Chat con IA en tu web, traducción automática, importar carta con IA y asistente del panel.",
+      "description": "Traducción automática, importar carta con IA y asistente del panel para tu equipo. El chat con IA para tus clientes es un módulo opcional.",
       "highlights": [
-        "Chat con IA en tu web",
         "Traducción automática",
         "Importar carta con IA",
         "Asistente del panel"
@@ -134,6 +132,21 @@
         "WhatsApp Business API",
         "Bandeja de conversaciones",
         "Plantillas aprobadas por Meta"
+      ]
+    },
+    {
+      "id": "ai_assistant",
+      "icon": "bot",
+      "name": "Asistente con IA",
+      "priceKey": "addon_ai_assistant.monthly",
+      "priceYearlyKey": "addon_ai_assistant.yearly",
+      "price": 29,
+      "yearly": 290,
+      "description": "Chat con IA en la web de tu negocio y respuestas automáticas por WhatsApp. Incluye 100 conversaciones al mes.",
+      "highlights": [
+        "Chat con IA en tu web",
+        "Respuestas automáticas por WhatsApp (requiere el módulo WhatsApp)",
+        "100 conversaciones al mes incluidas"
       ]
     },
     {
@@ -229,7 +242,11 @@
     },
     {
       "question": "¿Los módulos add-on son obligatorios?",
-      "answer": "No. Todos los módulos son opcionales: WhatsApp (+<span data-price-key=\"addon_whatsapp.monthly\">28</span>€), SMS (+<span data-price-key=\"addon_sms.monthly\">15</span>€), Cobros online (+<span data-price-key=\"addon_payments.monthly\">18</span>€), Asistente de voz (+<span data-price-key=\"addon_voice_assistant.monthly\">29</span>€), Facturación (+<span data-price-key=\"addon_invoicing.monthly\">29</span>€), Facturación certificada (+<span data-price-key=\"addon_invoicing_certified.monthly\">42</span>€) y Bandeja de correo (+<span data-price-key=\"addon_email_inbox.monthly\">29</span>€). Puedes empezar con el plan base y añadir módulos cuando los necesites, sin cambiar de plan. Las reservas online (página pública de reservas, widget para tu web y chat con IA), el Communication Hub, las encuestas y los informes ya vienen incluidos en el plan base, sin coste adicional."
+      "answer": "No. Todos los módulos son opcionales: WhatsApp (+<span data-price-key=\"addon_whatsapp.monthly\">28</span>€), Asistente con IA (+<span data-price-key=\"addon_ai_assistant.monthly\">29</span>€), SMS (+<span data-price-key=\"addon_sms.monthly\">15</span>€), Cobros online (+<span data-price-key=\"addon_payments.monthly\">18</span>€), Asistente de voz (+<span data-price-key=\"addon_voice_assistant.monthly\">29</span>€), Facturación (+<span data-price-key=\"addon_invoicing.monthly\">29</span>€), Facturación certificada (+<span data-price-key=\"addon_invoicing_certified.monthly\">42</span>€) y Bandeja de correo (+<span data-price-key=\"addon_email_inbox.monthly\">29</span>€). Puedes empezar con el plan base y añadir módulos cuando los necesites, sin cambiar de plan. Las reservas online (página pública de reservas y widget para tu web), el Communication Hub, las encuestas y los informes ya vienen incluidos en el plan base, sin coste adicional."
+    },
+    {
+      "question": "¿Qué incluye el módulo Asistente con IA?",
+      "answer": "El chat con IA en la web de tu negocio y las respuestas automáticas por WhatsApp (estas últimas requieren también el módulo WhatsApp). Cuesta <span data-price-key=\"addon_ai_assistant.monthly\">29</span>€/mes o <span data-price-key=\"addon_ai_assistant.yearly\">290</span>€/año e incluye 100 conversaciones al mes. En la web, una conversación es una sesión de chat en la que el cliente escribe; en WhatsApp, cuenta una conversación por cliente y día. Si se agotan las conversaciones del mes, las que ya están abiertas siguen funcionando, los nuevos visitantes de tu web no ven el chat y los mensajes nuevos de WhatsApp llegan a la bandeja de tu equipo sin respuesta automática. El contador se reinicia el día 1 de cada mes."
     },
     {
       "question": "¿Hay algún coste oculto?",
