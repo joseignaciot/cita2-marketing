@@ -47,7 +47,7 @@ const comparativa = [
   { feature: 'Soporte en español',              fresha: `${tableIcon('warn','text-amber-500')} Email/chat, principalmente en inglés`,       agenda: `${tableIcon('check','text-green-600')} Humano, <2h en español`,                winner: 'agenda' },
   { feature: 'RGPD / alojamiento UE',           fresha: `${tableIcon('warn','text-amber-500')} Empresa con sede en UK (post-Brexit)`,       agenda: `${tableIcon('check','text-green-600')} Servidores UE, RGPD conforme`,           winner: 'agenda' },
   { feature: 'WhatsApp Business API',           fresha: `${tableIcon('x','text-red-500')} No integrado de forma nativa`,               agenda: `${tableIcon('check','text-green-600')} Disponible (+<span data-price-key="addon_whatsapp.monthly">${whatsappPrice}</span>€/mes)`,       winner: 'agenda' },
-  { feature: 'Reservas en tu web propia',       fresha: `${tableIcon('warn','text-amber-500')} Widget básico; prioridad al marketplace`,   agenda: `${tableIcon('check','text-green-600')} Módulo (+<span data-price-key="addon_booking_engine.monthly">30</span>€/mes): widget en tu web + enlace directo`,     winner: 'empate' },
+  { feature: 'Reservas en tu web propia',       fresha: `${tableIcon('warn','text-amber-500')} Widget básico; prioridad al marketplace`,   agenda: `${tableIcon('check','text-green-600')} Widget en tu web + enlace directo`,     winner: 'agenda' },
   { feature: 'Prueba gratuita',                 fresha: `${tableIcon('check','text-green-600')} Gratis sin límite de tiempo (sin marketplace)`, agenda: `${tableIcon('check','text-green-600')} 15 días sin tarjeta`,                 winner: 'empate' },
   { feature: 'Marketplace de captación',        fresha: `${tableIcon('check','text-green-600')} Sí — visibilidad en Fresha.com`,             agenda: `${tableIcon('x','text-red-500')} No (reservas directas)`,                winner: 'fresha' },
   { feature: 'Gestión de personal/agenda',      fresha: `${tableIcon('check','text-green-600')} Completa`,                                    agenda: `${tableIcon('check','text-green-600')} Completa (multi-staff)`,               winner: 'empate' },
@@ -89,7 +89,7 @@ const schema = {
           name: '¿Agenda de Reservas tiene las mismas funciones que Fresha?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Agenda de Reservas incluye calendario multi-staff, CRM de clientes, recordatorios automáticos y estadísticas. La página de reservas personalizada bajo tu marca llega con el módulo Motor de reservas online y los pagos online (Stripe) son opcionales. La diferencia clave es que Agenda de Reservas no es un marketplace: tus clientes reservan directamente contigo, sin comisiones, y con soporte humano en español con respuesta en menos de 2 horas.'
+            text: 'Agenda de Reservas incluye calendario multi-staff, CRM de clientes, página de reservas personalizada bajo tu marca, recordatorios automáticos, estadísticas y pagos online opcionales (Stripe). La diferencia clave es que Agenda de Reservas no es un marketplace: tus clientes reservan directamente contigo, sin comisiones, y con soporte humano en español con respuesta en menos de 2 horas.'
           }
         }
       ]
@@ -384,7 +384,7 @@ const schema = {
             },
             {
               titulo: 'Pagina de reservas bajo tu marca',
-              desc: 'Con el módulo Motor de reservas online: tu pagina personalizada con tu logo y colores. Widget embebible en tu web. Enlace directo para Instagram y Google Business.',
+              desc: 'Tu pagina personalizada con tu logo y colores. Widget embebible en tu web. Enlace directo para Instagram y Google Business.',
               icono: 'Web',
             },
             {
@@ -515,7 +515,7 @@ const schema = {
             },
             {
               q: '¿Agenda de Reservas tiene las mismas funciones que Fresha?',
-              a: 'Agenda de Reservas incluye calendario multi-staff, CRM de clientes, recordatorios automaticos y estadisticas. La pagina de reservas personalizada bajo tu marca llega con el modulo Motor de reservas online y los pagos online (Stripe) son opcionales. La diferencia clave es que Agenda de Reservas no es un marketplace: tus clientes reservan directamente contigo, sin comisiones, y con soporte humano en espanol con respuesta en menos de 2 horas.'
+              a: 'Agenda de Reservas incluye calendario multi-staff, CRM de clientes, pagina de reservas personalizada bajo tu marca, recordatorios automaticos, estadisticas y pagos online opcionales (Stripe). La diferencia clave es que Agenda de Reservas no es un marketplace: tus clientes reservan directamente contigo, sin comisiones, y con soporte humano en espanol con respuesta en menos de 2 horas.'
             }
           ].map(({ q, a }) => (
             <div class="border border-gray-200 rounded-xl overflow-hidden">

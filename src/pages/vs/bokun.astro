@@ -24,7 +24,7 @@ const features = [
   { category: 'Precios', rows: [
     { name: 'Precio base mensual',          ours: '<span data-price-key="tourism_activities.monthly">29</span>€/mes fijo',               theirs: '49 USD/mes (~46€)',     winner: 'ours'   },
     { name: 'Comisión por reserva online',  ours: '0%',                         theirs: '1,5% por reserva',     winner: 'ours'   },
-    { name: 'Coste real (100 res × 50€)',   ours: '<span data-price-calc="tourism_activities.monthly+addon_booking_engine.monthly">59</span>€ (con Motor de reservas online)', theirs: '~121 USD',             winner: 'ours'   },
+    { name: 'Coste real (100 res × 50€)',   ours: '<span data-price-key="tourism_activities.monthly">29</span>€',                        theirs: '~121 USD',             winner: 'ours'   },
     { name: 'Moneda',                       ours: '€ — sin fluctuación',        theirs: 'USD — riesgo cambio',  winner: 'ours'   },
     { name: 'Contrato',                     ours: 'Mensual, cancela libre',      theirs: 'Anual recomendado',    winner: 'ours'   },
   ]},
@@ -90,8 +90,8 @@ features.forEach(c => c.rows.forEach(r => wins[r.winner as keyof typeof wins]++)
           </div>
           <div class="bg-green-900/30 border border-green-500/30 rounded-2xl p-6">
             <p class="text-green-300 text-xs font-semibold uppercase mb-2">Agenda de Reservas</p>
-            <p class="text-4xl font-black text-green-400"><span data-price-calc="tourism_activities.monthly+addon_booking_engine.monthly">59</span>€</p>
-            <p class="text-xs text-green-400 mt-1">Plan Turismo + Motor de reservas online. Sin comisiones. En euros.</p>
+            <p class="text-4xl font-black text-green-400"><span data-price-key="tourism_activities.monthly">29</span>€</p>
+            <p class="text-xs text-green-400 mt-1">Precio fijo. Sin comisiones. En euros.</p>
           </div>
         </div>
       </div>
@@ -163,7 +163,7 @@ features.forEach(c => c.rows.forEach(r => wins[r.winner as keyof typeof wins]++)
       <div class="max-w-3xl mx-auto px-6 text-center">
         <h2 class="text-3xl font-bold mb-4">Ahorro anual vs Bókun</h2>
         <p class="text-4xl font-black text-green-400 mb-2">
-          ~<span data-price-saving-annual="tourism_activities.monthly+addon_booking_engine.monthly:121">744</span>€/año
+          ~<span data-price-saving-annual="tourism_activities.monthly:121">1.104</span>€/año
         </p>
         <p class="text-gray-400 mb-10">Con 100 reservas mensuales de 50€ de media</p>
         <a href="https://app.agendadereservas.com"
