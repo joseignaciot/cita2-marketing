@@ -7,8 +7,9 @@
 // Precios propios:
 //   data-price-key="restaurant.monthly"           → 39
 //   data-price-calc="restaurant.monthly+addon_whatsapp.monthly" → 67
-//   data-price-saving-annual="restaurant.monthly+addon_whatsapp.monthly:475" → 4896
-//   data-price-vs="restaurant.monthly:475"        → 436  (diferencia mensual)
+//   data-price-saving-annual="restaurant.monthly+addon_whatsapp.monthly:thefork" → 5.496
+//   data-price-vs="restaurant.monthly:thefork"    → 486  (diferencia mensual)
+//   (tras los dos puntos: clave de competidor → su coste total calculado, o un importe fijo)
 //   data-price-permonth-yearly="service_business.yearly" → "24,17" (yearly/12, formato es-ES, 2 decimales)
 //   data-price-yearly-saving="service_business"   → 58 (monthly*12 - yearly)
 //
@@ -20,6 +21,7 @@
 //   data-competitor-source-url="thefork"          → "https://..."
 //   data-competitor-date="thefork"                → "2026-04"
 //   data-competitor-total="thefork"               → coste total calculado (175 + comisiones)
+//   data-competitor-extra="thefork"               → solo las comisiones calculadas (350)
 ---
 
 <script>
@@ -98,8 +100,7 @@
     return total;
   }
 
-  function calcCompetitorTotal(c: Competitor): number {
-    const fee = c.monthly_fee ?? c.monthly_usd ?? 0;
+  function calcCompetitorExtra(c: Competitor): number {
     const rate = c.commission_value ?? 0;
     let extra = 0;
     if (c.commission_type === 'per_cover' && c.example_covers)
@@ -108,7 +109,24 @@
       extra = rate * ((c.example_employees ?? 1) - 1);
     else if (c.commission_type === 'per_booking_pct' && c.example_bookings && c.example_booking_value)
       extra = (rate / 100) * c.example_bookings * c.example_booking_value;
-    return Math.round(fee + extra);
+    return extra;
+  }
+
+  function calcCompetitorTotal(c: Competitor): number {
+    const fee = c.monthly_fee ?? c.monthly_usd ?? 0;
+    return Math.round(fee + calcCompetitorExtra(c));
+  }
+
+  // "thefork" → coste total calculado de ese competidor; "475" → importe fijo.
+  // Con la clave, el ahorro sale del mismo total que muestra la página.
+  function resolveCompetitorMonthly(ref: string, competitors: typeof FALLBACK_COMPETITORS): number {
+    const c = competitors[ref.trim()];
+    return c ? calcCompetitorTotal(c) : parseFloat(ref);
+  }
+
+  // es-ES no agrupa los números de cuatro cifras ("5832"); el texto estático sí ("5.832").
+  function formatThousands(n: number): string {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
   }
 
   // ── Hidratación DOM ───────────────────────────────────────────────────────
@@ -133,9 +151,9 @@
     document.querySelectorAll<HTMLElement>('[data-price-saving-annual]').forEach(el => {
       const [keyExpr, competitorStr] = el.dataset.priceSavingAnnual!.split(':');
       const ours = evalCalc(keyExpr, pricing);
-      const theirs = parseFloat(competitorStr);
+      const theirs = resolveCompetitorMonthly(competitorStr ?? '', competitors);
       if (ours !== null && !isNaN(theirs)) {
-        el.textContent = Math.round((theirs - ours) * 12).toLocaleString('es-ES');
+        el.textContent = formatThousands(Math.round((theirs - ours) * 12));
       }
     });
 
@@ -161,7 +179,7 @@
     document.querySelectorAll<HTMLElement>('[data-price-vs]').forEach(el => {
       const [keyExpr, competitorStr] = el.dataset.priceVs!.split(':');
       const ours = evalCalc(keyExpr, pricing);
-      const theirs = parseFloat(competitorStr);
+      const theirs = resolveCompetitorMonthly(competitorStr ?? '', competitors);
       if (ours !== null && !isNaN(theirs)) {
         el.textContent = String(Math.round(theirs - ours));
       }
@@ -173,7 +191,8 @@
       const c = competitors[cKey];
       if (c) {
         const v = (c as unknown as Record<string, unknown>)[field];
-        if (v !== undefined) el.textContent = String(v);
+        // Decimales con coma, como el texto estático ("1,75").
+        if (v !== undefined) el.textContent = typeof v === 'number' ? String(v).replace('.', ',') : String(v);
       }
     });
 
@@ -199,6 +218,12 @@
     document.querySelectorAll<HTMLElement>('[data-competitor-total]').forEach(el => {
       const c = competitors[el.dataset.competitorTotal!];
       if (c) el.textContent = String(calcCompetitorTotal(c));
+    });
+
+    // 10. data-competitor-extra="thefork" → solo las comisiones calculadas
+    document.querySelectorAll<HTMLElement>('[data-competitor-extra]').forEach(el => {
+      const c = competitors[el.dataset.competitorExtra!];
+      if (c) el.textContent = String(Math.round(calcCompetitorExtra(c)));
     });
   }
 
