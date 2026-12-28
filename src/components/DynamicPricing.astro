@@ -54,17 +54,21 @@
     vertical: string;
     monthly_fee?: number;
     monthly_usd?: number;
-    commission_type: string;
-    commission_value: number;
+    pricing_model?: string;
+    price_per_employee?: number;
+    base_price?: number;
+    price_per_staff?: number;
+    commission_type?: string;
+    commission_value?: number;
     example_covers?: number;
     example_employees?: number;
     example_bookings?: number;
     example_booking_value?: number;
     currency: string;
-    source_url: string;
-    source_label: string;
+    source_url?: string;
+    source_label?: string;
     verified_date: string;
-    notes: string;
+    notes?: string;
   }
 
   const FALLBACK_COMPETITORS: Record<string, Competitor> = {
@@ -72,6 +76,8 @@
     restoo:     { name: 'Restoo', vertical: 'restaurant', monthly_fee: 39, commission_type: 'none', commission_value: 0, currency: 'EUR', source_url: 'https://www.restoo.es/precios', source_label: 'restoo.es · verificado', verified_date: '2026-04', notes: '' },
     booksy:     { name: 'Booksy', vertical: 'services', monthly_fee: 34.99, commission_type: 'per_employee', commission_value: 8, example_employees: 3, currency: 'EUR', source_url: 'https://biz.booksy.com/es-es/precios', source_label: 'booksy.com · verificado', verified_date: '2026-11', notes: '' },
     bokun:      { name: 'Bókun', vertical: 'tourism', monthly_usd: 49, commission_type: 'per_booking_pct', commission_value: 1.5, example_bookings: 100, example_booking_value: 50, currency: 'USD', source_url: 'https://www.bokun.io/pricing', source_label: 'bokun.io · verificado', verified_date: '2026-04', notes: '' },
+    agendapro:  { name: 'AgendaPro', vertical: 'services', pricing_model: 'per_employee', price_per_employee: 49, currency: 'EUR', verified_date: '2026-04' },
+    reservio:   { name: 'Reservio', vertical: 'services', pricing_model: 'base_plus_staff', base_price: 31, price_per_staff: 26.25, currency: 'EUR', verified_date: '2026-04' },
     fareharbor: { name: 'FareHarbor', vertical: 'tourism', monthly_fee: 0, commission_type: 'per_booking_pct', commission_value: 6, example_bookings: 100, example_booking_value: 50, currency: 'USD', source_url: 'https://fareharbor.com/pricing/', source_label: 'fareharbor.com · verificado', verified_date: '2026-04', notes: '' },
   };
 
@@ -94,13 +100,14 @@
 
   function calcCompetitorTotal(c: Competitor): number {
     const fee = c.monthly_fee ?? c.monthly_usd ?? 0;
+    const rate = c.commission_value ?? 0;
     let extra = 0;
     if (c.commission_type === 'per_cover' && c.example_covers)
-      extra = c.commission_value * c.example_covers;
+      extra = rate * c.example_covers;
     else if (c.commission_type === 'per_employee' && c.example_employees)
-      extra = c.commission_value * ((c.example_employees ?? 1) - 1);
+      extra = rate * ((c.example_employees ?? 1) - 1);
     else if (c.commission_type === 'per_booking_pct' && c.example_bookings && c.example_booking_value)
-      extra = (c.commission_value / 100) * c.example_bookings * c.example_booking_value;
+      extra = (rate / 100) * c.example_bookings * c.example_booking_value;
     return Math.round(fee + extra);
   }
 
@@ -173,13 +180,13 @@
     // 6. data-competitor-source="thefork" → etiqueta fuente
     document.querySelectorAll<HTMLElement>('[data-competitor-source]').forEach(el => {
       const c = competitors[el.dataset.competitorSource!];
-      if (c) el.textContent = c.source_label;
+      if (c?.source_label) el.textContent = c.source_label;
     });
 
     // 7. data-competitor-source-url="thefork" → actualiza href del <a>
     document.querySelectorAll<HTMLAnchorElement>('[data-competitor-source-url]').forEach(el => {
       const c = competitors[el.dataset.competitorSourceUrl!];
-      if (c) el.href = c.source_url;
+      if (c?.source_url) el.href = c.source_url;
     });
 
     // 8. data-competitor-date="thefork" → fecha de verificación

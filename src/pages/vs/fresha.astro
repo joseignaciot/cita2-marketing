@@ -47,7 +47,7 @@ const comparativa = [
   { feature: 'Soporte en español',              fresha: `${tableIcon('warn','text-amber-500')} Email/chat, principalmente en inglés`,       agenda: `${tableIcon('check','text-green-600')} Humano, <2h en español`,                winner: 'agenda' },
   { feature: 'RGPD / alojamiento UE',           fresha: `${tableIcon('warn','text-amber-500')} Empresa con sede en UK (post-Brexit)`,       agenda: `${tableIcon('check','text-green-600')} Servidores UE, RGPD conforme`,           winner: 'agenda' },
   { feature: 'WhatsApp Business API',           fresha: `${tableIcon('x','text-red-500')} No integrado de forma nativa`,               agenda: `${tableIcon('check','text-green-600')} Disponible (+<span data-price-key="addon_whatsapp.monthly">${whatsappPrice}</span>€/mes)`,       winner: 'agenda' },
-  { feature: 'Reservas en tu web propia',       fresha: `${tableIcon('warn','text-amber-500')} Widget básico; prioridad al marketplace`,   agenda: `${tableIcon('check','text-green-600')} Módulo (+<span data-price-key="addon_booking_engine.monthly">30</span>€/mes): widget en tu web + enlace directo`,     winner: 'agenda' },
+  { feature: 'Reservas en tu web propia',       fresha: `${tableIcon('warn','text-amber-500')} Widget básico; prioridad al marketplace`,   agenda: `${tableIcon('check','text-green-600')} Módulo (+<span data-price-key="addon_booking_engine.monthly">30</span>€/mes): widget en tu web + enlace directo`,     winner: 'empate' },
   { feature: 'Prueba gratuita',                 fresha: `${tableIcon('check','text-green-600')} Gratis sin límite de tiempo (sin marketplace)`, agenda: `${tableIcon('check','text-green-600')} 15 días sin tarjeta`,                 winner: 'empate' },
   { feature: 'Marketplace de captación',        fresha: `${tableIcon('check','text-green-600')} Sí — visibilidad en Fresha.com`,             agenda: `${tableIcon('x','text-red-500')} No (reservas directas)`,                winner: 'fresha' },
   { feature: 'Gestión de personal/agenda',      fresha: `${tableIcon('check','text-green-600')} Completa`,                                    agenda: `${tableIcon('check','text-green-600')} Completa (multi-staff)`,               winner: 'empate' },
@@ -384,7 +384,7 @@ const schema = {
             },
             {
               titulo: 'Pagina de reservas bajo tu marca',
-              desc: 'Tu pagina personalizada con tu logo y colores. Widget embebible en tu web. Enlace directo para Instagram y Google Business.',
+              desc: 'Con el módulo Motor de reservas online: tu pagina personalizada con tu logo y colores. Widget embebible en tu web. Enlace directo para Instagram y Google Business.',
               icono: 'Web',
             },
             {
