@@ -69,8 +69,8 @@ export const DEFAULT_PRICING = {
   addon_sms:                 { monthly: 15, yearly: 150 },
   addon_payments:            { monthly: 18, yearly: 180 },
   addon_voice_assistant:     { monthly: 29, yearly: 290 },
-  // Yearly booking engine = 11 monthly fees (1 month free), unlike the rest (10).
-  addon_booking_engine:      { monthly: 30, yearly: 330 },
+  // Online booking is included in every base plan at no extra cost.
+  addon_booking_engine:      { monthly: 0,  yearly: 0   },
   addon_booking_widget:      { monthly: 0,  yearly: 0   },
   addon_invoicing:           { monthly: 29, yearly: 290 },
   addon_invoicing_certified: { monthly: 42, yearly: 420 },

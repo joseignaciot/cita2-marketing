@@ -150,8 +150,8 @@ describe('DEFAULT_PRICING – valores actuales de la BD', () => {
     expect(DEFAULT_PRICING.addon_email_inbox).toEqual({ monthly: 29, yearly: 290 });
   });
 
-  it('motor de reservas online: 30€/mes y anual de 11 meses (1 mes gratis)', () => {
-    expect(DEFAULT_PRICING.addon_booking_engine).toEqual({ monthly: 30, yearly: 330 });
+  it('motor de reservas online: incluido en el plan base, sin coste', () => {
+    expect(DEFAULT_PRICING.addon_booking_engine).toEqual({ monthly: 0, yearly: 0 });
   });
 
   it('widget de reservas y dominio propio no tienen coste', () => {

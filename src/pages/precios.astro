@@ -28,7 +28,7 @@ const contentIcons: Record<string, any> = {
 
 const { pageTitle, pageDescription, businessTypes, includedFree, addons, pricingFAQs } = pricing;
 // pricing.json addon ids → /pricing API keys (live prices via DynamicPricing).
-// Ids not listed here already match the API key suffix (addon_<id>), e.g. booking_engine.
+// Ids not listed here already match the API key suffix (addon_<id>), e.g. voice_assistant.
 const addonKeyMap: Record<string, string> = { whatsapp: 'addon_whatsapp', sms: 'addon_sms', pagos: 'addon_payments' };
 
 // Mapea el id de cada plan (usado en pricing.json) a la clave de precios de la API dinámica
@@ -188,8 +188,7 @@ const canonicalUrl = 'https://agendadereservas.com/precios/';
           ))}
         </div>
         <p class="text-sm text-gray-600 text-center max-w-3xl mx-auto mt-8">
-          Las reservas online, la página pública de reservas y el chat con IA llegan con el módulo Motor de reservas online
-          (<span data-price-key="addon_booking_engine.monthly">30</span>€/mes), activo por defecto en las cuentas nuevas.
+          Las reservas online, la página pública de reservas, el widget para tu web y el chat con IA están incluidos en todos los planes, sin coste adicional.
           Precios sin IVA.
         </p>
       </div>

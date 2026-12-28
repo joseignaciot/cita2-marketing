@@ -181,10 +181,8 @@ describe('DEFAULT_PRICING – valores actuales en system_settings', () => {
     assert.deepEqual(DEFAULT_PRICING.addon_email_inbox,         { monthly: 29, yearly: 290 });
   });
 
-  it('motor de reservas online: 30€/mes y anual de 11 meses (1 mes gratis)', () => {
-    assert.deepEqual(DEFAULT_PRICING.addon_booking_engine, { monthly: 30, yearly: 330 });
-    assert.equal(DEFAULT_PRICING.addon_booking_engine.yearly,
-                 DEFAULT_PRICING.addon_booking_engine.monthly * 11);
+  it('motor de reservas online: incluido en el plan base, sin coste', () => {
+    assert.deepEqual(DEFAULT_PRICING.addon_booking_engine, { monthly: 0, yearly: 0 });
   });
 
   it('widget de reservas y dominio propio no tienen coste', () => {
@@ -192,9 +190,8 @@ describe('DEFAULT_PRICING – valores actuales en system_settings', () => {
     assert.deepEqual(DEFAULT_PRICING.addon_custom_domain,  { monthly: 0, yearly: 0 });
   });
 
-  it('el anual equivale a 10 meses en todo salvo el motor de reservas', () => {
+  it('el anual equivale a 10 meses en todos los planes y módulos', () => {
     for (const [key, price] of Object.entries(DEFAULT_PRICING)) {
-      if (key === 'addon_booking_engine') continue;
       assert.equal(price.yearly, price.monthly * 10, key);
     }
   });

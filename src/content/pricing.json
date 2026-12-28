@@ -1,6 +1,6 @@
 {
   "pageTitle": "Precios - Agenda de Reservas | Software de Gestión de Citas",
-  "pageDescription": "Servicios y turismo desde 29€/mes, restaurantes 39€/mes. Hub de comunicación e informes incluidos. Módulos opcionales: motor de reservas online, WhatsApp, SMS, cobros online, asistente de voz y facturación.",
+  "pageDescription": "Servicios y turismo desde 29€/mes, restaurantes 39€/mes. Reservas online, hub de comunicación e informes incluidos. Módulos opcionales: WhatsApp, SMS, cobros online, asistente de voz y facturación.",
   "businessTypes": [
     {
       "colorCls": "blue",
@@ -12,10 +12,10 @@
       "saving": 58,
       "id": "servicios",
       "features": [
-        "Reservas ilimitadas",
+        "Reservas online ilimitadas",
         "Calendario multivista",
         "CRM de clientes completo",
-        "Página de reservas online: con el módulo Motor de reservas",
+        "Página de reservas personalizada",
         "Gestión de servicios y precios",
         "Dashboard y estadísticas",
         "Usuarios ilimitados",
@@ -32,11 +32,11 @@
       "saving": 78,
       "id": "restaurantes",
       "features": [
-        "Reservas ilimitadas",
+        "Reservas online ilimitadas",
         "Gestión de mesas y planos",
         "Gestión de turnos y shifts",
         "CRM de clientes",
-        "Página de reservas online: con el módulo Motor de reservas",
+        "Página de reservas personalizada",
         "Dashboard y estadísticas",
         "Usuarios ilimitados",
         "Soporte en español"
@@ -57,7 +57,7 @@
         "Precios por composición (adultos/niños)",
         "Manifest de participantes",
         "Guías y recursos gestionables",
-        "Página de reservas multidioma: con el módulo Motor de reservas",
+        "Página de reservas multidioma",
         "Dashboard y estadísticas",
         "Usuarios ilimitados",
         "Soporte en español"
@@ -66,11 +66,24 @@
   ],
   "includedFree": [
     {
+      "id": "reservas-online",
+      "icon": "globe",
+      "name": "Reservas online",
+      "description": "Página pública de reservas, widget para insertar en tu web, chat con IA para tus clientes y API OCTO. Sin coste adicional.",
+      "highlights": [
+        "Página pública de reservas",
+        "Widget para insertar en tu web",
+        "Chat con IA en tu web",
+        "API OCTO"
+      ]
+    },
+    {
       "id": "ia",
       "icon": "bot",
-      "name": "Funciones con IA del panel",
-      "description": "Traducción automática, importar carta con IA y asistente del panel. El chat con IA de tu web llega con el módulo Motor de reservas online.",
+      "name": "Funciones con IA",
+      "description": "Chat widget con IA en tu web, traducción automática, importar carta con IA y asistente del panel.",
       "highlights": [
+        "Chat widget IA en tu web",
         "Traducción automática",
         "Importar carta con IA",
         "Asistente del panel"
@@ -108,22 +121,6 @@
     }
   ],
   "addons": [
-    {
-      "id": "booking_engine",
-      "icon": "globe",
-      "name": "Motor de reservas online",
-      "priceKey": "addon_booking_engine.monthly",
-      "priceYearlyKey": "addon_booking_engine.yearly",
-      "price": 30,
-      "yearly": 330,
-      "description": "Página pública de reservas, chat con IA y API OCTO. Activo por defecto en las cuentas nuevas.",
-      "highlights": [
-        "Página pública de reservas",
-        "Chat con IA",
-        "API OCTO",
-        "Widget para insertar en tu web, sin coste adicional"
-      ]
-    },
     {
       "id": "whatsapp",
       "icon": "chat",
@@ -232,7 +229,7 @@
     },
     {
       "question": "¿Los módulos add-on son obligatorios?",
-      "answer": "No. Todos los módulos son opcionales: WhatsApp (+<span data-price-key=\"addon_whatsapp.monthly\">28</span>€), SMS (+<span data-price-key=\"addon_sms.monthly\">15</span>€), Cobros online (+<span data-price-key=\"addon_payments.monthly\">18</span>€), Asistente de voz (+<span data-price-key=\"addon_voice_assistant.monthly\">29</span>€), Facturación (+<span data-price-key=\"addon_invoicing.monthly\">29</span>€), Facturación certificada (+<span data-price-key=\"addon_invoicing_certified.monthly\">42</span>€) y Bandeja de correo (+<span data-price-key=\"addon_email_inbox.monthly\">29</span>€). El Motor de reservas online (+<span data-price-key=\"addon_booking_engine.monthly\">30</span>€), que aporta la página pública de reservas y el chat con IA, viene activo por defecto en las cuentas nuevas. Puedes empezar con el plan base y añadir módulos cuando los necesites, sin cambiar de plan. El Communication Hub, las encuestas y los informes ya vienen incluidos en el plan base."
+      "answer": "No. Todos los módulos son opcionales: WhatsApp (+<span data-price-key=\"addon_whatsapp.monthly\">28</span>€), SMS (+<span data-price-key=\"addon_sms.monthly\">15</span>€), Cobros online (+<span data-price-key=\"addon_payments.monthly\">18</span>€), Asistente de voz (+<span data-price-key=\"addon_voice_assistant.monthly\">29</span>€), Facturación (+<span data-price-key=\"addon_invoicing.monthly\">29</span>€), Facturación certificada (+<span data-price-key=\"addon_invoicing_certified.monthly\">42</span>€) y Bandeja de correo (+<span data-price-key=\"addon_email_inbox.monthly\">29</span>€). Puedes empezar con el plan base y añadir módulos cuando los necesites, sin cambiar de plan. Las reservas online (página pública de reservas, widget para tu web y chat con IA), el Communication Hub, las encuestas y los informes ya vienen incluidos en el plan base, sin coste adicional."
     },
     {
       "question": "¿Hay algún coste oculto?",
@@ -244,7 +241,7 @@
     },
     {
       "question": "¿Hay descuento por pago anual?",
-      "answer": "Sí. Al pagar anualmente, los planes tienen el equivalente a 2 meses gratis. Servicios: <span data-price-key=\"service_business.yearly\">290</span>€/año (≈<span data-price-permonth-yearly=\"service_business.yearly\">24,17</span>€/mes), Restaurantes: <span data-price-key=\"restaurant.yearly\">390</span>€/año (<span data-price-permonth-yearly=\"restaurant.yearly\">32,50</span>€/mes), Turismo: <span data-price-key=\"tourism_activities.yearly\">290</span>€/año (≈<span data-price-permonth-yearly=\"tourism_activities.yearly\">24,17</span>€/mes). Los módulos también, salvo el Motor de reservas online: <span data-price-key=\"addon_booking_engine.yearly\">330</span>€/año, el equivalente a 1 mes gratis."
+      "answer": "Sí. Al pagar anualmente obtienes el equivalente a 2 meses gratis, tanto en los planes como en los módulos. Servicios: <span data-price-key=\"service_business.yearly\">290</span>€/año (≈<span data-price-permonth-yearly=\"service_business.yearly\">24,17</span>€/mes), Restaurantes: <span data-price-key=\"restaurant.yearly\">390</span>€/año (<span data-price-permonth-yearly=\"restaurant.yearly\">32,50</span>€/mes), Turismo: <span data-price-key=\"tourism_activities.yearly\">290</span>€/año (≈<span data-price-permonth-yearly=\"tourism_activities.yearly\">24,17</span>€/mes)."
     },
     {
       "question": "¿Necesito tarjeta para la prueba?",
