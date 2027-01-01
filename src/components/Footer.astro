@@ -1,37 +1,44 @@
 ---
 const footerLinks = {
   producto: [
-    { label: 'Funcionalidades', href: '/funcionalidades' },
-    { label: 'Precios', href: '/precios' },
-    { label: 'Asistente con IA', href: '/turismo/#chat-ia' },
+    { label: 'Funcionalidades', href: '/funcionalidades/' },
+    { label: 'Precios', href: '/precios/' },
+    { label: 'WhatsApp', href: '/whatsapp/' },
+    { label: 'Asistente con IA', href: '/asistente-ia/' },
+    { label: 'Asistente de voz', href: '/asistente-voz/' },
+    { label: 'TicketBAI y Verifactu', href: '/facturacion-ticketbai-verifactu/' },
     { label: 'Iniciar sesión', href: 'https://app.agendadereservas.com' },
   ],
   sectores: [
-    { label: 'Peluquerías', href: '/peluquerias' },
-    { label: 'Estética', href: '/estetica' },
-    { label: 'Restaurantes', href: '/restaurantes' },
-    { label: 'Turismo activo', href: '/turismo' },
-    { label: 'Psicología', href: '/clinicas-psicologia' },
-    { label: 'Veterinarias', href: '/veterinarias' },
-    { label: 'Dentistas', href: '/dentistas' },
-    { label: 'Fisioterapia', href: '/fisioterapia' },
+    { label: 'Peluquerías', href: '/peluquerias/' },
+    { label: 'Estética', href: '/estetica/' },
+    { label: 'Restaurantes', href: '/restaurantes/' },
+    { label: 'Turismo activo', href: '/turismo/' },
+    { label: 'Psicología', href: '/clinicas-psicologia/' },
+    { label: 'Veterinarias', href: '/veterinarias/' },
+    { label: 'Dentistas', href: '/dentistas/' },
+    { label: 'Fisioterapia', href: '/fisioterapia/' },
+    { label: 'Spas', href: '/spas/' },
+    { label: 'Tatuajes', href: '/tatuajes/' },
   ],
   comparativas: [
-    { label: 'vs Booksy', href: '/vs/booksy' },
-    { label: 'vs AgendaPro', href: '/vs/agendapro' },
-    { label: 'vs Reservio', href: '/vs/reservio' },
-    { label: 'vs TheFork', href: '/vs/thefork' },
-    { label: 'vs Treatwell', href: '/vs/treatwell' },
-    { label: 'vs Fresha', href: '/vs/fresha' },
-    { label: 'vs Koibox', href: '/vs/koibox' },
-    { label: 'vs Calendly', href: '/vs/calendly' },
-    { label: 'vs SimplyBook', href: '/vs/simplybook' },
-    { label: 'vs Acuity', href: '/vs/acuity' },
+    { label: 'vs Booksy', href: '/vs/booksy/' },
+    { label: 'vs AgendaPro', href: '/vs/agendapro/' },
+    { label: 'vs Reservio', href: '/vs/reservio/' },
+    { label: 'vs TheFork', href: '/vs/thefork/' },
+    { label: 'vs Treatwell', href: '/vs/treatwell/' },
+    { label: 'vs Fresha', href: '/vs/fresha/' },
+    { label: 'vs Koibox', href: '/vs/koibox/' },
+    { label: 'vs Calendly', href: '/vs/calendly/' },
+    { label: 'vs SimplyBook', href: '/vs/simplybook/' },
+    { label: 'vs Acuity', href: '/vs/acuity/' },
+    { label: 'vs Restoo', href: '/vs/restoo/' },
+    { label: 'vs Bókun', href: '/vs/bokun/' },
   ],
   recursos: [
-    { label: 'Blog', href: '/blog' },
-    { label: 'Guías', href: '/guias' },
-    { label: 'Contacto', href: '/contacto' },
+    { label: 'Blog', href: '/blog/' },
+    { label: 'Guías', href: '/guias/' },
+    { label: 'Contacto', href: '/contacto/' },
   ],
 };
 
@@ -88,7 +95,7 @@ const socialLinks = [
 
       <!-- Producto -->
       <div>
-        <h4 class="text-white font-semibold mb-4">Producto</h4>
+        <h2 class="text-white font-semibold mb-4">Producto</h2>
         <ul class="space-y-2 text-sm">
           {footerLinks.producto.map((link) => (
             <li>
@@ -102,7 +109,7 @@ const socialLinks = [
 
       <!-- Sectores -->
       <div>
-        <h4 class="text-white font-semibold mb-4">Sectores</h4>
+        <h2 class="text-white font-semibold mb-4">Sectores</h2>
         <ul class="space-y-2 text-sm">
           {footerLinks.sectores.map((link) => (
             <li>
@@ -116,7 +123,7 @@ const socialLinks = [
 
       <!-- Comparativas -->
       <div>
-        <h4 class="text-white font-semibold mb-4">Comparativas</h4>
+        <h2 class="text-white font-semibold mb-4">Comparativas</h2>
         <ul class="space-y-2 text-sm">
           {footerLinks.comparativas.map((link) => (
             <li>
@@ -130,7 +137,7 @@ const socialLinks = [
 
       <!-- Recursos -->
       <div>
-        <h4 class="text-white font-semibold mb-4">Recursos</h4>
+        <h2 class="text-white font-semibold mb-4">Recursos</h2>
         <ul class="space-y-2 text-sm">
           {footerLinks.recursos.map((link) => (
             <li>
@@ -146,13 +153,13 @@ const socialLinks = [
 
     <!-- Bottom -->
     <div class="mt-12 pt-8 border-t border-gray-800 flex flex-col md:flex-row items-center justify-between gap-4">
-      <p class="text-sm text-gray-500">
+      <p class="text-sm text-gray-400">
         © 2026 Agenda de Reservas · Hecho en España 🇪🇸
       </p>
-      <div class="flex gap-6 text-sm text-gray-500">
-        <a href="/legal/privacidad" class="hover:text-gray-300 transition-colors">Privacidad</a>
-        <a href="/terminos" class="hover:text-gray-300 transition-colors">Términos</a>
-        <a href="/legal/cookies" class="hover:text-gray-300 transition-colors">Cookies</a>
+      <div class="flex gap-6 text-sm text-gray-400">
+        <a href="/legal/privacidad/" class="hover:text-gray-300 transition-colors">Privacidad</a>
+        <a href="/terminos/" class="hover:text-gray-300 transition-colors">Términos</a>
+        <a href="/legal/cookies/" class="hover:text-gray-300 transition-colors">Cookies</a>
       </div>
     </div>
   </div>

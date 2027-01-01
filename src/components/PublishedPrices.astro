@@ -1,0 +1,77 @@
+---
+// Published competitor prices, each with its official source and check date.
+// Only figures taken from the vendor's own site belong here.
+import { prices } from '../lib/pricing.js';
+
+interface Props {
+  vertical: 'services' | 'restaurant' | 'tourism';
+  id?: string;
+}
+
+const { vertical, id } = Astro.props;
+
+const data = {
+  services: {
+    heading: 'Precios publicados para un equipo de 3',
+    ours: prices.service_business.monthly,
+    rows: [
+      { name: 'Booksy', price: '50,99 €/mes + IVA', how: 'Cuota más 8 € por empleado adicional', url: 'https://biz.booksy.com/es-es/precios', href: '/vs/booksy/' },
+      { name: 'Fresha', price: '38,85 €/mes + IVA', how: '12,95 € por miembro del equipo', url: 'https://www.fresha.com/es/pricing', href: '/vs/fresha/' },
+      { name: 'Koibox', price: '30 €/mes + impuestos', how: 'Plan Basic, 3 usuarios', url: 'https://koibox.cloud/en/pricing/', href: '/vs/koibox/' },
+      { name: 'AgendaPro', price: '24 €/mes', how: 'Plan Básico más 5 € por el tercer profesional; IVA no indicado', url: 'https://agendapro.com/es-es/planes', href: '/vs/agendapro/' },
+    ],
+  },
+  restaurant: {
+    heading: 'Precios publicados para restaurantes',
+    ours: prices.restaurant.monthly,
+    rows: [
+      { name: 'TheFork', price: 'No publica importes', how: 'Comisión basada en % del ticket medio por cliente', url: 'https://www.theforkmanager.com/es/software-restaurantes-precio', href: '/vs/thefork/' },
+      { name: 'Restoo', price: 'desde 39 €/mes + IVA', how: 'Plan Mini, sin comisión por comensal', url: 'https://www.restoo.me/precios', href: '/vs/restoo/' },
+    ],
+  },
+  tourism: {
+    heading: 'Precios publicados para tours y actividades',
+    ours: prices.tourism_activities.monthly,
+    rows: [
+      { name: 'Bókun (Start)', price: '49 USD/mes + 1,5 % por reserva', how: '124 USD con 5.000 en reservas al mes; IVA no indicado', url: 'https://www.bokun.io/pricing', href: '/vs/bokun/' },
+    ],
+  },
+}[vertical];
+---
+
+<section id={id} class="py-16 bg-gray-50">
+  <div class="container mx-auto px-4 max-w-4xl">
+    <h2 class="text-2xl md:text-3xl font-bold text-center text-gray-900 mb-8">{data.heading}</h2>
+    <div class="overflow-x-auto bg-white rounded-xl border border-gray-200">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="bg-gray-100">
+            <th scope="col" class="p-4 text-left">Software</th>
+            <th scope="col" class="p-4 text-left">Precio publicado</th>
+            <th scope="col" class="p-4 text-left">Cómo se cobra</th>
+            <th scope="col" class="p-4 text-left">Fuente oficial</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-t bg-blue-50">
+            <th scope="row" class="p-4 text-left font-semibold">Agenda de Reservas</th>
+            <td class="p-4 font-semibold">{data.ours} €/mes + IVA</td>
+            <td class="p-4">Por negocio, usuarios ilimitados, sin comisiones</td>
+            <td class="p-4"><a href="/precios/" class="text-blue-700 underline">Nuestros precios</a></td>
+          </tr>
+          {data.rows.map((row) => (
+            <tr class="border-t">
+              <th scope="row" class="p-4 text-left font-semibold"><a href={row.href} class="underline">{row.name}</a></th>
+              <td class="p-4">{row.price}</td>
+              <td class="p-4 text-gray-700">{row.how}</td>
+              <td class="p-4"><a href={row.url} rel="nofollow noopener" target="_blank" class="text-blue-700 underline">Ver precios</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="text-sm text-gray-600 mt-4 text-center">
+      Consultado el 1 de enero de 2027. Cada producto incluye funciones distintas; WhatsApp, SMS y cobros online son módulos de pago en Agenda de Reservas.
+    </p>
+  </div>
+</section>

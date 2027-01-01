@@ -1,0 +1,42 @@
+---
+import FeaturePage from '../components/FeaturePage.astro';
+
+const page = {
+  slug: 'asistente-ia',
+  name: 'Asistente con IA',
+  title: 'Asistente con IA para reservas en tu web y WhatsApp',
+  description: 'Chat con IA que informa, consulta disponibilidad, reserva y cancela en la web de tu negocio y por WhatsApp. Módulo con 100 conversaciones al mes.',
+  h1: 'Asistente con IA que atiende y reserva por chat',
+  intro: 'Un chat en la web de tu negocio, y respuestas automáticas por WhatsApp, que trabajan sobre tu agenda real.',
+  priceKey: 'addon_ai_assistant' as const,
+  priceNote: 'Incluye 100 conversaciones al mes. Para WhatsApp necesitas además el módulo WhatsApp.',
+  sections: [
+    { heading: 'Qué puede hacer', items: [
+      'Dar información del negocio, de los servicios y de las formas de pago.',
+      'Consultar disponibilidad y dar precios.',
+      'Crear reservas, incluidos itinerarios de varias actividades en negocios de turismo.',
+      'Buscar y cancelar reservas respetando tu política de cancelación.',
+      'Enviar el enlace para pagar un saldo pendiente y recoger solicitudes de presupuesto.',
+      'Pasar la conversación a una persona de tu equipo (en WhatsApp).',
+    ] },
+    { heading: 'Qué no hace', items: [
+      'No cambia la fecha o la hora de una reserva existente.',
+    ] },
+    { heading: 'Para qué negocios e idiomas', text: 'Funciona en negocios de servicios, restaurantes y turismo. Responde en el idioma del cliente: español, inglés, portugués, francés, alemán, catalán o italiano.' },
+    { heading: 'Cómo se cuentan las conversaciones', text: 'En la web, una conversación es una sesión de chat en la que el cliente escribe; en WhatsApp, una por cliente y día. Si se agotan las del mes, las abiertas siguen funcionando, los nuevos visitantes no ven el chat y los mensajes nuevos de WhatsApp llegan a tu bandeja sin respuesta automática. El contador se reinicia el día 1.' },
+  ],
+  faqs: [
+    { q: '¿Cuántas conversaciones incluye?', a: '100 al mes. Te avisamos por email cuando se agotan.' },
+    { q: '¿Puede cambiar una cita de hora?', a: 'No. Puede cancelarla y crear una nueva.' },
+    { q: '¿Funciona sin el módulo de WhatsApp?', a: 'Sí, en el chat de tu web. Las respuestas por WhatsApp requieren los dos módulos.' },
+  ],
+  related: [
+    { href: '/whatsapp/', label: 'módulo de WhatsApp' },
+    { href: '/asistente-voz/', label: 'asistente de voz' },
+    { href: '/turismo/', label: 'software para turismo' },
+    { href: '/restaurantes/', label: 'software para restaurantes' },
+  ],
+};
+---
+
+<FeaturePage {...page} />

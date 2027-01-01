@@ -1,9 +1,9 @@
 {
   "pageTitle": "Software de Citas para Psicólogos | Agenda de Reservas",
-  "pageDescription": "Citas para psicólogos en España. Recordatorios automáticos, RGPD, WhatsApp como módulo opcional. 29€/mes sin comisiones. Prueba gratis 15 días.",
-  "aiDescription": "Software de citas para psicólogos y clínicas: 29€/mes, sin comisiones. Recordatorios automáticos por email, cumplimiento RGPD, datos en servidores europeos. WhatsApp Business disponible como módulo adicional (+28€/mes). Multi-terapeuta sin coste adicional por usuario.",
+  "pageDescription": "Citas para psicólogos en España. Recordatorios automáticos, RGPD, WhatsApp como módulo opcional. %price:service_business.monthly%€/mes sin comisiones. Prueba gratis 15 días.",
+  "aiDescription": "Software de citas para psicólogos y clínicas: %price:service_business.monthly%€/mes, sin comisiones. Recordatorios automáticos por email, cumplimiento RGPD, datos en servidores europeos. WhatsApp Business disponible como módulo adicional (+%price:addon_whatsapp.monthly%€/mes). Multi-terapeuta sin coste adicional por usuario.",
   "heroTitle": "Software de citas para psicólogos. Privado. Sin comisiones.",
-  "heroSubtitle": "Reduce ausencias un 70% con recordatorios automáticos por email. Tus pacientes reservan online 24/7. Datos protegidos bajo RGPD. Plan base desde 29€/mes.",
+  "heroSubtitle": "Reduce los olvidos con recordatorios automáticos por email. Tus pacientes reservan online 24/7. Datos protegidos bajo RGPD. Plan base desde %price:service_business.monthly%€/mes.",
   "features": [
     {
       "title": "Citas online sin intermediarios",
@@ -12,17 +12,17 @@
     },
     {
       "title": "Recordatorios que reducen ausencias",
-      "description": "Recordatorio automático 48h y 2h antes por email (o por WhatsApp con el módulo adicional). Las faltas de asistencia bajan un 70%. Sin que tú tengas que enviar ni un mensaje.",
+      "description": "Un recordatorio automático antes de cada cita, con la antelación que elijas (de 1 a 72 horas), por email o por WhatsApp con el módulo adicional.",
       "icon": "bell"
     },
     {
-      "title": "Historial de pacientes confidencial",
-      "description": "Ficha de cada paciente con notas, preferencias y fechas. Cumplimiento RGPD, datos cifrados, servidores en Europa.",
+      "title": "Ficha de paciente con notas",
+      "description": "Datos de contacto, historial de citas y notas de cada paciente.",
       "icon": "users"
     },
     {
       "title": "Cobro anticipado o depósito (módulo opcional)",
-      "description": "Activa el pago completo o un depósito para garantizar la sesión con el módulo de Cobros online (Stripe/Redsys, desde 18€/mes). Reduce no-shows al mínimo y mejora tu flujo de caja.",
+      "description": "Activa el pago completo o un depósito para garantizar la sesión con el módulo de Cobros online (Stripe/Redsys, desde %price:addon_payments.monthly%€/mes). Reduce no-shows al mínimo y mejora tu flujo de caja.",
       "icon": "credit"
     },
     {
@@ -31,25 +31,9 @@
       "icon": "zap"
     },
     {
-      "title": "WhatsApp Business API nativa (módulo opcional, desde 28€/mes)",
-      "description": "Mensajes con 90% de tasa de apertura. Sin compartir tu número personal. Sin bots de terceros. API oficial de Meta.",
+      "title": "WhatsApp Business API nativa (módulo opcional, desde %price:addon_whatsapp.monthly%€/mes)",
+      "description": "Mensajes directos al móvil del paciente. Sin compartir tu número personal. Sin bots de terceros. API oficial de Meta.",
       "icon": "message"
-    }
-  ],
-  "testimonials": [
-    {
-      "quote": "Antes perdía 3-4 sesiones al mes por olvidos. Ahora con los recordatorios automáticos solo me falta una en todo el mes. Ha sido una mejora brutal.",
-      "author": "Dra. Ana Rodríguez",
-      "role": "Psicóloga clínica",
-      "company": "Consulta privada, Madrid",
-      "rating": 5
-    },
-    {
-      "quote": "En nuestra clínica somos 6 terapeutas y cada uno tiene su agenda independiente. La vista de administración nos permite ver ocupación global sin invadir la privacidad de cada agenda.",
-      "author": "Dr. Marcos Ibáñez",
-      "role": "Director clínico",
-      "company": "Centro de Psicología Avanzada, Valencia",
-      "rating": 5
     }
   ],
   "faqs": [
@@ -58,8 +42,8 @@
       "answer": "Sí. Agenda de Reservas cumple con el RGPD europeo. Los datos de tus pacientes se almacenan en servidores europeos, con cifrado en tránsito y reposo. Podemos firmar un acuerdo de encargado del tratamiento (DPA)."
     },
     {
-      "question": "¿Puedo gestionar terapia online y presencial?",
-      "answer": "Sí. Puedes configurar servicios diferenciados: sesiones presenciales, online (con enlace de videollamada automático) o mixtas. Cada modalidad con precio y duración propios."
+      "question": "¿Genera enlaces de videollamada para sesiones online?",
+      "answer": "No. Puedes crear un servicio «sesión online» con su duración y precio, y enviar tú el enlace de videollamada."
     },
     {
       "question": "¿Los recordatorios (email o WhatsApp) respetan la confidencialidad?",
@@ -67,7 +51,7 @@
     },
     {
       "question": "¿Funciona para un solo psicólogo o para una clínica?",
-      "answer": "Para ambos. Un psicólogo autónomo paga <span data-price-key=\"service_business.monthly\">29</span>€/mes con agenda completa. Una clínica puede añadir todos los terapeutas sin coste adicional por usuario."
+      "answer": "Para ambos. Un psicólogo autónomo paga %price:service_business.monthly%€/mes con agenda completa. Una clínica puede añadir todos los terapeutas sin coste adicional por usuario."
     }
   ]
 }

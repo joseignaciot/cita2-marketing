@@ -1,0 +1,40 @@
+---
+import FeaturePage from '../components/FeaturePage.astro';
+
+const page = {
+  slug: 'whatsapp',
+  name: 'WhatsApp',
+  title: 'WhatsApp Business para tu agenda de citas y reservas',
+  description: 'Confirmaciones, recordatorios y cancelaciones por WhatsApp y una bandeja de conversaciones en tu panel. Módulo opcional de Agenda de Reservas.',
+  h1: 'WhatsApp Business conectado a tu agenda',
+  intro: 'Los avisos de tus citas salen por WhatsApp desde el número de tu negocio y las respuestas llegan a una bandeja dentro del panel.',
+  priceKey: 'addon_whatsapp' as const,
+  priceNote: 'Las tarifas por mensaje de Meta van aparte: las paga tu negocio directamente a Meta con su propio método de pago.',
+  sections: [
+    { heading: 'Qué hace', items: [
+      'Confirmación, recordatorio y aviso de cancelación automáticos, con un botón que lleva a tu página de reservas.',
+      'Eliges con cuánta antelación sale el recordatorio: 1, 2, 4, 12, 24, 48 o 72 horas.',
+      'Los avisos usan plantillas aprobadas por Meta, en español o inglés según el idioma del cliente.',
+      'Bandeja de conversaciones en el panel, con contador de no leídos y selector de plantillas.',
+    ] },
+    { heading: 'Qué necesitas', items: [
+      'Conectar el número de tu negocio a WhatsApp Business Platform con el registro de Meta, desde el propio panel.',
+      'Puedes seguir usando la aplicación WhatsApp Business con el mismo número.',
+      'Un método de pago en Meta para las tarifas por mensaje.',
+    ] },
+    { heading: 'Reservar desde el chat', text: 'El módulo de WhatsApp no contesta solo. Para que las respuestas automáticas reserven o consulten disponibilidad necesitas además el módulo Asistente con IA.' },
+  ],
+  faqs: [
+    { q: '¿WhatsApp está incluido en el plan base?', a: 'No. Es un módulo opcional. El plan base incluye los recordatorios por email.' },
+    { q: '¿Quién cobra los mensajes?', a: 'Meta factura sus tarifas por mensaje directamente a tu negocio, aparte de la cuota del módulo.' },
+    { q: '¿Pueden reservar escribiendo por WhatsApp?', a: 'Sí, si además activas el módulo Asistente con IA.' },
+  ],
+  related: [
+    { href: '/asistente-ia/', label: 'Asistente con IA' },
+    { href: '/peluquerias/', label: 'software para peluquerías' },
+    { href: '/guias/reducir-ausencias/', label: 'guía para reducir ausencias' },
+  ],
+};
+---
+
+<FeaturePage {...page} />

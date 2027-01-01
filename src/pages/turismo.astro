@@ -1,10 +1,10 @@
 ---
+import PublishedPrices from '../components/PublishedPrices.astro';
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import HeroV2 from '../components/HeroV2.astro';
 import Features from '../components/Features.astro';
-import Testimonials from '../components/Testimonials.astro';
 import PricingV2 from '../components/PricingV2.astro';
 import FAQ from '../components/FAQ.astro';
 import DashboardMockup from '../components/DashboardMockup.astro';
@@ -14,7 +14,7 @@ import { Check, X, Anchor, Globe, Compass, Frown, Phone, Mail, MessageCircle, Bo
 
 // Contenido editable desde el CMS → public/admin → Páginas de Sector → Turismo
 import content from '../content/sectors/turismo.json';
-const { pageTitle, pageDescription, aiDescription, heroTitle, heroSubtitle, features: tourismFeatures, testimonials: tourismTestimonials, faqs: tourismFAQs } = content;
+const { pageTitle, pageDescription, aiDescription, heroTitle, heroSubtitle, features: tourismFeatures, faqs: tourismFAQs } = content;
 
 const canonicalUrl = 'https://agendadereservas.com/turismo/';
 
@@ -28,9 +28,8 @@ const schema = {
       operatingSystem: 'Web',
       offers: {
         '@type': 'Offer',
-        price: '29',
+        price: '%price:tourism_activities.monthly%',
         priceCurrency: 'EUR',
-        priceValidUntil: '2027-12-31'
       },
     },
     {
@@ -57,6 +56,7 @@ const schema = {
   
   <main>
     <HeroV2
+      sector="turismo"
       title={heroTitle}
       subtitle={heroSubtitle}
       ctaText="Prueba gratis 15 días"
@@ -84,149 +84,7 @@ const schema = {
     />
 
     <!-- Comparativa verificada vs Bókun / FareHarbor -->
-    <section id="comparativa-turismo" class="section-apple bg-gray-50">
-      <div class="container-apple">
-        <div class="text-center mb-12">
-          <span class="feature-bubble mb-4 inline-block">Comparativa verificada</span>
-          <h2 class="text-headline text-gray-900 mb-4">¿Cuánto pagas realmente por gestionar tus actividades?</h2>
-          <p class="text-body">Precios contrastados en webs oficiales. Abril 2026.</p>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-12">
-
-          <!-- Bókun -->
-          <div class="bg-white rounded-2xl border-2 border-red-200 p-6">
-            <div class="flex items-center gap-2 mb-1">
-              <Icon icon={Globe} size={24} class="text-red-500" />
-              <div>
-                <h3 class="font-bold text-red-600">Bókun</h3>
-                <p class="text-xs text-gray-400">De TripAdvisor · Precio en USD</p>
-              </div>
-            </div>
-            <div class="space-y-3 text-sm mb-4 mt-4">
-              <div class="flex justify-between">
-                <span class="text-gray-500">Plan Start</span>
-                <span class="font-semibold text-red-600"><span data-competitor-key="bokun.monthly_usd">49</span> USD/mes</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-gray-500">Comisión por reserva online</span>
-                <span class="font-semibold text-red-600">+<span data-competitor-key="bokun.commission_value">1,5</span>%</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-gray-500"><span data-competitor-key="bokun.example_bookings">100</span> reservas × <span data-competitor-key="bokun.example_booking_value">50</span>€</span>
-                <span class="font-semibold text-red-600">+75 USD extra</span>
-              </div>
-              <div class="border-t pt-3 flex justify-between">
-                <span class="font-bold">Total real/mes</span>
-                <span class="font-extrabold text-red-600 text-lg">~<span data-competitor-total="bokun">124</span> USD</span>
-              </div>
-            </div>
-            <ul class="text-xs text-gray-400 space-y-1">
-              <li><Icon icon={X} size={16} /> Precio en USD — fluctuación de cambio</li>
-              <li><Icon icon={X} size={16} /> Sin soporte en español</li>
-              <li><Icon icon={X} size={16} /> Sin WhatsApp</li>
-              <li><Icon icon={Check} size={16} /> Channel manager Viator</li>
-            </ul>
-            <p class="text-xs text-gray-300 mt-3">
-              Fuente: <a data-competitor-source-url="bokun" href="https://www.bokun.io/pricing" target="_blank" rel="nofollow noopener noreferrer" class="underline hover:text-white"><span data-competitor-source="bokun">bokun.io · verificado</span></a>
-              · <span data-competitor-date="bokun">2026-04</span>
-            </p>
-          </div>
-
-          <!-- FareHarbor -->
-          <div class="bg-white rounded-2xl border-2 border-orange-200 p-6">
-            <div class="flex items-center gap-2 mb-1">
-              <Icon icon={Anchor} size={28} class="text-orange-600" />
-              <div>
-                <h3 class="font-bold text-orange-600">FareHarbor</h3>
-                <p class="text-xs text-gray-400">De Booking Holdings</p>
-              </div>
-            </div>
-            <div class="space-y-3 text-sm mb-4 mt-4">
-              <div class="flex justify-between">
-                <span class="text-gray-500">Cuota mensual</span>
-                <span class="font-semibold text-green-600">0 USD/mes</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-gray-500">Comisión por reserva</span>
-                <span class="font-semibold text-red-600"><span data-competitor-key="fareharbor.commission_value">6</span>%</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-gray-500"><span data-competitor-key="fareharbor.example_bookings">100</span> reservas × <span data-competitor-key="fareharbor.example_booking_value">50</span>€</span>
-                <span class="font-semibold text-red-600"><span data-competitor-total="fareharbor">300</span> USD extra</span>
-              </div>
-              <div class="border-t pt-3 flex justify-between">
-                <span class="font-bold">Total real/mes</span>
-                <span class="font-extrabold text-red-600 text-lg">~<span data-competitor-total="fareharbor">300</span> USD</span>
-              </div>
-            </div>
-            <ul class="text-xs text-gray-400 space-y-1">
-              <li><Icon icon={X} size={16} /> Comisión visible al cliente final</li>
-              <li><Icon icon={X} size={16} /> Solo en inglés</li>
-              <li><Icon icon={X} size={16} /> Sin WhatsApp</li>
-              <li><Icon icon={X} size={16} /> No adaptado al mercado español</li>
-            </ul>
-            <p class="text-xs text-gray-300 mt-3">
-              Fuente: <a data-competitor-source-url="fareharbor" href="https://fareharbor.com/pricing/" target="_blank" rel="nofollow noopener noreferrer" class="underline hover:text-white"><span data-competitor-source="fareharbor">fareharbor.com · verificado</span></a>
-              · <span data-competitor-date="fareharbor">2026-04</span>
-            </p>
-          </div>
-
-          <!-- Agenda de Reservas -->
-          <div class="bg-white rounded-2xl border-2 border-green-400 p-6 shadow-lg relative">
-            <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full">
-              La opción inteligente <Icon icon={Check} size={16} />
-            </div>
-            <div class="flex items-center gap-2 mb-1">
-              <Icon icon={Compass} size={24} class="text-green-600" />
-              <div>
-                <h3 class="font-bold text-green-600">Agenda de Reservas</h3>
-                <p class="text-xs text-gray-400">Plan Turismo · En euros</p>
-              </div>
-            </div>
-            <div class="space-y-3 text-sm mb-4 mt-4">
-              <div class="flex justify-between">
-                <span class="text-gray-500">Cuota mensual</span>
-                <span class="font-semibold text-green-600"><span data-price-key="tourism_activities.monthly">29</span>€/mes</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-gray-500">Comisión por reserva</span>
-                <span class="font-semibold text-green-600">0% — siempre</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-gray-500">WhatsApp Business (opcional)</span>
-                <span class="font-semibold">+<span data-price-key="addon_whatsapp.monthly">28</span>€/mes</span>
-              </div>
-              <div class="border-t pt-3 flex justify-between">
-                <span class="font-bold">Total con WhatsApp</span>
-                <span class="font-extrabold text-green-600 text-lg"><span data-price-calc="tourism_activities.monthly+addon_whatsapp.monthly">57</span>€/mes</span>
-              </div>
-            </div>
-            <ul class="text-xs text-gray-600 space-y-1">
-              <li><Icon icon={Check} size={16} /> En euros, soporte en español</li>
-              <li><Icon icon={Check} size={16} /> WhatsApp Business API nativo (módulo opcional)</li>
-              <li><Icon icon={Check} size={16} /> Manifest de participantes incluido</li>
-              <li><Icon icon={Check} size={16} /> Precios por adulto/niño/grupo</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="text-center">
-          <p class="text-xl font-bold text-gray-900">
-            Ahorro vs Bókun: <span class="text-green-600">hasta <span data-price-saving-annual="tourism_activities.monthly+addon_whatsapp.monthly:115">696</span>€/año</span>
-          </p>
-          <p class="text-sm text-gray-500 mt-1">
-            (115$ equivalentes - <span data-price-calc="tourism_activities.monthly+addon_whatsapp.monthly">57</span>€) × 12 meses
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <Testimonials 
-      title="Lo que dicen las empresas de turismo"
-      subtitle="Más de 80 agencias de viajes y empresas de turismo activo ya usan Agenda de Reservas."
-      testimonials={tourismTestimonials}
-    />
+    <PublishedPrices vertical="tourism" id="comparativa-turismo" />
 
     <!-- IA Chat Widget: diferenciador exclusivo -->
     <section class="section-apple bg-white" id="chat-ia">
@@ -253,7 +111,7 @@ const schema = {
               <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center text-red-500"><Icon icon={Frown} size={20} /></div>
               <div>
                 <h3 class="font-bold text-gray-900">Sin asistente IA</h3>
-                <p class="text-sm text-red-600">Cómo reservan los turistas hoy</p>
+                <p class="text-sm text-red-700">Cómo reservan los turistas hoy</p>
               </div>
             </div>
             <div class="space-y-4">
@@ -314,11 +172,11 @@ const schema = {
 
             <div class="bg-white rounded-xl p-4 border border-blue-100">
               <div class="flex items-center gap-2 text-sm">
-                <span class="text-green-600 font-bold"><Icon icon={Check} size={16} /> Reserva confirmada</span>
+                <span class="text-green-700 font-bold"><Icon icon={Check} size={16} /> Reserva confirmada</span>
                 <span class="text-gray-400">·</span>
                 <span class="text-gray-500">en tu agenda automáticamente</span>
               </div>
-              <p class="text-xs text-gray-400 mt-1">3:47 am · El cliente reservó mientras dormías</p>
+              <p class="text-xs text-gray-500 mt-1">3:47 am · El cliente reservó mientras dormías</p>
             </div>
           </div>
         </div>
@@ -329,8 +187,8 @@ const schema = {
             {
               icon: Moon,
               title: "Reservas mientras duermes",
-              stat: "60% de reservas fuera de horario",
-              desc: "El 60% de las búsquedas de actividades turísticas son fuera del horario de oficina. Tu IA atiende 24/7."
+              stat: "Reservas a cualquier hora",
+              desc: "Muchas búsquedas de actividades llegan fuera del horario de oficina. Tu IA atiende 24/7."
             },
             {
               icon: Brain,
@@ -342,7 +200,7 @@ const schema = {
               icon: Euro,
               title: "Sin comisiones por reserva",
               stat: "0€ por reserva completada",
-              desc: "Bókun y FareHarbor cobran 1,5-6% por reserva. El Asistente con IA es un módulo opcional de cuota fija, sin comisión por reserva."
+              desc: "Bókun cobra en su plan Start un 1,5% por reserva. El Asistente con IA es un módulo opcional de cuota fija, sin comisión por reserva."
             }
           ].map(b => (
             <div class="bg-gray-50 rounded-2xl p-6 text-center hover-lift">
@@ -370,7 +228,7 @@ const schema = {
           >
             Empezar prueba gratis →
           </a>
-          <p class="text-gray-500 text-xs mt-3">Módulo opcional Asistente con IA · +<span data-price-key="addon_ai_assistant.monthly">29</span>€/mes · 100 conversaciones al mes incluidas</p>
+          <p class="text-gray-400 text-xs mt-3">Módulo opcional Asistente con IA · +%price:addon_ai_assistant.monthly%€/mes · 100 conversaciones al mes incluidas</p>
         </div>
 
       </div>
@@ -391,9 +249,9 @@ const schema = {
         <p class="text-center text-gray-500 mb-10">Guías y comparativas para gestionar aforos, guías y actividades sin comisiones.</p>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
           {[
-            { href: '/guias/gestionar-aforos-actividades', tipo: 'Guía', titulo: 'Gestionar aforos y actividades turísticas', desc: 'Cupos por salida, guías asignados, idiomas y canales externos sin comisión.' },
-            { href: '/guias/reducir-ausencias', tipo: 'Guía', titulo: 'Cómo reducir ausencias hasta un 70%', desc: 'Estrategias con recordatorios automáticos para actividades con cupo limitado.' },
-            { href: '/vs/bokun', tipo: 'Comparativa', titulo: 'Bokun vs Agenda de Reservas', desc: 'Sin comisión del 1,5% por reserva y sin fluctuación USD/EUR.' },
+            { href: '/guias/gestionar-aforos-actividades/', tipo: 'Guía', titulo: 'Gestionar aforos y actividades turísticas', desc: 'Cupos por salida, guías asignados, idiomas y canales externos sin comisión.' },
+            { href: '/guias/reducir-ausencias/', tipo: 'Guía', titulo: 'Cómo reducir ausencias', desc: 'Estrategias con recordatorios automáticos para actividades con cupo limitado.' },
+            { href: '/vs/bokun/', tipo: 'Comparativa', titulo: 'Bokun vs Agenda de Reservas', desc: 'Sin comisión del 1,5% por reserva y sin fluctuación USD/EUR.' },
           ].map(({ href, tipo, titulo, desc }) => (
             <a href={href} class="group block bg-white border border-gray-200 rounded-xl p-5 hover:border-blue-300 hover:shadow-md transition-all">
               <p class="text-xs text-blue-600 font-medium mb-1 uppercase tracking-wide">{tipo}</p>
@@ -407,8 +265,8 @@ const schema = {
 
     <section class="section-apple bg-gray-900">
       <div class="container-apple text-center">
-        <h2 class="text-headline text-white mb-4">Gestiona tus actividades profesionalmente.<br/><span class="text-green-400">Por <span data-price-key="tourism_activities.monthly">29</span>€/mes.</span></h2>
-        <p class="text-gray-400 mb-8">Únete a 80+ empresas de turismo que ya ahorran tiempo y dinero con Agenda de Reservas.</p>
+        <h2 class="text-headline text-white mb-4">Gestiona tus actividades profesionalmente.<br/><span class="text-green-400">Por %price:tourism_activities.monthly%€/mes.</span></h2>
+        <p class="text-gray-400 mb-8">Prueba Agenda de Reservas 15 días gratis, sin tarjeta.</p>
         <a href="https://app.agendadereservas.com" class="inline-block bg-white text-gray-900 font-bold px-10 py-4 rounded-2xl hover:bg-gray-100 transition-colors">
           Prueba gratis 15 días — sin tarjeta
         </a>

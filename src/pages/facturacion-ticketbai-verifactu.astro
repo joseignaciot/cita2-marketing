@@ -1,0 +1,42 @@
+---
+import FeaturePage from '../components/FeaturePage.astro';
+import { prices } from '../lib/pricing.js';
+
+const page = {
+  slug: 'facturacion-ticketbai-verifactu',
+  name: 'Facturación TicketBAI y Verifactu',
+  title: 'Facturación con TicketBAI y Verifactu desde tus reservas',
+  description: 'Facturas completas, simplificadas y rectificativas desde tus reservas, con registro TicketBAI (Álava, Bizkaia, Gipuzkoa) o Verifactu. Módulo opcional.',
+  h1: 'Facturación con TicketBAI y Verifactu',
+  intro: 'Emite las facturas de tus reservas y envíalas al registro de Hacienda que te corresponde, TicketBAI o Verifactu.',
+  priceKey: 'addon_invoicing_certified' as const,
+  priceNote: `Incluye el módulo de Facturación. Si no necesitas registro en Hacienda, la Facturación sola cuesta +${prices.addon_invoicing.monthly} €/mes. Confirma con nosotros la activación antes de contratarlo.`,
+  sections: [
+    { heading: 'Qué hace', items: [
+      'Facturas completas, simplificadas y rectificativas.',
+      'PDF y envío por email.',
+      'Anulación de facturas.',
+      'Registro TicketBAI o Verifactu a través del proveedor TicketBaiWS.',
+    ] },
+    { heading: 'Territorios', items: [
+      'TicketBAI: Araba/Álava, Bizkaia y Gipuzkoa.',
+      'Bizkaia no admite facturas rectificativas en este módulo.',
+      'Verifactu: resto de España, salvo Navarra.',
+      'Navarra no está soportada.',
+    ] },
+    { heading: 'Antes de activarlo', text: 'No publicamos certificaciones ni homologaciones del módulo. Escríbenos con tu territorio para confirmar que el alta está disponible para tu negocio y consulta con tu asesoría qué obligaciones te aplican.' },
+  ],
+  faqs: [
+    { q: '¿Funciona en Navarra?', a: 'No.' },
+    { q: '¿Puedo emitir facturas sin TicketBAI ni Verifactu?', a: 'El módulo de Facturación emite facturas completas y simplificadas sin registro en Hacienda.' },
+    { q: '¿Está incluido en el plan base?', a: 'No. Es un módulo de pago.' },
+  ],
+  related: [
+    { href: '/funcionalidades/', label: 'todas las funcionalidades' },
+    { href: '/precios/', label: 'precios' },
+    { href: '/contacto/', label: 'contacto' },
+  ],
+};
+---
+
+<FeaturePage {...page} />

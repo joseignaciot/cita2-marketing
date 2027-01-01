@@ -3,9 +3,28 @@ import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 
-const pageTitle = 'Software para gestionar cabinas de estética en 2026 | Guía';
-const pageDescription = 'Cómo gestionar las cabinas, tratamientos y profesionales de tu centro de estética online. Reservas 24/7 y recordatorios incluidos; cobro de anticipo como módulo opcional.';
+const pageTitle = 'Programa para centros de estética: cabinas y citas';
+const pageDescription = 'Qué debe tener un software de gestión para un centro de estética: cabinas, terapeutas, citas online, recordatorios, historial y precios comparados.';
 const canonicalUrl = 'https://agendadereservas.com/guias/software-cabinas-estetica/';
+
+const faqItems = [
+            {
+              q: '¿Qué programa de gestión necesita un centro de estética?',
+              a: 'Uno que controle la disponibilidad de cabinas o profesionales, admita tratamientos de distinta duración con margen de preparación, permita reservar online, envíe recordatorios y guarde el historial de cada clienta.'
+            },
+            {
+              q: '¿Puedo gestionar varios tipos de cabina con diferente disponibilidad?',
+              a: 'Cada cabina se crea como un puesto de trabajo y puedes limitar qué tratamientos se hacen en ella. El horario es el del negocio, igual para todos los puestos; para cerrar una cabina unas horas usa el bloqueo de horario en el calendario.'
+            },
+            {
+              q: '¿Funciona para spas con varios profesionales especializados?',
+              a: 'Puedes crear un puesto por profesional o cabina e indicar qué servicios se hacen en cada uno. Cada reserva ocupa un puesto: no cruza a la vez la agenda de un terapeuta y la de una cabina.'
+            },
+            {
+              q: '¿Cuánto tiempo tarda la configuración inicial?',
+              a: 'Depende del número de cabinas, profesionales y tratamientos. Antes de publicar el enlace de reservas, crea los puestos, los servicios y los horarios y haz una reserva de prueba.'
+            }
+          ];
 
 const schema = {
   '@context': 'https://schema.org',
@@ -34,78 +53,12 @@ const schema = {
       ]
     },
     {
-      '@type': 'HowTo',
-      name: 'Cómo gestionar las cabinas de estética con software de reservas',
-      description: 'Guía práctica para centros de estética y spas que quieren digitalizar la gestión de cabinas, terapeutas, bonos de sesiones y recordatorios automáticos.',
-      totalTime: 'PT45M',
-      estimatedCost: {
-        '@type': 'MonetaryAmount',
-        currency: 'EUR',
-        value: '29'
-      },
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Configura cada cabina como recurso independiente con su disponibilidad',
-          text: 'Define cada cabina del centro (cabina 1, cabina facial, sala de masajes…) como un recurso con su propio calendario. Asigna a cada terapeuta las cabinas que puede usar y los tratamientos que ofrece, con sus duraciones reales incluyendo tiempo de preparación entre cliente y cliente.'
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'Activa el calendario de terapeutas para evitar solapamientos',
-          text: 'Configura la disponibilidad horaria de cada terapeuta y vincula su agenda a las cabinas asignadas. El sistema cruzará ambos calendarios y solo mostrará huecos donde haya terapeuta disponible Y cabina libre, eliminando los solapamientos manuales.'
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'Crea los bonos y packs de sesiones para fidelizar clientes',
-          text: 'Define los bonos de sesiones (5 sesiones de drenaje, 10 sesiones de depilación láser…) en el catálogo. El sistema descuenta sesiones automáticamente cuando el cliente reserva, y avisa cuando el bono está próximo a agotarse para facilitar la renovación.'
-        },
-        {
-          '@type': 'HowToStep',
-          position: 4,
-          name: 'Configura recordatorios adaptados a la duración de cada tratamiento',
-          text: 'Para tratamientos de 60 minutos o más, programa un recordatorio de preparación (lo que el cliente debe hacer antes: no depilarse, no aplicar cremas, acudir con ropa cómoda). Combínalo con el recordatorio estándar de confirmación 24 horas antes y el de último aviso 2 horas antes.'
-        }
-      ]
-    },
-    {
       '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: '¿Puedo gestionar varios tipos de cabina con diferente disponibilidad?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí. Cada cabina se configura como un recurso independiente con su propio horario de disponibilidad. Puedes tener una cabina facial activa de lunes a sábado y una sala de masajes solo martes, jueves y sábado. El sistema solo ofrecerá reservas en los huecos en que la cabina específica esté disponible.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿El software permite vender bonos de sesiones?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí. Puedes crear bonos de N sesiones para cualquier tratamiento. El sistema registra las sesiones consumidas y las disponibles por cliente. Cuando el bono se acerca al agotamiento, el software puede avisar automáticamente para facilitar la renovación y mantener la fidelización.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Funciona para spas con varios profesionales especializados?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí. Puedes añadir todos los terapeutas con sus especialidades y disponibilidad horaria. El cliente elige el tratamiento y el sistema solo muestra los profesionales que lo realizan y los huecos en que están libres. Es la forma más eficiente de gestionar un equipo especializado sin conflictos de agenda.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Cuánto tiempo tarda la configuración inicial?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'La configuración básica (cabinas, terapeutas, catálogo de tratamientos y horarios) se completa en menos de 45 minutos. Con el apoyo del equipo de soporte en español de Agenda de Reservas, la mayoría de centros de estética están operativos el mismo día del registro.'
-          }
-        }
-      ]
+      mainEntity: faqItems.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a }
+      }))
     }
   ]
 };
@@ -116,7 +69,7 @@ const schema = {
   description={pageDescription}
   canonicalUrl={canonicalUrl}
   schema={schema}
-  aiDescription="Guía completa para que centros de estética y spas en España gestionen sus cabinas, terapeutas, bonos de sesiones y recordatorios con software de reservas online. Incluye tabla comparativa estética vs peluquería, explicación de gestión de recursos por cabina, control de bonos/packs y precios desde 29€/mes sin comisiones (Agenda de Reservas, 2026)."
+  aiDescription="Guía completa para que centros de estética y spas en España gestionen sus cabinas, terapeutas, anticipos y recordatorios con software de reservas online. Incluye tabla comparativa estética vs peluquería, explicación de gestión de recursos por cabina, historial de clientas y precios desde %price:service_business.monthly%€/mes sin comisiones (Agenda de Reservas, 2026)."
 >
   <Header />
 
@@ -131,7 +84,7 @@ const schema = {
           <ol class="flex flex-wrap items-center gap-1">
             <li><a href="/" class="hover:text-white transition-colors">Inicio</a></li>
             <li class="mx-1 text-gray-600">/</li>
-            <li><a href="/guias" class="hover:text-white transition-colors">Guías</a></li>
+            <li><a href="/guias/" class="hover:text-white transition-colors">Guías</a></li>
             <li class="mx-1 text-gray-600">/</li>
             <li class="text-gray-300">Software para cabinas de estética</li>
           </ol>
@@ -141,15 +94,15 @@ const schema = {
           <span class="inline-block px-3 py-1 bg-blue-600/30 border border-blue-500/40 rounded-full text-xs text-blue-300 font-medium">
             Guía práctica
           </span>
-          <span class="text-sm text-gray-400">Actualizado: junio 2026</span>
+          <span class="text-sm text-gray-400">Actualizado: enero 2027</span>
           <span class="text-sm text-gray-400">Lectura: 10 min</span>
         </div>
 
         <h1 class="text-3xl md:text-5xl font-bold mb-6 leading-tight">
-          Software para gestionar<br class="hidden md:block" /> cabinas de estética en 2026
+          Programa para centros de estética:<br class="hidden md:block" /> cabinas y citas online
         </h1>
         <p class="text-xl text-gray-300 mb-8 max-w-2xl leading-relaxed">
-          Reservas 24/7 por cabina y terapeuta, control de bonos de sesiones, recordatorios automáticos y cobro de anticipo. Todo sin comisiones y en español.
+          Un software para un centro de estética tiene que saber qué cabina o profesional está libre, admitir tratamientos de distinta duración, dejar reservar online y recordar la cita. Esta guía explica qué pedirle y cuánto cuesta.
         </p>
 
         <div class="flex flex-wrap gap-6 text-sm text-gray-300">
@@ -163,7 +116,7 @@ const schema = {
           </span>
           <span class="flex items-center gap-2">
             <svg class="w-4 h-4 text-blue-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-            Bonos, packs y anticipo incluidos
+            Reservas online y anticipo
           </span>
         </div>
       </div>
@@ -172,27 +125,33 @@ const schema = {
     <!-- Contenido principal -->
     <div class="container mx-auto px-4 max-w-4xl py-16">
 
+      <section class="mb-16">
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Qué pedir a un software para centros de estética o salones de belleza</h2>
+        <ul class="list-disc pl-5 space-y-2 text-gray-700">
+          <li><strong>Cabinas y profesionales:</strong> que cada reserva ocupe un puesto y no se ofrezca dos veces.</li>
+          <li><strong>Tratamientos:</strong> duración y precio propios por servicio, con margen entre citas.</li>
+          <li><strong>Reserva online:</strong> página propia y widget para tu web.</li>
+          <li><strong>Recordatorios:</strong> por email y, si lo necesitas, por WhatsApp.</li>
+          <li><strong>Historial de clientas:</strong> citas anteriores y notas.</li>
+          <li><strong>Coste claro:</strong> cuota, módulos y comisiones por cliente nuevo.</li>
+        </ul>
+      </section>
+
       <!-- Sección 1: Funciones específicas de estética -->
       <section class="mb-16">
         <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
           ¿Qué funciones necesita el software de un centro de estética que no necesita una peluquería?
         </h2>
         <p class="text-lg text-gray-700 mb-4 leading-relaxed">
-          Un centro de estética no es una peluquería con otro nombre. La gestión de cabinas físicas, la duración variable de los tratamientos, los bonos de sesiones y las instrucciones de preparación previa son requisitos específicos que el software genérico de citas no cubre bien.
+          Un centro de estética no es una peluquería con otro nombre. Las cabinas, la duración variable de los tratamientos y las instrucciones de preparación previa son aspectos que conviene revisar antes de elegir software.
         </p>
         <p class="text-gray-700 mb-6 leading-relaxed">
-          La diferencia más importante es la <strong>gestión de recursos dobles</strong>: en estética necesitas que coincidan la disponibilidad del terapeuta y la disponibilidad de la cabina. En una peluquería solo hay que cuadrar al profesional con la hora libre. Esta complejidad, si se gestiona manualmente, genera errores constantes de solapamiento en el 40% de los centros con dos o más cabinas, según estimaciones del sector.
+          En Agenda de Reservas cada reserva ocupa un puesto de trabajo, que puede ser una cabina o un profesional. Si necesitas cruzar ambos a la vez, tenlo en cuenta: esa gestión doble no está disponible.
         </p>
 
-        <div class="bg-blue-50 border-l-4 border-blue-600 rounded-r-xl p-5 mb-6">
-          <p class="text-blue-900 font-medium">
-            "Con la libreta teníamos conflictos de cabina al menos dos veces por semana. Desde que usamos Agenda de Reservas no ha vuelto a pasar: el sistema directamente no deja que dos clientas coincidan en la misma cabina."
-          </p>
-          <p class="text-blue-700 text-sm mt-2">— Laura G., directora de centro de estética, Zaragoza (clienta de Agenda de Reservas)</p>
-        </div>
 
         <p class="text-gray-700 leading-relaxed">
-          El <a href="/estetica" class="text-blue-600 hover:underline font-medium">software de reservas para centros de estética</a> debe resolver también la gestión de bonos (que en peluquería apenas se usa), el tiempo de preparación de cabina entre clientes, y los recordatorios con instrucciones específicas del tratamiento. A continuación te explicamos cómo funciona cada uno.
+          El <a href="/estetica/" class="text-blue-600 hover:underline font-medium">software de reservas para centros de estética</a> permite dejar un margen entre citas para preparar la cabina y enviar recordatorios automáticos. A continuación te explicamos cómo funciona cada uno.
         </p>
       </section>
 
@@ -226,11 +185,6 @@ const schema = {
                 <td class="py-4 px-5 text-blue-700 font-medium">Variable y larga (30-120 min) + tiempo de preparación</td>
               </tr>
               <tr class="hover:bg-gray-50 transition-colors">
-                <td class="py-4 px-5 font-medium text-gray-900">Bonos y packs de sesiones</td>
-                <td class="py-4 px-5 text-gray-500">Raramente usado</td>
-                <td class="py-4 px-5 text-blue-700 font-medium">Central para el negocio (depilación, drenaje, faciales…)</td>
-              </tr>
-              <tr class="hover:bg-gray-50 transition-colors">
                 <td class="py-4 px-5 font-medium text-gray-900">Instrucciones previas al cliente</td>
                 <td class="py-4 px-5 text-gray-500">No habituales</td>
                 <td class="py-4 px-5 text-blue-700 font-medium">Necesarias (no depilarse, ayuno, ropa cómoda…)</td>
@@ -253,7 +207,7 @@ const schema = {
               <tr class="hover:bg-gray-50 transition-colors">
                 <td class="py-4 px-5 font-medium text-gray-900">TPV integrado / pago en línea</td>
                 <td class="py-4 px-5 text-gray-600">Útil para anticipos</td>
-                <td class="py-4 px-5 text-blue-700 font-medium">Importante para anticipo y venta de bonos online</td>
+                <td class="py-4 px-5 text-blue-700 font-medium">Importante para cobrar anticipos</td>
               </tr>
               <tr class="hover:bg-gray-50 transition-colors">
                 <td class="py-4 px-5 font-medium text-gray-900">Historial de tratamientos por cliente</td>
@@ -264,7 +218,7 @@ const schema = {
           </table>
         </div>
         <p class="text-xs text-gray-500 mt-3">
-          Elaboración propia basada en las necesidades operativas de centros de estética y peluquerías clientes de Agenda de Reservas, 2026.
+          Elaboración propia. Describe necesidades habituales del sector, no funciones de un producto concreto.
         </p>
       </section>
 
@@ -279,13 +233,13 @@ const schema = {
             </h2>
           </div>
           <p class="text-gray-700 mb-4 leading-relaxed">
-            La clave es tratar cada cabina como un recurso con disponibilidad propia y cruzarla con la agenda del terapeuta. Solo se ofrecen al cliente los huecos en que ambos están libres al mismo tiempo.
+            La clave es crear un puesto de trabajo por cabina (o por terapeuta, si es lo que limita tu agenda) y limitar qué servicios admite cada uno.
           </p>
           <p class="text-gray-700 mb-4 leading-relaxed">
-            En la práctica, esto significa que si la cabina 2 está ocupada de 11:00 a 12:30 por un tratamiento facial, no puede aparecer disponible para ningún otro cliente en ese intervalo, aunque el terapeuta esté libre. Y si el terapeuta tiene su descanso de 14:00 a 15:00, tampoco aparecerá disponible ese hueco aunque la cabina esté vacía.
+            Así, si la cabina 2 está ocupada de 11:00 a 12:30, no se ofrece a otro cliente en ese intervalo. Los descansos se marcan con un bloqueo de horario en el calendario.
           </p>
           <p class="text-gray-700 mb-4 leading-relaxed">
-            Otro elemento crítico es el <strong>tiempo de preparación entre clientes</strong>. Un tratamiento de 60 minutos necesita al menos 10-15 minutos extra para que la terapeuta limpie y prepare la cabina. Configurar ese "buffer" en el software evita que el siguiente cliente quede citado antes de que la cabina esté lista.
+            Otro elemento crítico es el <strong>tiempo de preparación entre clientes</strong>. Un tratamiento de 60 minutos necesita al menos 10-15 minutos extra para que la terapeuta limpie y prepare la cabina. El margen entre citas se configura para todo el negocio, no por tratamiento.
           </p>
 
           <div class="grid sm:grid-cols-2 gap-4 mt-6">
@@ -295,117 +249,59 @@ const schema = {
             </div>
             <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
               <h3 class="font-semibold text-gray-900 mb-2">Vista por terapeuta</h3>
-              <p class="text-sm text-gray-600">Cada terapeuta ve solo sus citas en las cabinas que tiene asignadas. Puede gestionar su propia disponibilidad sin acceder a la agenda del resto del equipo, lo que simplifica la coordinación diaria.</p>
+              <p class="text-sm text-gray-600">Con los permisos del equipo puedes limitar a un usuario a ver solo sus propias citas.</p>
             </div>
           </div>
 
           <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-900 mt-4">
-            <strong>Consejo:</strong> Si tienes terapeutas polivalentes que pueden usar varias cabinas, configuralas todas en su perfil. El sistema elegirá automáticamente la cabina disponible según el tratamiento, sin que tengas que asignarla manualmente en cada reserva.
+            <strong>Consejo:</strong> Si un tratamiento solo puede hacerse en algunas cabinas, indícalo en los puestos del servicio para que no se reserve en otras.
           </div>
         </div>
 
-        <!-- Sección 3: Bonos y packs -->
+        <!-- Sección 3: Recordatorios para tratamientos largos -->
         <div>
           <div class="flex items-center gap-4 mb-5">
             <span class="flex-shrink-0 w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg">2</span>
-            <h2 class="text-2xl font-bold text-gray-900">
-              ¿Cómo controlar los bonos y packs de sesiones de clientes?
-            </h2>
-          </div>
-          <p class="text-gray-700 mb-4 leading-relaxed">
-            Los bonos son el mecanismo de fidelización más habitual en los centros de estética, pero su gestión manual en libreta o Excel es una fuente constante de errores y conflictos con clientes. El software los automatiza completamente.
-          </p>
-          <p class="text-gray-700 mb-4 leading-relaxed">
-            Cada vez que un cliente con bono activo reserva una sesión, el sistema descuenta automáticamente una sesión del saldo disponible. La terapeuta puede consultar en el perfil del cliente cuántas sesiones le quedan antes de atenderle, sin preguntar ni buscar en papel.
-          </p>
-
-          <div class="bg-gray-50 rounded-xl border border-gray-200 p-6 mb-6">
-            <h3 class="font-semibold text-gray-900 mb-4">Tipos de bono habituales en centros de estética</h3>
-            <ul class="space-y-3">
-              {[
-                { tipo: 'Bono depilación láser', ejemplo: '6 sesiones zona pequeña — descuento 15% sobre precio unitario' },
-                { tipo: 'Bono drenaje linfático', ejemplo: '5 sesiones — precio cerrado con ahorro frente a sesión suelta' },
-                { tipo: 'Pack facial antiedad', ejemplo: '4 sesiones mensuales con tratamiento específico por temporada' },
-                { tipo: 'Bono masajes relajantes', ejemplo: '10 sesiones de 60 min — válido 12 meses desde la compra' },
-                { tipo: 'Pack novias / eventos', ejemplo: 'Sesiones combinadas de depilación + facial + manicura pre-evento' }
-              ].map(b => (
-                <li class="flex items-start gap-3">
-                  <svg class="w-4 h-4 text-blue-600 flex-shrink-0 mt-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-                  <div>
-                    <span class="font-medium text-gray-900">{b.tipo}:</span>
-                    <span class="text-gray-600 ml-1 text-sm">{b.ejemplo}</span>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <p class="text-gray-700 leading-relaxed">
-            Cuando a una cliente le quedan 1 o 2 sesiones del bono, el software puede enviar un aviso automático por email o WhatsApp para que renueve antes de quedarse sin saldo. Este aviso proactivo mejora la tasa de renovación de bonos y reduce la pérdida de clientes por olvido.
-          </p>
-        </div>
-
-        <!-- Sección 4: Recordatorios para tratamientos largos -->
-        <div>
-          <div class="flex items-center gap-4 mb-5">
-            <span class="flex-shrink-0 w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg">3</span>
             <h2 class="text-2xl font-bold text-gray-900">
               ¿Cómo enviar recordatorios automáticos para tratamientos de larga duración?
             </h2>
           </div>
           <p class="text-gray-700 mb-4 leading-relaxed">
-            Los tratamientos de 60 minutos o más tienen un coste de hueco vacío mucho mayor que un corte de pelo. Un no-show en una sesión de láser de 90 minutos puede suponer 60-90€ directamente perdidos. Los recordatorios bien configurados reducen ese riesgo entre un 60% y un 80%.
+            Los tratamientos de 60 minutos o más tienen un coste de hueco vacío mucho mayor que un corte de pelo. Un no-show en una sesión larga deja la cabina parada y sin facturar ese tramo. Los recordatorios bien configurados reducen ese riesgo al evitar los olvidos.
           </p>
+          <p class="text-gray-700 mb-4">Agenda de Reservas envía un recordatorio automático antes de cada cita, con la antelación que elijas (de 1 a 72 horas; 24 por defecto). La plantilla se personaliza para todo el negocio, no por tratamiento, así que las instrucciones de preparación específicas conviene darlas al reservar o en la descripción del servicio.</p>
+          <p class="text-gray-700 mb-4">Se envía por email (incluido) o por WhatsApp (módulo opcional).</p>
           <p class="text-gray-700 mb-4 leading-relaxed">
-            La diferencia con una peluquería está en el <strong>contenido del recordatorio</strong>. Un recordatorio de estética no es solo "recuerda tu cita mañana": incluye las instrucciones de preparación específicas del tratamiento, que si el cliente ignora pueden obligar a suspender la sesión.
-          </p>
-
-          <div class="grid sm:grid-cols-3 gap-4 mb-6">
-            <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
-              <h3 class="font-semibold text-gray-900 mb-2 text-sm">Recordatorio 48 h antes</h3>
-              <p class="text-xs text-gray-600">Instrucciones de preparación específicas del tratamiento. Ejemplo para láser: "No depiles la zona en las últimas 4 semanas. Acude con la piel limpia y sin cremas."</p>
-            </div>
-            <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
-              <h3 class="font-semibold text-gray-900 mb-2 text-sm">Recordatorio 24 h antes</h3>
-              <p class="text-xs text-gray-600">Confirmación de la cita con opción de cancelar o reagendar. Da tiempo para reasignar el hueco a otra clienta si hay cancelación de última hora.</p>
-            </div>
-            <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
-              <h3 class="font-semibold text-gray-900 mb-2 text-sm">Recordatorio 2 h antes</h3>
-              <p class="text-xs text-gray-600">Último aviso. Alta tasa de lectura en móvil. Incluye dirección del centro y cualquier detalle de acceso (aparcamiento, puerta, etc.).</p>
-            </div>
-          </div>
-
-          <p class="text-gray-700 mb-4 leading-relaxed">
-            Para profundizar en la estrategia completa de reducción de ausencias, incluyendo el uso del anticipo como herramienta complementaria, consulta nuestra <a href="/guias/reducir-ausencias" class="text-blue-600 hover:underline font-medium">guía para reducir ausencias</a> en tu negocio.
+            Para profundizar en la estrategia completa de reducción de ausencias, incluyendo el uso del anticipo como herramienta complementaria, consulta nuestra <a href="/guias/reducir-ausencias/" class="text-blue-600 hover:underline font-medium">guía para reducir ausencias</a> en tu negocio.
           </p>
 
           <div class="bg-blue-50 border border-blue-200 rounded-xl p-5 text-sm">
-            <h3 class="font-semibold text-blue-900 mb-2">Como configurarlo en Agenda de Reservas</h3>
+            <h3 class="font-semibold text-blue-900 mb-2">Cómo configurarlo en Agenda de Reservas</h3>
             <ol class="space-y-2 text-blue-800 list-decimal ml-4">
-              <li>Ve a la configuración del servicio y activa los recordatorios automáticos.</li>
-              <li>Elige los momentos de envío (48 h, 24 h, 2 h) según la duración del tratamiento.</li>
-              <li>Redacta el mensaje con las instrucciones de preparación específicas de ese servicio.</li>
-              <li>Selecciona el canal: email (incluido) o WhatsApp (módulo opcional, tasa de apertura superior al 90%).</li>
+              <li>Ve a Configuración → Notificaciones y activa el recordatorio.</li>
+              <li>Elige la antelación del envío (de 1 a 72 horas; 24 por defecto).</li>
+              <li>Personaliza la plantilla del recordatorio; es común a todos los servicios.</li>
+              <li>Selecciona el canal: email (incluido) o WhatsApp (módulo opcional).</li>
             </ol>
           </div>
         </div>
 
-        <!-- Sección 5: Precio -->
+        <!-- Sección 4: Precio -->
         <div>
           <div class="flex items-center gap-4 mb-5">
-            <span class="flex-shrink-0 w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg">4</span>
+            <span class="flex-shrink-0 w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg">3</span>
             <h2 class="text-2xl font-bold text-gray-900">
               ¿Cuánto cuesta digitalizar la gestión de un centro de estética?
             </h2>
           </div>
           <p class="text-gray-700 mb-6 leading-relaxed">
-            El coste de un software de gestión para un centro de estética en España oscila entre los 20€ y los 100€ mensuales según el proveedor y el número de profesionales. Pero la variable que más diferencia el coste real es si el software cobra o no comisión por cada reserva.
+            El coste depende del proveedor y de cómo cobre: por negocio, por profesional o con comisión por cliente nuevo. Abajo tienes nuestra cuota y las publicadas por otros proveedores.
           </p>
 
           <div class="grid sm:grid-cols-3 gap-4 mb-6">
             <div class="bg-white border-2 border-blue-600 rounded-2xl p-6 shadow-sm">
               <p class="text-sm font-medium text-blue-600 mb-1">Plan Servicios</p>
-              <p class="text-3xl font-bold text-gray-900 mb-1"><span data-price-key="service_business.monthly">29</span>€<span class="text-base font-normal text-gray-500">/mes</span></p>
+              <p class="text-3xl font-bold text-gray-900 mb-1">%price:service_business.monthly%€<span class="text-base font-normal text-gray-500">/mes</span></p>
               <p class="text-xs text-gray-500 mb-4">Cuota fija, sin comisiones por reserva</p>
               <ul class="space-y-2 text-sm text-gray-700">
                 {[
@@ -413,7 +309,7 @@ const schema = {
                   'Gestión de cabinas y terapeutas',
                   'Recordatorios por email',
                   'Historial de clientes',
-                  'Cobro de anticipo',
+                  'Anticipo online con el módulo de Cobros (+%price:addon_payments.monthly%€/mes)',
                   'Soporte en español'
                 ].map(f => (
                   <li class="flex items-center gap-2">
@@ -426,7 +322,7 @@ const schema = {
 
             <div class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
               <p class="text-sm font-medium text-gray-600 mb-1">Módulo WhatsApp Business</p>
-              <p class="text-3xl font-bold text-gray-900 mb-1">+<span data-price-key="addon_whatsapp.monthly">28</span>€<span class="text-base font-normal text-gray-500">/mes</span></p>
+              <p class="text-3xl font-bold text-gray-900 mb-1">+%price:addon_whatsapp.monthly%€<span class="text-base font-normal text-gray-500">/mes</span></p>
               <p class="text-xs text-gray-500 mb-4">Opcional, se añade al plan base</p>
               <ul class="space-y-2 text-sm text-gray-700">
                 {[
@@ -436,7 +332,7 @@ const schema = {
                   'API oficial de Meta'
                 ].map(f => (
                   <li class="flex items-center gap-2">
-                    <svg class="w-4 h-4 text-green-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                    <svg class="w-4 h-4 text-green-700 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
                     {f}
                   </li>
                 ))}
@@ -457,53 +353,32 @@ const schema = {
             <table class="w-full text-left text-sm">
               <thead>
                 <tr class="bg-gray-50 border-b border-gray-200">
-                  <th class="py-3 px-5 font-semibold text-gray-900">Software</th>
-                  <th class="py-3 px-5 font-semibold text-gray-700">Precio base / mes</th>
-                  <th class="py-3 px-5 font-semibold text-gray-700">Comisión por reserva</th>
-                  <th class="py-3 px-5 font-semibold text-gray-700">Soporte en español</th>
+                  <th scope="col" class="py-3 px-5 font-semibold text-gray-900">Software</th>
+                  <th scope="col" class="py-3 px-5 font-semibold text-gray-700">Cuota publicada</th>
+                  <th scope="col" class="py-3 px-5 font-semibold text-gray-700">Comisiones</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-gray-100">
-                <tr class="hover:bg-gray-50 transition-colors bg-blue-50">
-                  <td class="py-3 px-5 font-semibold text-blue-700">Agenda de Reservas</td>
-                  <td class="py-3 px-5 text-blue-700 font-medium"><span data-price-key="service_business.monthly">29</span>€</td>
-                  <td class="py-3 px-5 text-blue-700 font-medium">Ninguna</td>
-                  <td class="py-3 px-5 text-blue-700 font-medium">Sí, nativo</td>
-                </tr>
-                <tr class="hover:bg-gray-50 transition-colors">
-                  <td class="py-3 px-5 font-medium text-gray-900">Treatwell</td>
-                  <td class="py-3 px-5 text-gray-600">Gratuito</td>
-                  <td class="py-3 px-5 text-gray-600">Sí — 20-35% por reserva externa</td>
-                  <td class="py-3 px-5 text-gray-600">Parcial</td>
-                </tr>
-                <tr class="hover:bg-gray-50 transition-colors">
-                  <td class="py-3 px-5 font-medium text-gray-900">Fresha</td>
-                  <td class="py-3 px-5 text-gray-600">Gratuito</td>
-                  <td class="py-3 px-5 text-gray-600">Sí — 20% por reserva nueva</td>
-                  <td class="py-3 px-5 text-gray-600">Limitado</td>
-                </tr>
-                <tr class="hover:bg-gray-50 transition-colors">
-                  <td class="py-3 px-5 font-medium text-gray-900">Booksy</td>
-                  <td class="py-3 px-5 text-gray-600">Desde 20-35€/profesional</td>
-                  <td class="py-3 px-5 text-gray-600">Sí, en algunas modalidades</td>
-                  <td class="py-3 px-5 text-gray-600">Sí</td>
-                </tr>
+                <tr><td class="py-3 px-5 font-medium text-gray-900">Agenda de Reservas</td><td class="py-3 px-5 text-gray-600">%price:service_business.monthly%€/mes + IVA</td><td class="py-3 px-5 text-gray-600">Sin comisiones</td></tr>
+                <tr><td class="py-3 px-5 font-medium text-gray-900"><a href="https://www.treatwell.es/partners/precios/" rel="nofollow noopener" target="_blank" class="underline">Treatwell</a></td><td class="py-3 px-5 text-gray-600">29 o 49 €/mes, sujetos a IVA</td><td class="py-3 px-5 text-gray-600">25 % + IVA en la 1.ª reserva de clientes nuevos del marketplace</td></tr>
+                <tr><td class="py-3 px-5 font-medium text-gray-900"><a href="https://www.fresha.com/es/pricing" rel="nofollow noopener" target="_blank" class="underline">Fresha</a></td><td class="py-3 px-5 text-gray-600">19,95 € autónomo o 12,95 € por miembro, sin IVA</td><td class="py-3 px-5 text-gray-600">Sin tarifa de cliente nuevo en España</td></tr>
+                <tr><td class="py-3 px-5 font-medium text-gray-900"><a href="https://biz.booksy.com/es-es/precios" rel="nofollow noopener" target="_blank" class="underline">Booksy</a></td><td class="py-3 px-5 text-gray-600">34,99 € + IVA, +8 € por empleado</td><td class="py-3 px-5 text-gray-600">Boost opcional: 30 % de la 1.ª visita</td></tr>
               </tbody>
             </table>
           </div>
           <p class="text-xs text-gray-500 mb-4">
-            Precios orientativos de mercado, junio 2026. Verifica siempre las condiciones actuales en la web de cada proveedor. Las comisiones de Treatwell y Fresha aplican sobre reservas procedentes de sus marketplaces.
+            Precios publicados por cada proveedor, consultados el 1 de enero de 2027. Comprueba las condiciones actuales antes de decidir.
           </p>
 
           <p class="text-gray-700">
-            Consulta todos los detalles en nuestra página de <a href="/precios" class="text-blue-600 hover:underline font-medium">planes desde <span data-price-key="service_business.monthly">29</span>€/mes</a> sin comisiones ni permanencia.
+            Consulta todos los detalles en nuestra página de <a href="/precios/" class="text-blue-600 hover:underline font-medium">planes desde %price:service_business.monthly%€/mes</a> sin comisiones ni permanencia.
           </p>
         </div>
 
-        <!-- Sección 6: Qué software usan los centros de estética en España -->
+        <!-- Sección 5: Qué software usan los centros de estética en España -->
         <div>
           <div class="flex items-center gap-4 mb-5">
-            <span class="flex-shrink-0 w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg">5</span>
+            <span class="flex-shrink-0 w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg">4</span>
             <h2 class="text-2xl font-bold text-gray-900">
               ¿Qué software de gestión usan los centros de estética en España?
             </h2>
@@ -512,26 +387,25 @@ const schema = {
             En España, los centros de estética trabajan principalmente con cuatro tipos de herramientas: marketplaces con software integrado (Treatwell, Fresha), software especializado en belleza (Booksy, Koibox), software de gestión genérico (Calendly, SimplyBook.me) y plataformas SaaS sin comisiones como Agenda de Reservas.
           </p>
           <p class="text-gray-700 mb-6 leading-relaxed">
-            La elección depende del modelo de negocio. Los marketplaces como Treatwell o Fresha aportan visibilidad en su plataforma, pero cobran una comisión del 20% al 35% por cada reserva que llega a través de ellos. Para un centro de estética con facturación media-alta, esa comisión supera con frecuencia los 200-400€ mensuales, lo que hace que la alternativa de cuota fija sea más rentable a partir de cierto volumen.
-          </p>
+            La elección depende del modelo de negocio. Un marketplace como Treatwell puede traer clientes nuevos a cambio de una comisión; un software de cuota fija tiene sentido cuando la mayoría ya reserva contigo directamente.</p>
 
           <div class="space-y-4 mb-6">
             <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
               <div class="flex items-start justify-between gap-4 mb-2">
                 <h3 class="font-semibold text-gray-900">Treatwell</h3>
-                <span class="text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded-full font-medium flex-shrink-0">Comisión 20-35%</span>
+                <span class="text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded-full font-medium flex-shrink-0">25 % clientes nuevos</span>
               </div>
-              <p class="text-sm text-gray-600 mb-3">Marketplace con buena visibilidad en España. Útil para captación de clientes nuevos, pero la comisión por reserva puede ser elevada en centros con alta facturación. No es propietario del cliente: si te vas, pierdes el historial de reservas del marketplace.</p>
-              <a href="/vs/treatwell" class="text-sm text-blue-600 hover:underline font-medium">Ver comparativa: alternativa a Treatwell sin comisiones</a>
+              <p class="text-sm text-gray-600 mb-3">Marketplace con software de gestión. Cobra cuota mensual y un 25 % + IVA en la primera reserva de cada cliente nuevo que llega por su marketplace.</p>
+              <a href="/vs/treatwell/" class="text-sm text-blue-600 hover:underline font-medium">Ver comparativa con Treatwell</a>
             </div>
 
             <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
               <div class="flex items-start justify-between gap-4 mb-2">
                 <h3 class="font-semibold text-gray-900">Fresha</h3>
-                <span class="text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded-full font-medium flex-shrink-0">Comisión 20% clientes nuevos</span>
+                <span class="text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded-full font-medium flex-shrink-0">Cuota por equipo</span>
               </div>
-              <p class="text-sm text-gray-600 mb-3">Software gratuito con comisión sobre los clientes nuevos que llegan por su marketplace. Buena opción para arrancar, pero el coste crece con el éxito: cuantos más clientes nuevos captas, más pagas.</p>
-              <a href="/vs/fresha" class="text-sm text-blue-600 hover:underline font-medium">Ver comparativa: alternativa a Fresha para estética</a>
+              <p class="text-sm text-gray-600 mb-3">Publica 19,95 € al mes para autónomos y 12,95 € por miembro del equipo, sin IVA. Su ayuda indica que la tarifa por cliente nuevo del marketplace no se cobra en España.</p>
+              <a href="/vs/fresha/" class="text-sm text-blue-600 hover:underline font-medium">Ver comparativa: alternativa a Fresha para estética</a>
             </div>
 
             <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
@@ -539,12 +413,12 @@ const schema = {
                 <h3 class="font-semibold text-gray-900">Agenda de Reservas</h3>
                 <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full font-medium flex-shrink-0">Sin comisiones</span>
               </div>
-              <p class="text-sm text-gray-600">Cuota fija de <span data-price-key="service_business.monthly">29</span>€/mes, sin comisión por reserva, soporte en español y alojado en la UE. La mejor opción para centros que ya tienen su base de clientes y quieren maximizar el margen sin depender de un marketplace.</p>
+              <p class="text-sm text-gray-600">Cuota fija de %price:service_business.monthly%€/mes, sin comisión por reserva, en español. Encaja en centros que ya tienen su base de clientes y no quieren depender de un marketplace.</p>
             </div>
           </div>
 
           <p class="text-gray-700">
-            Si gestionas también un spa o instalaciones con aforos diferenciados, consulta nuestra sección de <a href="/spas" class="text-blue-600 hover:underline font-medium">gestión de reservas para spas</a>, donde explicamos cómo gestionar múltiples tipos de servicio con acceso diferenciado.
+            Si gestionas también un spa o instalaciones con aforos diferenciados, consulta nuestra sección de <a href="/spas/" class="text-blue-600 hover:underline font-medium">gestión de reservas para spas</a>, donde explicamos cómo gestionar múltiples tipos de servicio con acceso diferenciado.
           </p>
         </div>
 
@@ -557,24 +431,7 @@ const schema = {
         </h2>
 
         <div class="space-y-4">
-          {[
-            {
-              q: '¿Puedo gestionar varios tipos de cabina con diferente disponibilidad?',
-              a: 'Sí. Cada cabina se configura como un recurso independiente con su propio horario de disponibilidad. Puedes tener una cabina facial activa de lunes a sábado y una sala de masajes solo martes, jueves y sábado. El sistema solo ofrecerá reservas en los huecos en que la cabina específica esté disponible, sin posibilidad de solapamiento.'
-            },
-            {
-              q: '¿El software permite vender bonos de sesiones?',
-              a: 'Sí. Puedes crear bonos de N sesiones para cualquier tratamiento del catálogo. El sistema registra las sesiones consumidas y las disponibles por cliente, y puede avisar automáticamente cuando el bono se acerca al agotamiento para facilitar la renovación. El historial de sesiones queda vinculado al perfil de la clienta.'
-            },
-            {
-              q: '¿Funciona para spas con varios profesionales especializados?',
-              a: 'Sí. Puedes añadir todos los terapeutas con sus especialidades, disponibilidad horaria y cabinas asignadas. El cliente elige el tratamiento y el sistema muestra solo los profesionales que lo realizan en los huecos disponibles. Es la forma más eficiente de gestionar un equipo especializado sin conflictos de agenda ni solapamientos.'
-            },
-            {
-              q: '¿Cuánto tiempo tarda la configuración inicial?',
-              a: 'La configuración básica (cabinas, terapeutas, catálogo de tratamientos y horarios) se completa en menos de 45 minutos. El equipo de soporte en español de Agenda de Reservas responde en menos de 2 horas en horario laboral. La mayoría de centros de estética están operativos el mismo día que se registran.'
-            }
-          ].map(faq => (
+          {faqItems.map(faq => (
             <details class="group bg-white border border-gray-200 rounded-xl overflow-hidden">
               <summary class="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer font-semibold text-gray-900 list-none hover:bg-gray-50 transition-colors">
                 <span>{faq.q}</span>
@@ -588,44 +445,13 @@ const schema = {
         </div>
       </section>
 
-      <!-- Métricas de impacto -->
-      <section class="mb-16">
-        <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6">
-          ¿Qué impacto tiene digitalizar la gestión de un centro de estética?
-        </h2>
-        <p class="text-gray-700 mb-8 leading-relaxed">
-          El retorno de un software de gestión en un centro de estética es más rápido que en la mayoría de negocios de servicios, porque el coste de un hueco vacío es especialmente alto: un tratamiento de 90 minutos perdido por no-show equivale a 2-3 horas de trabajo sin facturar.
-        </p>
-        <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-4">
-          <div class="text-center bg-white border border-gray-200 rounded-xl p-5">
-            <p class="text-3xl font-bold text-blue-600 mb-1">-70%</p>
-            <p class="text-sm text-gray-600">Reducción de no-shows con recordatorios activos (estimación sector belleza)</p>
-          </div>
-          <div class="text-center bg-white border border-gray-200 rounded-xl p-5">
-            <p class="text-3xl font-bold text-blue-600 mb-1">+30%</p>
-            <p class="text-sm text-gray-600">Reservas fuera de horario de apertura cuando hay agenda online 24/7</p>
-          </div>
-          <div class="text-center bg-white border border-gray-200 rounded-xl p-5">
-            <p class="text-3xl font-bold text-blue-600 mb-1">0€</p>
-            <p class="text-sm text-gray-600">Comisión por reserva en Agenda de Reservas frente al 20-35% de los marketplaces</p>
-          </div>
-          <div class="text-center bg-white border border-gray-200 rounded-xl p-5">
-            <p class="text-3xl font-bold text-blue-600 mb-1">&lt; 45 min</p>
-            <p class="text-sm text-gray-600">Tiempo de configuración inicial para estar operativo el mismo día</p>
-          </div>
-        </div>
-        <p class="text-xs text-gray-500 mt-4">
-          Estimaciones basadas en datos del sector de belleza en Europa y en la experiencia de clientes de Agenda de Reservas, 2026. Los resultados individuales varían según el volumen de citas y la configuración del negocio.
-        </p>
-      </section>
-
       <!-- CTA final -->
       <section class="bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl p-8 md:p-12 text-white text-center">
         <h2 class="text-2xl md:text-3xl font-bold mb-4">
           Gestiona tus cabinas sin comisiones desde hoy
         </h2>
-        <p class="text-blue-100 mb-8 max-w-xl mx-auto leading-relaxed">
-          15 días de prueba gratuita. Sin tarjeta de crédito. Configuración en menos de 45 minutos con soporte en español incluido.
+        <p class="text-white mb-8 max-w-xl mx-auto leading-relaxed">
+          15 días de prueba gratuita. Sin tarjeta de crédito.
         </p>
         <div class="flex flex-wrap justify-center gap-4">
           <a
@@ -635,14 +461,14 @@ const schema = {
             Empieza gratis — 15 días sin tarjeta
           </a>
           <a
-            href="/estetica"
+            href="/estetica/"
             class="inline-block bg-white/10 text-white font-medium px-8 py-4 rounded-xl border border-white/30 hover:bg-white/20 transition-colors"
           >
             Ver funciones para estética
           </a>
         </div>
         <p class="text-blue-200 text-sm mt-6">
-          Desde <span data-price-key="service_business.monthly">29</span>€/mes · Sin comisiones · Soporte en español · RGPD europeo · Alojado en la UE
+          Desde %price:service_business.monthly%€/mes · Sin comisiones · Soporte en español · RGPD europeo · Alojado en la UE
         </p>
       </section>
 

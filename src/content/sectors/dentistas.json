@@ -1,81 +1,65 @@
 {
   "pageTitle": "Software de Gestión para Clínicas Dentales - Agenda de Reservas",
-  "pageDescription": "Gestión integral para clínicas dentales. Historial clínico, recordatorios automáticos, gestión de tratamientos y seguimiento de pacientes. 29€/mes, sin comisiones.",
-  "aiDescription": "Software para clínicas dentales: 29€/mes fijo. Historial clínico digital, planificación de tratamientos multisesión, gestión de gabinetes y recordatorios automáticos. Sin comisiones.",
-  "heroTitle": "Software de gestión diseñado para clínicas dentales",
-  "heroSubtitle": "Digitaliza tu clínica dental. Historial clínico completo, planificación de tratamientos multisesión, recordatorios automáticos y gestión de gabinetes. Todo en una plataforma.",
+  "pageDescription": "Agenda online para clínicas dentales: reservas 24/7, recordatorios automáticos y gabinetes en un calendario. %price:service_business.monthly%€/mes, sin comisiones.",
+  "aiDescription": "Software de citas para clínicas dentales: %price:service_business.monthly%€/mes fijo. Reservas online, calendario por gabinete o profesional, recordatorios automáticos y notas en la ficha del paciente. No incluye historia clínica, radiografías ni presupuestos dentales.",
+  "heroTitle": "Software de citas para clínicas dentales",
+  "heroSubtitle": "Reservas online, recordatorios automáticos y tus gabinetes en un calendario. Convive con tu programa clínico.",
   "features": [
     {
-      "title": "Historial clínico digital",
-      "description": "Ficha completa del paciente con tratamientos realizados, radiografías, alergias y contraindicaciones. Acceso instantáneo.",
+      "title": "Ficha de paciente con notas",
+      "description": "Datos de contacto, historial de citas y notas de cada paciente. No sustituye a la historia clínica.",
       "icon": "users"
     },
     {
-      "title": "Planificación de tratamientos",
-      "description": "Organiza tratamientos multisesión con seguimiento de fases. El sistema avisa qué toca en cada cita.",
+      "title": "Citas recurrentes",
+      "description": "Programa revisiones o sesiones que se repiten cada 1, 2 o 4 semanas en un solo paso.",
       "icon": "calendar"
     },
     {
       "title": "Recordatorios automáticos",
-      "description": "Emails (y WhatsApp con el módulo adicional) que reducen las ausencias hasta un 70%. Confirmaciones automáticas 24h antes.",
+      "description": "Un recordatorio automático antes de cada cita, con la antelación que elijas (de 1 a 72 horas), por email o por WhatsApp con el módulo adicional.",
       "icon": "bell"
     },
     {
-      "title": "Gestión de gabinetes",
-      "description": "Controla la ocupación de cada gabinete y dentista. Evita solapamientos y maximiza tu capacidad.",
+      "title": "Gabinetes y profesionales",
+      "description": "Crea un puesto por gabinete o dentista y limita qué servicios se hacen en cada uno. Cada puesto tiene su columna en el calendario.",
       "icon": "chart"
     },
     {
-      "title": "Recetas y presupuestos",
-      "description": "Genera presupuestos detallados y recetas digitales. Envío automático por email al paciente.",
+      "title": "Catálogo de servicios",
+      "description": "Cada tratamiento con su duración y precio, visible en tu página de reservas si tú quieres.",
       "icon": "credit"
     },
     {
-      "title": "Recordatorios de revisiones",
-      "description": "El sistema avisa automáticamente cuando un paciente debe volver para revisión o limpieza.",
+      "title": "Aviso a pacientes inactivos",
+      "description": "Puedes activar un mensaje automático para quienes llevan tiempo sin venir.",
       "icon": "message"
-    }
-  ],
-  "testimonials": [
-    {
-      "quote": "Antes tenía papeles por todos lados. Ahora tengo todo digitalizado, sé exactamente qué tratamiento estaba haciendo cada paciente y las revisiones se programan solas.",
-      "author": "Dr. Javier Martínez",
-      "role": "Director",
-      "company": "Clínica Dental Martínez, Barcelona",
-      "rating": 5
-    },
-    {
-      "quote": "Los recordatorios automáticos han reducido nuestras ausencias un 60%. Además, la gestión de presupuestos nos ha ayudado a aumentar la tasa de aceptación de tratamientos.",
-      "author": "Dra. Ana López",
-      "role": "Odontóloga",
-      "company": "Dental Smiles, Madrid",
-      "rating": 5
     }
   ],
   "faqs": [
     {
-      "question": "¿Puedo guardar radiografías y documentos del paciente?",
-      "answer": "Sí, cada ficha de paciente permite adjuntar radiografías, fotos intraorales, presupuestos firmados y cualquier documento relevante. Almacenamiento seguro y ilimitado incluido."
+      "question": "¿Puedo guardar radiografías o documentos?",
+      "answer": "No. La ficha del paciente guarda contacto, historial de citas y notas; no admite archivos adjuntos ni sustituye a tu programa clínico."
     },
     {
-      "question": "¿Funciona para tratamientos que requieren varias citas?",
-      "answer": "Absolutamente. Puedes planificar tratamientos en fases (endodoncia en 3 sesiones, implantes con tiempos de espera, etc.) y el sistema te avisa en cada cita qué procedimiento corresponde."
+      "question": "¿Puedo programar tratamientos de varias sesiones?",
+      "answer": "Puedes reservar las sesiones como citas recurrentes o una a una. No hay planificación de tratamientos por fases."
     },
     {
       "question": "¿Puedo gestionar varios dentistas y gabinetes?",
-      "answer": "Sí, puedes configurar todos los dentistas de tu clínica y asignarles gabinetes específicos. El calendario muestra la disponibilidad de cada uno en tiempo real."
+      "answer": "Sí. Crea un puesto por gabinete o dentista. El calendario muestra una columna por puesto y evita que se solapen sus citas."
     },
     {
-      "question": "¿Se pueden enviar presupuestos por email?",
-      "answer": "Sí, generas el presupuesto en el sistema y se envía automáticamente al paciente por email. El paciente puede confirmar y queda registrado en su historial."
+      "question": "¿Puedo enviar presupuestos a pacientes?",
+      "answer": "No hay presupuestos dentales. Puedes mostrar los precios de tus servicios y, con el módulo de Facturación, emitir facturas."
     },
     {
-      "question": "¿Hay recordatorios para revisiones periódicas?",
-      "answer": "Sí, configuras el intervalo de revisiones (ej: cada 6 meses para limpieza) y el sistema envía automáticamente un recordatorio al paciente cuando toca su visita."
+      "question": "¿Envía avisos para volver a revisión?",
+      "answer": "No hay un calendario de revisiones por paciente. Sí puedes activar un mensaje automático para clientes inactivos."
     },
     {
-      "question": "¿Es compatible con facturación médica?",
-      "answer": "Sí, el sistema permite generar facturas con los datos fiscales necesarios para clínicas dentales, incluyendo número de colegiado y otros requisitos específicos."
+      "question": "¿Puedo facturar desde Agenda de Reservas?",
+      "answer": "Sí, con el módulo de Facturación: facturas completas y simplificadas con los datos fiscales del paciente."
     }
   ]
 }

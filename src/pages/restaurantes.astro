@@ -1,10 +1,10 @@
 ---
+import PublishedPrices from '../components/PublishedPrices.astro';
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import HeroV2 from '../components/HeroV2.astro';
 import Features from '../components/Features.astro';
-import Testimonials from '../components/Testimonials.astro';
 import PricingV2 from '../components/PricingV2.astro';
 import FAQ from '../components/FAQ.astro';
 import DashboardMockup from '../components/DashboardMockup.astro';
@@ -14,7 +14,7 @@ import '../styles/apple-design.css';
 import content from '../content/sectors/restaurantes.json';
 import Icon from '../components/Icon.astro';
 import { Check, X, UtensilsCrossed, ClipboardList, CalendarDays } from '@lucide/astro';
-const { pageTitle, pageDescription, aiDescription, heroTitle, heroSubtitle, features: restaurantFeatures, testimonials: restaurantTestimonials, faqs: restaurantFAQs } = content;
+const { pageTitle, pageDescription, aiDescription, heroTitle, heroSubtitle, features: restaurantFeatures, faqs: restaurantFAQs } = content;
 
 const canonicalUrl = 'https://agendadereservas.com/restaurantes/';
 
@@ -28,47 +28,17 @@ const schema = {
       operatingSystem: 'Web',
       offers: {
         '@type': 'Offer',
-        price: '39',
+        price: '%price:restaurant.monthly%',
         priceCurrency: 'EUR',
-        priceValidUntil: '2027-12-31'
       },
     },
     {
       '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: '¿Realmente ahorro dinero vs ElTenedor?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí. ElTenedor cobra 12-15% por reserva. Si facturas 10.000€/mes en reservas online, pagas 1.200-1.500€ de comisión. Con Agenda de Reservas pagas 39€ fijos. Ahorro mensual: hasta 1.461€.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Puedo gestionar turnos de comida y cena?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí, configuras horarios específicos para cada turno con duración y cubiertos máximos independientes.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Cómo funciona la lista de espera?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Cuando estás lleno, el cliente se apunta a lista de espera. Si hay cancelación, el sistema notifica automáticamente por email (y por WhatsApp si tienes activo el módulo) al primero de la lista.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Se pueden pedir depósitos al reservar?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí, es opcional y configurable por tamaño de grupo o día de la semana. El pago se procesa mediante Stripe o Redsys, con el módulo de Cobros online.'
-          }
-        }
-      ]
+      mainEntity: restaurantFAQs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer }
+      }))
     }
   ]
 };
@@ -85,6 +55,7 @@ const schema = {
   
   <main>
     <HeroV2
+      sector="restaurantes"
       title={heroTitle}
       subtitle={heroSubtitle}
       ctaText="Prueba gratis 15 días"
@@ -97,7 +68,7 @@ const schema = {
       <div class="container-apple">
         <div class="text-center max-w-2xl mx-auto mb-10">
           <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-3">Así gestionas tus reservas</h2>
-          <p class="text-gray-600">Turnos, aforo de sala y depósitos de grupos en un panel claro. Datos de ejemplo.</p>
+          <p class="text-gray-600">Turnos, aforo de sala y reservas de grupos en un panel claro. Datos de ejemplo.</p>
         </div>
         <div class="max-w-3xl mx-auto">
           <DashboardMockup sector="restaurantes" />
@@ -112,140 +83,7 @@ const schema = {
     />
 
     <!-- Comparativa real verificada -->
-    <section id="comparativa" class="section-apple bg-gray-50">
-      <div class="container-apple">
-        <div class="text-center mb-12">
-          <span class="feature-bubble mb-4 inline-block">Comparativa verificada</span>
-          <h2 class="text-headline text-gray-900 mb-4">El coste real de gestionar reservas en tu restaurante</h2>
-          <p class="text-body">Datos contrastados en webs oficiales. Actualizado abril 2026.</p>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-
-          <!-- TheFork -->
-          <div class="bg-white rounded-2xl border-2 border-red-200 p-6">
-            <div class="flex items-center gap-2 mb-4">
-              <Icon icon={UtensilsCrossed} size={24} class="text-red-500" />
-              <div>
-                <h3 class="font-bold text-red-600">TheFork Manager</h3>
-                <p class="text-xs text-gray-400">ElTenedor en España</p>
-              </div>
-            </div>
-            <div class="space-y-3 text-sm mb-4">
-              <div class="flex justify-between">
-                <span class="text-gray-500">Cuota mensual</span>
-                <span class="font-semibold text-red-600">~<span data-competitor-key="thefork.monthly_fee">175</span>€/mes</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-gray-500">Comisión por comensal</span>
-                <span class="font-semibold text-red-600"><span data-competitor-key="thefork.commission_value">1,75</span>€/persona</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-gray-500"><span data-competitor-key="thefork.example_covers">200</span> comensales captados</span>
-                <span class="font-semibold text-red-600">+<span data-competitor-extra="thefork">350</span>€ extra (estimado)</span>
-              </div>
-              <div class="border-t pt-3 flex justify-between">
-                <span class="font-bold">Total estimado/mes</span>
-                <span class="font-extrabold text-red-600 text-lg">~<span data-competitor-total="thefork">525</span>€</span>
-              </div>
-            </div>
-            <ul class="text-xs text-gray-400 space-y-1">
-              <li><Icon icon={X} size={16} /> Sin WhatsApp</li>
-              <li><Icon icon={X} size={16} /> Datos de clientes son de TheFork</li>
-              <li><Icon icon={X} size={16} /> Cuota crece con éxito del negocio</li>
-            </ul>
-            <p class="text-xs text-gray-300 mt-3">
-              Fuente: <a data-competitor-source-url="thefork" href="https://www.thefork.es" target="_blank" rel="nofollow noopener noreferrer" class="underline hover:text-white"><span data-competitor-source="thefork">thefork.es · verificado</span></a>
-              · <span data-competitor-date="thefork">2026-04</span>
-            </p>
-          </div>
-
-          <!-- Restoo -->
-          <div class="bg-white rounded-2xl border-2 border-orange-200 p-6">
-            <div class="flex items-center gap-2 mb-4">
-              <Icon icon={ClipboardList} size={24} class="text-orange-500" />
-              <div>
-                <h3 class="font-bold text-orange-600">Restoo</h3>
-                <p class="text-xs text-gray-400">Competidor español directo</p>
-              </div>
-            </div>
-            <div class="space-y-3 text-sm mb-4">
-              <div class="flex justify-between">
-                <span class="text-gray-500">Plan Mini</span>
-                <span class="font-semibold"><span data-competitor-key="restoo.monthly_fee">39</span>€/mes</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-gray-500">Comisión por reserva</span>
-                <span class="font-semibold text-green-600">0%</span>
-              </div>
-              <div class="border-t pt-3 flex justify-between">
-                <span class="font-bold">Desde</span>
-                <span class="font-extrabold text-orange-600 text-lg"><span data-competitor-key="restoo.monthly_fee">39</span>€/mes</span>
-              </div>
-            </div>
-            <ul class="text-xs text-gray-400 space-y-1">
-              <li><Icon icon={X} size={16} /> Sin WhatsApp</li>
-              <li><Icon icon={X} size={16} /> Sin turismo ni servicios</li>
-              <li><Icon icon={Check} size={16} /> Empresa española</li>
-            </ul>
-            <p class="text-xs text-gray-300 mt-3">
-              Fuente: <a data-competitor-source-url="restoo" href="https://www.restoo.es/precios" target="_blank" rel="nofollow noopener noreferrer" class="underline hover:text-white"><span data-competitor-source="restoo">restoo.es · verificado</span></a>
-              · <span data-competitor-date="restoo">2026-04</span>
-            </p>
-          </div>
-
-          <!-- Agenda de Reservas -->
-          <div class="bg-white rounded-2xl border-2 border-green-400 p-6 shadow-lg relative">
-            <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full">
-              Cuota fija, sin comisiones <Icon icon={Check} size={16} />
-            </div>
-            <div class="flex items-center gap-2 mb-4">
-              <Icon icon={CalendarDays} size={24} class="text-green-600" />
-              <div>
-                <h3 class="font-bold text-green-600">Agenda de Reservas</h3>
-                <p class="text-xs text-gray-400">Plan Restaurante</p>
-              </div>
-            </div>
-            <div class="space-y-3 text-sm mb-4">
-              <div class="flex justify-between">
-                <span class="text-gray-500">Cuota mensual</span>
-                <span class="font-semibold text-green-600"><span data-price-key="restaurant.monthly">39</span>€/mes</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-gray-500">Comisión por comensal</span>
-                <span class="font-semibold text-green-600">0€ — nunca</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-gray-500">WhatsApp Business (opcional)</span>
-                <span class="font-semibold">+<span data-price-key="addon_whatsapp.monthly">28</span>€/mes</span>
-              </div>
-              <div class="border-t pt-3 flex justify-between">
-                <span class="font-bold">Total con WhatsApp</span>
-                <span class="font-extrabold text-green-600 text-lg"><span data-price-calc="restaurant.monthly+addon_whatsapp.monthly">67</span>€/mes</span>
-              </div>
-            </div>
-            <ul class="text-xs text-gray-600 space-y-1">
-              <li><Icon icon={Check} size={16} /> WhatsApp Business API nativo (módulo opcional)</li>
-              <li><Icon icon={Check} size={16} /> CRM — tus datos, siempre</li>
-              <li><Icon icon={Check} size={16} /> Turismo y servicios en un plan</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="text-center mt-10">
-          <p class="text-xl font-bold text-gray-900">
-            Ahorro vs TheFork: <span class="text-green-600">hasta <span data-price-saving-annual="restaurant.monthly+addon_whatsapp.monthly:thefork">5.496</span>€/año</span>
-          </p>
-          <p class="text-sm text-gray-500 mt-1">(<span data-competitor-total="thefork">525</span>€ TheFork - <span data-price-calc="restaurant.monthly+addon_whatsapp.monthly">67</span>€) × 12 meses</p>
-        </div>
-      </div>
-    </section>
-
-    <Testimonials 
-      title="Lo que dicen los restaurantes"
-      subtitle="Más de 200 restaurantes ya gestionan sus reservas con Agenda de Reservas."
-      testimonials={restaurantTestimonials}
-    />
+    <PublishedPrices vertical="restaurant" id="comparativa" />
 
     <PricingV2 />
 
@@ -262,11 +100,11 @@ const schema = {
         <p class="text-center text-gray-500 mb-10">Guías y comparativas para gestionar mejor tus reservas y reducir comisiones.</p>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
           {[
-            { href: '/guias/gestionar-turnos-restaurante', tipo: 'Guía', titulo: 'Gestionar turnos en tu restaurante', desc: 'Turnos de comida y cena, lista de espera digital y depósito para grupos.' },
-            { href: '/guias/depositos-reservas-restaurante', tipo: 'Guía', titulo: 'Cobrar depósito en reservas de restaurante', desc: 'Cuándo, cuánto y cómo comunicar el anticipo para eliminar no-shows.' },
-            { href: '/guias/reducir-ausencias', tipo: 'Guía', titulo: 'Cómo reducir ausencias hasta un 70%', desc: 'Estrategias probadas para minimizar los no-shows en hostelería.' },
-            { href: '/vs/thefork', tipo: 'Comparativa', titulo: 'TheFork vs Agenda de Reservas', desc: 'Sin comisión por comensal: cuota fija y reservas directas desde tu web.' },
-            { href: '/vs/restoo', tipo: 'Comparativa', titulo: 'Restoo vs Agenda de Reservas', desc: 'Dos sistemas especializados en hostelería, comparados función a función.' },
+            { href: '/guias/gestionar-turnos-restaurante/', tipo: 'Guía', titulo: 'Gestionar turnos en tu restaurante', desc: 'Turnos de comida y cena, lista de espera digital y garantía con tarjeta.' },
+            { href: '/guias/depositos-reservas-restaurante/', tipo: 'Guía', titulo: 'Depósito en reservas de restaurante', desc: 'Depósito o garantía con tarjeta: cuándo pedirlos y cómo comunicarlo.' },
+            { href: '/guias/reducir-ausencias/', tipo: 'Guía', titulo: 'Cómo reducir ausencias', desc: 'Estrategias probadas para minimizar los no-shows en hostelería.' },
+            { href: '/vs/thefork/', tipo: 'Comparativa', titulo: 'TheFork vs Agenda de Reservas', desc: 'Sin comisión por comensal: cuota fija y reservas directas desde tu web.' },
+            { href: '/vs/restoo/', tipo: 'Comparativa', titulo: 'Restoo vs Agenda de Reservas', desc: 'Dos sistemas especializados en hostelería, comparados función a función.' },
           ].map(({ href, tipo, titulo, desc }) => (
             <a href={href} class="group block bg-white border border-gray-200 rounded-xl p-5 hover:border-blue-300 hover:shadow-md transition-all">
               <p class="text-xs text-blue-600 font-medium mb-1 uppercase tracking-wide">{tipo}</p>
@@ -280,8 +118,8 @@ const schema = {
 
     <section class="section-apple bg-gray-900">
       <div class="container-apple text-center">
-        <h2 class="text-headline text-white mb-4">Deja de pagar comisiones.<br/><span class="text-green-400">Empieza hoy por <span data-price-key="restaurant.monthly">39</span>€/mes.</span></h2>
-        <p class="text-gray-400 mb-8">Únete a 200+ restaurantes que ya gestionan sus reservas sin TheFork.</p>
+        <h2 class="text-headline text-white mb-4">Deja de pagar comisiones.<br/><span class="text-green-400">Empieza hoy por %price:restaurant.monthly%€/mes.</span></h2>
+        <p class="text-gray-400 mb-8">Prueba Agenda de Reservas 15 días gratis, sin tarjeta.</p>
         <a href="https://app.agendadereservas.com" class="inline-block bg-white text-gray-900 font-bold px-10 py-4 rounded-2xl hover:bg-gray-100 transition-colors">
           Prueba gratis 15 días — sin tarjeta
         </a>

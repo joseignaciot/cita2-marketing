@@ -1,28 +1,28 @@
 {
   "pageTitle": "Software de Gestión para Estudios de Tatuajes - Agenda de Reservas",
-  "pageDescription": "Gestión integral para estudios de tatuajes y piercing. Gestión de citas, diseños, consentimientos y aftercare. 29€/mes, sin comisiones.",
-  "aiDescription": "Software para estudios de tatuajes y piercing: 29€/mes fijo. Sesiones múltiples, aftercare automático y ficha de diseños por cliente. Cobro de señal al reservar disponible con el módulo de Cobros online. Sin comisiones.",
+  "pageDescription": "Agenda online para estudios de tatuajes y piercing: citas, sesiones recurrentes y cobro de señal. %price:service_business.monthly%€/mes, sin comisiones.",
+  "aiDescription": "Software de citas para estudios de tatuajes: %price:service_business.monthly%€/mes fijo. Reservas online, puestos por tatuador, notas por cliente y cobro de señal con el módulo de Cobros online. No guarda diseños, fotos ni consentimientos. Sin comisiones.",
   "heroTitle": "Software de gestión para estudios de tatuajes",
-  "heroSubtitle": "Gestiona citas, diseños, sesiones múltiples y pagos. Envía aftercare automático y reduce no-shows con depósitos online (módulo de Cobros online).",
+  "heroSubtitle": "Gestiona citas, sesiones y señales. Reservas online las 24 horas, con cobro de señal mediante el módulo de Cobros online.",
   "features": [
     {
-      "title": "Gestión de diseños",
-      "description": "Guarda referencias, bocetos y fotos del tatuaje. Historial visual completo de cada pieza realizada.",
+      "title": "Notas de cada proyecto",
+      "description": "Apunta en la ficha del cliente el estilo, el tamaño o lo que habéis hablado. No admite imágenes adjuntas.",
       "icon": "users"
     },
     {
       "title": "Sesiones múltiples",
-      "description": "Planifica tatuajes que requieren varias sesiones. El sistema controla el tiempo entre sesiones para curación.",
+      "description": "Reserva las sesiones una a una o como citas recurrentes, dejando el tiempo de curación que decidas.",
       "icon": "calendar"
     },
     {
-      "title": "Recordatorios aftercare",
-      "description": "Envía instrucciones de cuidado automáticamente después de cada sesión. Reduce infecciones y mejoras resultados.",
+      "title": "Mensaje tras la cita",
+      "description": "Puedes activar un mensaje automático después de la cita y redactarlo con tus instrucciones de cuidado.",
       "icon": "bell"
     },
     {
-      "title": "Gestión de cabinas",
-      "description": "Controla qué tatuador usa cada cabina. Optimiza el espacio de tu estudio.",
+      "title": "Un puesto por tatuador",
+      "description": "Cada tatuador o cabina con su columna en el calendario.",
       "icon": "chart"
     },
     {
@@ -31,47 +31,31 @@
       "icon": "credit"
     },
     {
-      "title": "Ficha de estilo",
-      "description": "Registra el estilo preferido de cada cliente, alergias a tintas, y notas especiales para futuros trabajos.",
+      "title": "Historial del cliente",
+      "description": "Citas anteriores y notas para futuros trabajos.",
       "icon": "message"
-    }
-  ],
-  "testimonials": [
-    {
-      "quote": "Los depósitos han eliminado las ausencias. Antes perdía 2-3 citas por semana. Ahora todo el mundo respeta la cita o avisa con tiempo.",
-      "author": "Marc Sánchez",
-      "role": "Tatuador",
-      "company": "Ink Masters, Barcelona",
-      "rating": 5
-    },
-    {
-      "quote": "El sistema de sesiones múltiples es perfecto para mangas y piernas completas. Sé exactamente cuándo toca la siguiente sesión y cuánto tiempo dejar para curación.",
-      "author": "Laura Vega",
-      "role": "Tatuadora",
-      "company": "Arte en Piel, Madrid",
-      "rating": 5
     }
   ],
   "faqs": [
     {
       "question": "¿Puedo cobrar señal al reservar?",
-      "answer": "Sí, puedes configurar depósitos obligatorios para reservar cita. Reduce no-shows drásticamente. El pago se procesa online mediante Stripe o Redsys, con el módulo de Cobros online (desde <span data-price-key=\"addon_payments.monthly\">18</span>€/mes)."
+      "answer": "Sí, puedes configurar depósitos obligatorios para reservar cita. Reduce no-shows drásticamente. El pago se procesa online mediante Stripe o Redsys, con el módulo de Cobros online (desde %price:addon_payments.monthly%€/mes)."
     },
     {
-      "question": "¿Funciona para tatuajes que necesitan varias sesiones?",
-      "answer": "Absolutamente. Programas todas las sesiones desde el principio con el tiempo de curación necesario entre ellas. El cliente recibe recordatorio de cada sesión."
+      "question": "¿Puedo reservar varias sesiones de un tatuaje?",
+      "answer": "Sí, una a una o como citas recurrentes cada 1, 2 o 4 semanas. El sistema no calcula el tiempo de curación."
     },
     {
-      "question": "¿Se pueden adjuntar fotos de referencia?",
-      "answer": "Sí, cada cita permite subir imágenes de referencia, bocetos, fotos del resultado final, etc. Todo queda organizado en la ficha del cliente."
+      "question": "¿Puedo guardar bocetos o fotos del tatuaje?",
+      "answer": "No, la ficha del cliente no admite imágenes. Puedes apuntar referencias en las notas."
     },
     {
-      "question": "¿Hay recordatorios de aftercare?",
-      "answer": "Sí, automáticamente después de cada sesión se envía al cliente un mensaje con las instrucciones de cuidado del tatuaje."
+      "question": "¿Puedo enviar los cuidados posteriores?",
+      "answer": "Puedes activar el mensaje de agradecimiento automático y redactarlo con tus instrucciones de cuidado. Viene desactivado."
     },
     {
       "question": "¿Puedo gestionar varios tatuadores?",
-      "answer": "Sí, configuras cada tatuador con su propia disponibilidad, precios por hora, y estilos especializados. Los clientes pueden elegir tatuador al reservar."
+      "answer": "Sí. Crea un puesto por tatuador; el cliente puede elegir con quién reservar si muestras el selector."
     },
     {
       "question": "¿Funciona para piercing también?",

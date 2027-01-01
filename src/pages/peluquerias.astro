@@ -1,9 +1,9 @@
 ---
+import PublishedPrices from '../components/PublishedPrices.astro';
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import Features from '../components/Features.astro';
-import Testimonials from '../components/Testimonials.astro';
 import FAQ from '../components/FAQ.astro';
 import CTA from '../components/CTA.astro';
 import Footer from '../components/Footer.astro';
@@ -12,7 +12,7 @@ import DashboardMockup from '../components/DashboardMockup.astro';
 import Icon from '../components/Icon.astro';
 import { Check, TriangleAlert, X } from '@lucide/astro';
 
-const { pageTitle, pageDescription, aiDescription, heroTitle, heroSubtitle, features, testimonials, faqs } = content;
+const { pageTitle, pageDescription, aiDescription, heroTitle, heroSubtitle, features, faqs } = content;
 const canonicalUrl = 'https://agendadereservas.com/peluquerias/';
 
 const schema = {
@@ -25,10 +25,9 @@ const schema = {
       operatingSystem: 'Web',
       offers: {
         '@type': 'Offer',
-        price: '29',
+        price: '%price:service_business.monthly%',
         priceCurrency: 'EUR',
-        priceValidUntil: '2027-12-31',
-        description: '29€/mes. Sin comisiones ni límites de citas o empleados.',
+        description: '%price:service_business.monthly%€/mes. Sin comisiones ni límites de citas o empleados.',
       },
       description: pageDescription,
       featureList: features.map((f: any) => f.title),
@@ -77,75 +76,8 @@ const schema = {
     />
     
     <!-- Comparison Section -->
-    <section class="section-padding bg-white">
-      <div class="max-w-5xl mx-auto container-padding">
-        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-12">
-          Comparativa honesta
-        </h2>
-        
-        <div class="overflow-x-auto">
-          <table class="w-full text-left">
-            <thead>
-              <tr class="border-b-2 border-gray-200">
-                <th class="py-4 px-4 font-semibold text-gray-900">Característica</th>
-                <th class="py-4 px-4 font-semibold text-primary-600">Agenda de Reservas</th>
-                <th class="py-4 px-4 font-semibold text-gray-700">AgendaPro</th>
-                <th class="py-4 px-4 font-semibold text-gray-700">Reservio</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-gray-100">
-              <tr>
-                <td class="py-4 px-4 font-medium">Precio mensual</td>
-                <td class="py-4 px-4 text-primary-600 font-semibold"><span data-price-key="service_business.monthly">29</span>€ plan base</td>
-                <td class="py-4 px-4 text-gray-700">Desde 49€</td>
-                <td class="py-4 px-4 text-gray-700">Desde 31€</td>
-              </tr>
-              <tr>
-                <td class="py-4 px-4 font-medium">Comisiones</td>
-                <td class="py-4 px-4"><span class="text-success font-semibold"><Icon icon={X} size={16} /> Ninguna</span></td>
-                <td class="py-4 px-4 text-gray-700"><Icon icon={X} size={16} /> Ninguna</td>
-                <td class="py-4 px-4 text-gray-700"><Icon icon={X} size={16} /> Ninguna</td>
-              </tr>
-              <tr>
-                <td class="py-4 px-4 font-medium">WhatsApp Business</td>
-                <td class="py-4 px-4"><span class="text-success font-semibold"><Icon icon={Check} size={16} /> Módulo opcional (+<span data-price-key="addon_whatsapp.monthly">28</span>€/mes)</span></td>
-                <td class="py-4 px-4 text-gray-700"><Icon icon={X} size={16} /> No</td>
-                <td class="py-4 px-4 text-gray-700"><Icon icon={X} size={16} /> No</td>
-              </tr>
-              <tr>
-                <td class="py-4 px-4 font-medium">Setup tiempo</td>
-                <td class="py-4 px-4 text-primary-600 font-semibold">2 minutos</td>
-                <td class="py-4 px-4 text-gray-700">Varios días</td>
-                <td class="py-4 px-4 text-gray-700">30 minutos</td>
-              </tr>
-              <tr>
-                <td class="py-4 px-4 font-medium">Preset peluquería</td>
-                <td class="py-4 px-4"><span class="text-success font-semibold"><Icon icon={Check} size={16} /> Sí</span></td>
-                <td class="py-4 px-4 text-gray-700"><Icon icon={Check} size={16} /> Sí</td>
-                <td class="py-4 px-4 text-gray-700"><Icon icon={TriangleAlert} size={16} /> Parcial</td>
-              </tr>
-              <tr>
-                <td class="py-4 px-4 font-medium">Soporte español</td>
-                <td class="py-4 px-4"><span class="text-success font-semibold"><Icon icon={Check} size={16} /> Sí</span></td>
-                <td class="py-4 px-4 text-gray-700"><Icon icon={Check} size={16} /> Sí</td>
-                <td class="py-4 px-4 text-gray-700"><Icon icon={TriangleAlert} size={16} /> Limitado</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        
-        <p class="mt-4 text-sm text-gray-700 text-center">
-          *Precios actualizados marzo 2026. 
-          <a href="/vs/agendapro" class="text-primary-600 hover:underline">Ver comparativa completa →</a>
-        </p>
-      </div>
-    </section>
+    <PublishedPrices vertical="services" />
     
-    <Testimonials
-      title="Lo que dicen las peluquerías"
-      subtitle="Más de 200 peluquerías ya gestionan sus citas con Agenda de Reservas."
-      testimonials={testimonials}
-    />
     
     <FAQ
       title="Preguntas frecuentes"
@@ -160,13 +92,13 @@ const schema = {
         <p class="text-center text-gray-500 mb-10">Guías prácticas y comparativas para gestionar mejor tu negocio.</p>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
           {[
-            { href: '/guias/reducir-ausencias', tipo: 'Guía', titulo: 'Cómo reducir ausencias hasta un 70%', desc: '7 estrategias probadas para eliminar no-shows en tu peluquería.' },
-            { href: '/guias/digitalizar-agenda-barberia', tipo: 'Guía', titulo: 'Digitalizar la agenda de tu barbería', desc: 'Paso a paso: de la agenda en papel a reservas online 24/7.' },
-            { href: '/guias/cobrar-anticipo-peluqueria', tipo: 'Guía', titulo: 'Cobrar anticipo en peluquerías', desc: 'Cómo pedir anticipo sin perder clientes y reducir no-shows.' },
-            { href: '/vs/booksy', tipo: 'Comparativa', titulo: 'Booksy vs Agenda de Reservas', desc: 'Sin pago por empleado: cuota fija y soporte en español.' },
-            { href: '/vs/treatwell', tipo: 'Comparativa', titulo: 'Treatwell vs Agenda de Reservas', desc: 'Sin comisión por reserva: tus datos de cliente, siempre tuyos.' },
-            { href: '/vs/fresha', tipo: 'Comparativa', titulo: 'Fresha vs Agenda de Reservas', desc: '"Gratis" con comisión vs cuota fija: qué sale más a cuenta.' },
-            { href: '/vs/koibox', tipo: 'Comparativa', titulo: 'Koibox vs Agenda de Reservas', desc: 'Dos opciones del mercado español: funciones y precio.' },
+            { href: '/guias/reducir-ausencias/', tipo: 'Guía', titulo: 'Cómo reducir ausencias', desc: '7 estrategias probadas para eliminar no-shows en tu peluquería.' },
+            { href: '/guias/digitalizar-agenda-barberia/', tipo: 'Guía', titulo: 'Digitalizar la agenda de tu barbería', desc: 'Paso a paso: de la agenda en papel a reservas online 24/7.' },
+            { href: '/guias/cobrar-anticipo-peluqueria/', tipo: 'Guía', titulo: 'Cobrar anticipo en peluquerías', desc: 'Cómo pedir anticipo sin perder clientes y reducir no-shows.' },
+            { href: '/vs/booksy/', tipo: 'Comparativa', titulo: 'Booksy vs Agenda de Reservas', desc: 'Sin pago por empleado: cuota fija y soporte en español.' },
+            { href: '/vs/treatwell/', tipo: 'Comparativa', titulo: 'Treatwell vs Agenda de Reservas', desc: 'Cuota mensual y comisión publicada por clientes nuevos, comparadas.' },
+            { href: '/vs/fresha/', tipo: 'Comparativa', titulo: 'Fresha vs Agenda de Reservas', desc: 'Cuota por miembro del equipo frente a cuota por negocio.' },
+            { href: '/vs/koibox/', tipo: 'Comparativa', titulo: 'Koibox vs Agenda de Reservas', desc: 'Dos opciones del mercado español: funciones y precio.' },
           ].map(({ href, tipo, titulo, desc }) => (
             <a href={href} class="group block bg-white border border-gray-200 rounded-xl p-5 hover:border-blue-300 hover:shadow-md transition-all">
               <p class="text-xs text-blue-600 font-medium mb-1 uppercase tracking-wide">{tipo}</p>
@@ -180,7 +112,7 @@ const schema = {
 
     <CTA
       title="Empieza a gestionar tu peluquería como un profesional"
-      subtitle="Únete a 200+ peluquerías que ya ahorran tiempo y ganan más con Agenda de Reservas."
+      subtitle="Prueba Agenda de Reservas 15 días gratis, sin tarjeta."
     />
   </main>
   

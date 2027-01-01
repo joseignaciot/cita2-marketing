@@ -4,7 +4,6 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import HeroV2 from '../components/HeroV2.astro';
 import Features from '../components/Features.astro';
-import Testimonials from '../components/Testimonials.astro';
 import FAQ from '../components/FAQ.astro';
 import '../styles/apple-design.css';
 
@@ -12,7 +11,7 @@ import '../styles/apple-design.css';
 import content from '../content/sectors/veterinarias.json';
 import Icon from '../components/Icon.astro';
 import { Check, ClipboardList, Phone, NotebookPen, PawPrint, MessageCircle, Bell, Syringe, Globe, Smartphone, Dog } from '@lucide/astro';
-const { pageTitle, pageDescription, features, testimonials, faqs, heroTitle, heroSubtitle } = content;
+const { pageTitle, pageDescription, features, faqs, heroTitle, heroSubtitle } = content;
 const canonicalUrl = 'https://agendadereservas.com/veterinarias/';
 
 const schema = {
@@ -25,48 +24,18 @@ const schema = {
       operatingSystem: 'Web',
       offers: {
         '@type': 'Offer',
-        price: '29',
+        price: '%price:service_business.monthly%',
         priceCurrency: 'EUR',
-        priceValidUntil: '2027-12-31'
       },
       description: pageDescription
     },
     {
       '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: '¿Puedo tener una ficha por mascota, no solo por dueño?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí. En Agenda de Reservas puedes asociar múltiples mascotas a un mismo cliente. Cada mascota tiene su ficha propia con especie, raza, fecha de nacimiento y notas clínicas. Al reservar, el dueño selecciona para qué mascota es la cita.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Se pueden programar recordatorios de vacunas?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí. Puedes programar recordatorios automáticos con antelación configurable (1 mes, 2 semanas, 1 semana antes). El cliente recibe un email (o WhatsApp con el módulo adicional) recordándole que su mascota necesita la vacuna anual.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Funciona para clínicas con varios veterinarios?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí. Puedes añadir tantos veterinarios como necesites sin coste adicional. Cada uno tiene su propia agenda y el cliente puede elegir profesional al reservar.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Puedo diferenciar consulta general, urgencias y peluquería?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí. Cada servicio tiene su duración, precio y disponibilidad configurables de forma independiente. La peluquería puede tener horario diferente a la consulta médica, por ejemplo.'
-          }
-        }
-      ]
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer }
+      }))
     }
   ]
 };
@@ -78,6 +47,7 @@ const schema = {
 
   <main>
     <HeroV2
+      sector="veterinarias"
       title={heroTitle}
       subtitle={heroSubtitle}
       ctaText="Prueba gratis 15 días"
@@ -90,8 +60,8 @@ const schema = {
       <div class="container-apple">
         <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto text-center">
           {[
-            { stat: '−85%', label: 'ausencias con recordatorio automático de citas' },
-            { stat: '2.8', label: 'mascotas de media por cliente en España (INE 2024)' },
+            { stat: '24/7', label: 'reservas online, también fuera del horario de la clínica' },
+            { stat: '1', label: 'calendario para todo el equipo de la clínica' },
             { stat: '0€', label: 'coste adicional por añadir más veterinarios al equipo' }
           ].map(({ stat, label }) => (
             <div>
@@ -106,7 +76,7 @@ const schema = {
     <Features
       id="funcionalidades"
       title="Diseñado para la realidad de una clínica veterinaria"
-      subtitle="Fichas por mascota, recordatorios de vacunas, multi-veterinario. Todo lo que necesitas."
+      subtitle="Reservas online, recordatorios automáticos y varios veterinarios en un calendario."
       features={features}
     />
 
@@ -124,12 +94,12 @@ const schema = {
               <ul class="space-y-2">
                 <li><Icon icon={Phone} size={16} /> El teléfono suena mientras estás en consulta</li>
                 <li><Icon icon={NotebookPen} size={16} /> Agenda en papel o Excel difícil de compartir</li>
-                <li><Icon icon={PawPrint} size={16} /> Mezclas fichas de dueños con múltiples mascotas</li>
+                <li><Icon icon={PawPrint} size={16} /> Citas apuntadas en varios sitios a la vez</li>
               </ul>
               <ul class="space-y-2">
                 <li><Icon icon={MessageCircle} size={16} /> Los clientes te escriben al WhatsApp personal a cualquier hora</li>
                 <li><Icon icon={Bell} size={16} /> Olvidan la cita → pierdes ese tiempo de consulta</li>
-                <li><Icon icon={Syringe} size={16} /> No hay sistema de recordatorios de vacunas anuales</li>
+                <li><Icon icon={Syringe} size={16} /> Nadie tiene tiempo de recordar las citas una a una</li>
               </ul>
             </div>
           </div>
@@ -140,24 +110,18 @@ const schema = {
               <ul class="space-y-2">
                 <li><Icon icon={Globe} size={16} /> Los clientes reservan online 24/7 sin llamarte</li>
                 <li><Icon icon={Smartphone} size={16} /> Agenda digital accesible desde cualquier dispositivo</li>
-                <li><Icon icon={Dog} size={16} /> Ficha individual por mascota, histórico limpio</li>
+                <li><Icon icon={Dog} size={16} /> Historial de citas y notas en la ficha de cada cliente</li>
               </ul>
               <ul class="space-y-2">
                 <li><Icon icon={MessageCircle} size={16} /> WhatsApp Business separado de tu número personal (módulo opcional)</li>
-                <li><Icon icon={Bell} size={16} /> Recordatorio automático 24h antes — 0 olvidos</li>
-                <li><Icon icon={Syringe} size={16} /> Alerta automática de vacunas programada por mascota</li>
+                <li><Icon icon={Bell} size={16} /> Recordatorio automático antes de cada cita</li>
+                <li><Icon icon={Syringe} size={16} /> Cada servicio con su duración en el calendario</li>
               </ul>
             </div>
           </div>
         </div>
       </div>
     </section>
-
-    <Testimonials
-      title="Lo que dicen las clínicas veterinarias"
-      subtitle="Más de 60 clínicas veterinarias en España ya gestionan sus citas con Agenda de Reservas."
-      testimonials={testimonials}
-    />
 
     <FAQ
       title="Preguntas frecuentes para veterinarias"
@@ -172,7 +136,7 @@ const schema = {
           Más tiempo para tus pacientes.<br/>
           <span class="text-green-400">Menos tiempo al teléfono.</span>
         </h2>
-        <p class="text-gray-400 mb-8"><span data-price-key="service_business.monthly">29</span>€/mes · Sin límite de citas ni veterinarios · Prueba 15 días gratis</p>
+        <p class="text-gray-400 mb-8">%price:service_business.monthly%€/mes · Sin límite de citas ni veterinarios · Prueba 15 días gratis</p>
         <a href="https://app.agendadereservas.com" class="inline-block bg-white text-gray-900 font-bold px-10 py-4 rounded-2xl hover:bg-gray-100 transition-colors">
           Empezar prueba gratuita — sin tarjeta
         </a>

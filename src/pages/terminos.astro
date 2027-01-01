@@ -5,7 +5,7 @@ import Footer from '../components/Footer.astro';
 
 const title = "Términos y Condiciones";
 const description = "Términos y condiciones de uso del servicio Agenda de Reservas. Condiciones del contrato, pagos, cancelación y responsabilidades.";
-const lastUpdated = "28 de diciembre de 2026";
+const lastUpdated = "1 de enero de 2027";
 ---
 
 <Layout title={`${title} - Agenda de Reservas`} description={description} noindex={true}>
@@ -49,12 +49,12 @@ const lastUpdated = "28 de diciembre de 2026";
         <h2>5. Planes y precios</h2>
         <p>El servicio se ofrece bajo los siguientes planes base de suscripción, según el tipo de negocio:</p>
         <ul>
-          <li><strong>Plan Servicios:</strong> <span data-price-key="service_business.monthly">29</span> €/mes por negocio, sin comisiones por reserva.</li>
-          <li><strong>Plan Restaurante:</strong> <span data-price-key="restaurant.monthly">39</span> €/mes por negocio, sin comisiones por reserva.</li>
-          <li><strong>Plan Turismo:</strong> <span data-price-key="tourism_activities.monthly">29</span> €/mes por negocio, sin comisiones por reserva.</li>
+          <li><strong>Plan Servicios:</strong> %price:service_business.monthly% €/mes por negocio, sin comisiones por reserva.</li>
+          <li><strong>Plan Restaurante:</strong> %price:restaurant.monthly% €/mes por negocio, sin comisiones por reserva.</li>
+          <li><strong>Plan Turismo:</strong> %price:tourism_activities.monthly% €/mes por negocio, sin comisiones por reserva.</li>
         </ul>
         <p>Cada plan base puede ampliarse con módulos opcionales de pago, contratables de forma independiente y facturados junto con la suscripción base: WhatsApp Business, Asistente con IA, SMS, Cobros Online (pasarela de pago), Asistente de voz, Facturación, Facturación certificada y Bandeja de correo. El precio y las condiciones vigentes de cada módulo se muestran en la página de precios del servicio.</p>
-        <p>El módulo <strong>Asistente con IA</strong> (<span data-price-key="addon_ai_assistant.monthly">29</span> €/mes o <span data-price-key="addon_ai_assistant.yearly">290</span> €/año) comprende el chat con inteligencia artificial en la web del negocio y las respuestas automáticas por WhatsApp; estas últimas requieren, además, tener contratado el módulo WhatsApp Business. El módulo incluye 100 conversaciones al mes. A estos efectos, se computa como una conversación, en la web, cada sesión de chat en la que el cliente final escribe y, en WhatsApp, cada cliente final por día. Una vez alcanzado el límite mensual, las conversaciones ya iniciadas seguirán funcionando, el chat dejará de mostrarse a los nuevos visitantes de la web y los nuevos mensajes de WhatsApp se entregarán en la bandeja del equipo del negocio sin respuesta automática. El contador de conversaciones se reinicia el día 1 de cada mes.</p>
+        <p>El módulo <strong>Asistente con IA</strong> (%price:addon_ai_assistant.monthly% €/mes o %price:addon_ai_assistant.yearly% €/año) comprende el chat con inteligencia artificial en la web del negocio y las respuestas automáticas por WhatsApp; estas últimas requieren, además, tener contratado el módulo WhatsApp Business. El módulo incluye 100 conversaciones al mes. A estos efectos, se computa como una conversación, en la web, cada sesión de chat en la que el cliente final escribe y, en WhatsApp, cada cliente final por día. Una vez alcanzado el límite mensual, las conversaciones ya iniciadas seguirán funcionando, el chat dejará de mostrarse a los nuevos visitantes de la web y los nuevos mensajes de WhatsApp se entregarán en la bandeja del equipo del negocio sin respuesta automática. El contador de conversaciones se reinicia el día 1 de cada mes.</p>
         <p>Los precios publicados no incluyen IVA; a su importe se añaden los impuestos aplicables según la normativa vigente y los datos fiscales del usuario. La Empresa se reserva el derecho a modificar los precios, notificando al usuario con al menos 30 días de antelación. Las modificaciones no afectarán a suscripciones ya pagadas en el período en curso.</p>
 
         <h2>6. Facturación y pago</h2>
@@ -62,7 +62,7 @@ const lastUpdated = "28 de diciembre de 2026";
         <p>En caso de impago, el acceso al servicio podrá suspenderse tras 7 días naturales desde el vencimiento. Los datos del negocio se conservarán durante 30 días adicionales antes de su eliminación definitiva.</p>
 
         <h2>7. Período de prueba</h2>
-        <p>La Empresa podrá ofrecer períodos de prueba gratuitos. Al finalizar el período de prueba, el servicio se convertirá automáticamente en una suscripción de pago salvo que el usuario cancele antes de la finalización del mismo.</p>
+        <p>El alta incluye un período de prueba gratuito de 15 días que no requiere tarjeta. Al finalizar la prueba no se realiza ningún cobro ni se activa automáticamente una suscripción de pago: el acceso al servicio queda suspendido hasta que el usuario contrate un plan.</p>
 
         <h2>8. Cancelación</h2>
         <p>El usuario puede cancelar su suscripción en cualquier momento desde el panel de control de su cuenta. La cancelación tendrá efecto al final del período de facturación en curso. No se realizarán reembolsos por períodos no consumidos, salvo en los casos previstos por la normativa de consumidores aplicable.</p>
@@ -106,9 +106,9 @@ const lastUpdated = "28 de diciembre de 2026";
       </article>
 
       <div class="mt-12 pt-8 border-t border-gray-200 flex flex-wrap gap-4 text-sm text-gray-500">
-        <a href="/legal/privacidad" class="hover:text-blue-600">Política de Privacidad</a>
-        <a href="/legal/cookies" class="hover:text-blue-600">Política de Cookies</a>
-        <a href="/legal/aviso-legal" class="hover:text-blue-600">Aviso Legal</a>
+        <a href="/legal/privacidad/" class="hover:text-blue-600">Política de Privacidad</a>
+        <a href="/legal/cookies/" class="hover:text-blue-600">Política de Cookies</a>
+        <a href="/legal/aviso-legal/" class="hover:text-blue-600">Aviso Legal</a>
       </div>
 
     </div>

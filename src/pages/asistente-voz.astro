@@ -1,0 +1,36 @@
+---
+import FeaturePage from '../components/FeaturePage.astro';
+
+const page = {
+  slug: 'asistente-voz',
+  name: 'Asistente de voz',
+  title: 'Asistente de voz con IA para actividades turísticas',
+  description: 'Asistente de voz para negocios de turismo: consulta el catálogo y la disponibilidad, da precios y crea reservas. Módulo opcional con alta asistida.',
+  h1: 'Asistente de voz para actividades turísticas',
+  intro: 'Un asistente que atiende por voz, consulta tu catálogo y reserva sobre tu agenda. Disponible solo para negocios de turismo y actividades.',
+  priceKey: 'addon_voice_assistant' as const,
+  priceNote: 'Solo para turismo y actividades. La puesta en marcha necesita configuración previa: escríbenos antes de contratarlo.',
+  sections: [
+    { heading: 'Qué puede hacer', items: [
+      'Buscar en tu catálogo de actividades.',
+      'Consultar disponibilidad y dar precios.',
+      'Crear reservas.',
+      'Cada una de esas capacidades tiene su propio permiso: decides qué puede hacer.',
+    ] },
+    { heading: 'Cómo hablan con él tus clientes', text: 'Puede ofrecerse como botón de llamada desde el navegador en tu página de reservas, y conectarse a un agente de voz telefónico. El módulo no incluye un número de teléfono.' },
+    { heading: 'Puesta en marcha', text: 'No se activa con un solo clic: requiere crear y configurar el agente en el proveedor de voz (Retell) y enlazarlo con tu cuenta.' },
+  ],
+  faqs: [
+    { q: '¿Sirve para una peluquería o un restaurante?', a: 'No. Hoy el asistente de voz solo está disponible para negocios de turismo y actividades.' },
+    { q: '¿Incluye un número de teléfono?', a: 'No.' },
+  ],
+  related: [
+    { href: '/turismo/', label: 'software para turismo' },
+    { href: '/asistente-ia/', label: 'Asistente con IA por chat' },
+    { href: '/guias/gestionar-aforos-actividades/', label: 'guía de aforos para actividades' },
+    { href: '/contacto/', label: 'contacto' },
+  ],
+};
+---
+
+<FeaturePage {...page} />

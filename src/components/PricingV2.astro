@@ -1,56 +1,15 @@
 ---
+import { prices } from '../lib/pricing.js';
 // PricingV2 - Modular pricing section
-// Prices loaded from API at build time, with static fallback
+// Own prices come from src/content/pricing.json
 import Icon from './Icon.astro';
 import { Scissors, UtensilsCrossed, Mountain, MessageCircle, CreditCard, Smartphone, Lock, X, Infinity as InfinityIcon, Check, Phone, FileText, ShieldCheck, Inbox, Bot } from '@lucide/astro';
 
-const API_URL = 'https://api.agendadereservas.com';
-
-interface PlanPrice { monthly: number; yearly: number; }
-interface PricingConfig {
-  service_business:     PlanPrice;
-  restaurant:           PlanPrice;
-  tourism_activities:   PlanPrice;
-  addon_whatsapp:       PlanPrice;
-  addon_ai_assistant:   PlanPrice;
-  addon_sms:            PlanPrice;
-  addon_payments:       PlanPrice;
-  addon_voice_assistant:     PlanPrice;
-  addon_booking_engine:      PlanPrice;
-  addon_invoicing:           PlanPrice;
-  addon_invoicing_certified: PlanPrice;
-  addon_email_inbox:         PlanPrice;
-}
-
-const FALLBACK: PricingConfig = {
-  service_business:     { monthly: 29, yearly: 290 },
-  restaurant:           { monthly: 39, yearly: 390 },
-  tourism_activities:   { monthly: 29, yearly: 290 },
-  addon_whatsapp:       { monthly: 28, yearly: 280 },
-  addon_ai_assistant:   { monthly: 29, yearly: 290 },
-  addon_sms:            { monthly: 15, yearly: 150 },
-  addon_payments:       { monthly: 18, yearly: 180 },
-  addon_voice_assistant:     { monthly: 29, yearly: 290 },
-  addon_booking_engine:      { monthly: 0,  yearly: 0   },
-  addon_invoicing:           { monthly: 29, yearly: 290 },
-  addon_invoicing_certified: { monthly: 42, yearly: 420 },
-  addon_email_inbox:         { monthly: 29, yearly: 290 },
-};
-
-let pricing: PricingConfig = FALLBACK;
-try {
-  const res = await fetch(`${API_URL}/pricing`, { signal: AbortSignal.timeout(3000) });
-  if (res.ok) {
-    const data = await res.json();
-    if (data?.pricing) pricing = { ...FALLBACK, ...data.pricing };
-  }
-} catch {
-  // Build-time fetch failed — use fallback values
-}
+const pricing = prices;
 
 const colorMap: Record<string, { border: string; badge: string; price: string; btn: string }> = {
   blue:   { border: 'border-blue-200',   badge: 'bg-blue-100 text-blue-700',   price: 'text-blue-700',   btn: 'bg-blue-600 hover:bg-blue-700' },
-  orange: { border: 'border-orange-200', badge: 'bg-orange-100 text-orange-700', price: 'text-orange-700', btn: 'bg-orange-500 hover:bg-orange-600' },
+  orange: { border: 'border-orange-200', badge: 'bg-orange-100 text-orange-700', price: 'text-orange-700', btn: 'bg-orange-700 hover:bg-orange-800' },
   purple: { border: 'border-purple-200', badge: 'bg-purple-100 text-purple-700', price: 'text-purple-700', btn: 'bg-purple-600 hover:bg-purple-700' },
 };
 
@@ -150,7 +109,7 @@ const baseFeatures = [
   'Estadísticas y dashboard',
   'Traducción automática y Communication Hub incluidos',
   'Soporte en español',
-  'App móvil incluida',
+  'Web instalable en el móvil',
 ];
 ---
 
@@ -162,7 +121,7 @@ const baseFeatures = [
       <span class="feature-bubble mb-4 inline-block">Precio transparente</span>
       <h2 class="text-headline text-gray-900 mb-6">
         Elige tu plan base.<br />
-        <span class="text-gray-400">Añade solo lo que necesitas.</span>
+        <span class="text-gray-500">Añade solo lo que necesitas.</span>
       </h2>
       <p class="text-body text-lg">
         Sin comisiones por reserva, sin límites de clientes ni usuarios.
@@ -187,11 +146,11 @@ const baseFeatures = [
           <div class="mb-6">
             <div class="flex items-baseline gap-1">
               <span class={plan.priceClass}><span data-price-key={`${plan.key}.monthly`}>{plan.monthly}</span>€</span>
-              <span class="text-gray-400">/mes</span>
+              <span class="text-gray-500">/mes</span>
             </div>
             <p class="text-sm text-gray-500 mt-1">
               O <strong class="text-gray-700"><span data-price-key={`${plan.key}.yearly`}>{plan.yearly}</span>€/año</strong>
-              <span class="text-green-600 ml-1">(ahorras <span data-price-yearly-saving={plan.key}>{plan.saving}</span>€)</span>
+              <span class="text-green-700 ml-1">(ahorras <span data-price-yearly-saving={plan.key}>{plan.saving}</span>€)</span>
             </p>
           </div>
           <ul class="space-y-2 mb-8 flex-1">
@@ -213,7 +172,7 @@ const baseFeatures = [
     </div>
     <p class="text-sm text-gray-500 text-center max-w-3xl mx-auto -mt-8 mb-16">
       Las reservas online, la página pública de reservas y el widget para tu web están incluidos en todos los planes, sin coste adicional.
-      El chat con IA para tus clientes es un módulo opcional: Asistente con IA, +<span data-price-key="addon_ai_assistant.monthly">29</span>€/mes con 100 conversaciones al mes incluidas.
+      El chat con IA para tus clientes es un módulo opcional: Asistente con IA, +%price:addon_ai_assistant.monthly%€/mes con 100 conversaciones al mes incluidas.
       Precios sin IVA.
     </p>
 
@@ -257,15 +216,15 @@ const baseFeatures = [
       <div class="space-y-2 text-sm">
         <div class="flex justify-between text-gray-300">
           <span>Plan Servicios</span>
-          <span><span data-price-key="service_business.monthly">{pricing.service_business.monthly}</span>€/mes</span>
+          <span>%price:service_business.monthly%€/mes</span>
         </div>
         <div class="flex justify-between text-gray-300">
           <span>+ WhatsApp (bandeja de conversaciones)</span>
-          <span>+<span data-price-key="addon_whatsapp.monthly">{pricing.addon_whatsapp.monthly}</span>€/mes</span>
+          <span>+%price:addon_whatsapp.monthly%€/mes</span>
         </div>
         <div class="flex justify-between text-gray-300">
           <span>+ Cobros Online (Stripe y Redsys)</span>
-          <span>+<span data-price-key="addon_payments.monthly">{pricing.addon_payments.monthly}</span>€/mes</span>
+          <span>+%price:addon_payments.monthly%€/mes</span>
         </div>
         <div class="border-t border-gray-700 pt-2 mt-2 flex justify-between font-bold text-lg">
           <span>Total mensual</span>
@@ -273,7 +232,7 @@ const baseFeatures = [
             <span data-price-calc="service_business.monthly+addon_whatsapp.monthly+addon_payments.monthly">{pricing.service_business.monthly + pricing.addon_whatsapp.monthly + pricing.addon_payments.monthly}</span>€/mes
           </span>
         </div>
-        <p class="text-gray-500 text-xs pt-1">vs. más de 147€/mes en la competencia para 3 empleados</p>
+        <p class="text-gray-400 text-xs pt-1">Precios sin IVA. Las tarifas por mensaje de Meta van aparte.</p>
       </div>
     </div>
 

@@ -7,6 +7,25 @@ const pageTitle = 'Cómo digitalizar la agenda de tu barbería en 2026';
 const pageDescription = 'Guía paso a paso para gestionar las citas de tu barbería online: software, recordatorios WhatsApp, cobro de anticipo y cero llamadas perdidas.';
 const canonicalUrl = 'https://agendadereservas.com/guias/digitalizar-agenda-barberia/';
 
+const faqItems = [
+            {
+              q: '¿Puede usar el software un barbero autónomo sin empleados?',
+              a: 'Sí. El plan Servicios de %price:service_business.monthly%€/mes está diseñado exactamente para autónomos y pequeños negocios. Un único barbero gestiona toda su agenda y los recordatorios sin pagar más por empleados adicionales.'
+            },
+            {
+              q: '¿Funciona en el móvil sin instalar una app?',
+              a: 'Sí. Agenda de Reservas es una aplicación web que funciona desde cualquier navegador en el móvil: Chrome, Safari, Firefox. No hace falta descargar nada, ni el barbero para gestionar su agenda ni el cliente para hacer su reserva.'
+            },
+            {
+              q: '¿Qué pasa si un cliente llama en lugar de reservar online?',
+              a: 'Puedes introducir la reserva manualmente desde el panel en dos o tres toques. Todas las reservas, independientemente del canal, quedan en el mismo calendario. No hay doble agenda ni riesgo de solapamientos.'
+            },
+            {
+              q: '¿Cuánto tiempo tarda la configuración inicial?',
+              a: 'La configuración básica (servicios, horarios y barbero) se completa en menos de 30 minutos. Si necesitas ayuda, el equipo de soporte de Agenda de Reservas responde en menos de 24 horas y en español. La mayoría de barberías están operativas el mismo día que se registran.'
+            }
+          ];
+
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -34,78 +53,12 @@ const schema = {
       ]
     },
     {
-      '@type': 'HowTo',
-      name: 'Cómo digitalizar la agenda de tu barbería paso a paso',
-      description: 'Guía práctica para pasar de libreta o teléfono a un sistema de citas online con recordatorios automáticos y cobro de anticipo.',
-      totalTime: 'PT30M',
-      estimatedCost: {
-        '@type': 'MonetaryAmount',
-        currency: 'EUR',
-        value: '29'
-      },
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Elige qué servicios y barberos incluir en tu agenda online',
-          text: 'Define el catálogo de servicios (corte, barba, degradado, tratamientos) y asigna a cada barbero los servicios que ofrece con su duración y precio. Esto es la base de tu agenda digital.'
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'Activa los recordatorios automáticos para eliminar ausencias',
-          text: 'Configura al menos dos recordatorios: uno por email 24 horas antes y otro 2 horas antes (o por WhatsApp con el módulo activado). Las barberías que usan recordatorios automáticos reducen las ausencias entre un 60% y un 80%.'
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'Configura el cobro de anticipo para servicios largos',
-          text: 'Con el módulo de Cobros Online activado, configura el anticipo (10-20% del precio) para degradados, tratamientos de barba y servicios de más de 45 minutos. Reduce drásticamente los no-shows en las franjas de mayor demanda.'
-        },
-        {
-          '@type': 'HowToStep',
-          position: 4,
-          name: 'Conecta tu agenda con WhatsApp para que los clientes reserven sin llamar',
-          text: 'Integra WhatsApp Business API para que los clientes puedan ver disponibilidad y confirmar su cita directamente desde el chat, sin necesidad de llamar ni instalar una app. Las respuestas automáticas en el chat requieren, además del módulo WhatsApp, el módulo Asistente con IA.'
-        }
-      ]
-    },
-    {
       '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: '¿Puede usar el software un barbero autónomo sin empleados?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí. El plan Servicios de 29€/mes está pensado para autónomos y pequeños negocios. Un único barbero puede gestionar toda su agenda y recordatorios sin necesidad de añadir empleados ni pagar más.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Funciona en el móvil sin instalar una app?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí. Agenda de Reservas es una aplicación web que funciona desde cualquier navegador móvil, tanto para el barbero (gestión) como para el cliente (reserva). No hace falta descargar nada.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Qué pasa si un cliente llama en lugar de reservar online?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Puedes introducir la reserva manualmente desde el panel en segundos. La agenda digital y las reservas telefónicas conviven sin problema: todo queda registrado en el mismo sistema.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Cuánto tiempo tarda la configuración inicial?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'La configuración básica (servicios, horarios y primer barbero) se completa en menos de 30 minutos. Con la ayuda del equipo de soporte en español de Agenda de Reservas, la mayoría de barberías están operativas el mismo día.'
-          }
-        }
-      ]
+      mainEntity: faqItems.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a.replace(/<[^>]+>/g, '') }
+      }))
     }
   ]
 };
@@ -116,7 +69,7 @@ const schema = {
   description={pageDescription}
   canonicalUrl={canonicalUrl}
   schema={schema}
-  aiDescription="Guía paso a paso para que barberías y barberos autónomos en España digitalicen su agenda de citas: elección de servicios, recordatorios automáticos por WhatsApp, cobro de anticipo (módulo Cobros Online opcional) y configuración en menos de 30 minutos con Agenda de Reservas (29€/mes, sin comisiones)."
+  aiDescription="Guía paso a paso para que barberías y barberos autónomos en España digitalicen su agenda de citas: elección de servicios, recordatorios automáticos por WhatsApp, cobro de anticipo (módulo Cobros Online opcional) y configuración en menos de 30 minutos con Agenda de Reservas (%price:service_business.monthly%€/mes, sin comisiones)."
 >
   <Header />
 
@@ -130,7 +83,7 @@ const schema = {
           <ol class="flex flex-wrap items-center gap-1">
             <li><a href="/" class="hover:text-white transition-colors">Inicio</a></li>
             <li class="mx-1 text-gray-600">/</li>
-            <li><a href="/guias" class="hover:text-white transition-colors">Guías</a></li>
+            <li><a href="/guias/" class="hover:text-white transition-colors">Guías</a></li>
             <li class="mx-1 text-gray-600">/</li>
             <li class="text-gray-300">Digitalizar agenda de barbería</li>
           </ol>
@@ -180,18 +133,11 @@ const schema = {
           Gestionar citas por teléfono o libreta cuesta tiempo que podrías dedicar a cortar. Cada llamada perdida es un cliente que reserva en otra barbería —o que directamente no reserva. Un sistema de citas online trabaja por ti las 24 horas, incluso cuando tienes las tijeras en la mano.
         </p>
         <p class="text-gray-700 mb-6 leading-relaxed">
-          Los datos son claros: según estudios del sector de la belleza en Europa, entre el 15% y el 25% de las citas en barberías sin sistema de recordatorios acaban en ausencia (no-show). Con recordatorios automáticos, esa cifra cae por debajo del 5%. En una barbería que factura 3.000€ al mes, recuperar ese 15-20% de huecos vacíos equivale a entre 450€ y 600€ mensuales adicionales.
+          Cada ausencia es un hueco que no se cobra. Los recordatorios automáticos ayudan a evitar los olvidos y a recuperar huecos cuando el cliente avisa con tiempo.
         </p>
 
-        <div class="bg-blue-50 border-l-4 border-blue-600 rounded-r-xl p-5 mb-6">
-          <p class="text-blue-900 font-medium">
-            "Antes perdía entre 4 y 6 citas a la semana porque no podía coger el teléfono mientras estaba con un cliente. Ahora el 80% de mis reservas llegan solas por WhatsApp."
-          </p>
-          <p class="text-blue-700 text-sm mt-2">— Alejandro M., barbero autónomo, Sevilla (cliente de Agenda de Reservas)</p>
-        </div>
-
         <p class="text-gray-700 leading-relaxed">
-          La digitalización de la agenda no es una tendencia; es la forma en que trabajan ya la mayoría de barberías competitivas en España. El <a href="/peluquerias" class="text-blue-600 hover:underline font-medium">software para peluquerías y barberías</a> ha madurado lo suficiente para que la curva de aprendizaje sea mínima y el retorno, inmediato.
+          La digitalización de la agenda no es una tendencia; es la forma en que trabajan ya la mayoría de barberías competitivas en España. El <a href="/peluquerias/" class="text-blue-600 hover:underline font-medium">software para peluquerías y barberías</a> ha madurado lo suficiente para que la curva de aprendizaje sea mínima y el retorno, inmediato.
         </p>
       </section>
 
@@ -227,7 +173,7 @@ const schema = {
               <tr class="hover:bg-gray-50 transition-colors">
                 <td class="py-4 px-5 font-medium text-gray-900">Cobro de anticipo</td>
                 <td class="py-4 px-5 text-gray-600">Imposible de gestionar online</td>
-                <td class="py-4 px-5 text-blue-700 font-medium">Integrado en el flujo de reserva (módulo Cobros Online, +<span data-price-key="addon_payments.monthly">18</span>€/mes)</td>
+                <td class="py-4 px-5 text-blue-700 font-medium">Integrado en el flujo de reserva (módulo Cobros Online, +%price:addon_payments.monthly%€/mes)</td>
               </tr>
               <tr class="hover:bg-gray-50 transition-colors">
                 <td class="py-4 px-5 font-medium text-gray-900">Historial del cliente</td>
@@ -240,21 +186,13 @@ const schema = {
                 <td class="py-4 px-5 text-blue-700 font-medium">Servicios más populares, horas pico, ingresos</td>
               </tr>
               <tr class="hover:bg-gray-50 transition-colors">
-                <td class="py-4 px-5 font-medium text-gray-900">Tasa de no-shows *</td>
-                <td class="py-4 px-5 text-gray-600">15-25% (estimación sector)</td>
-                <td class="py-4 px-5 text-blue-700 font-medium">&lt; 5% con recordatorios activos</td>
-              </tr>
-              <tr class="hover:bg-gray-50 transition-colors">
                 <td class="py-4 px-5 font-medium text-gray-900">Coste mensual</td>
                 <td class="py-4 px-5 text-gray-600">0€ + tiempo perdido</td>
-                <td class="py-4 px-5 text-blue-700 font-medium">Desde <span data-price-key="service_business.monthly">29</span>€/mes, sin comisiones</td>
+                <td class="py-4 px-5 text-blue-700 font-medium">Desde %price:service_business.monthly%€/mes, sin comisiones</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p class="text-xs text-gray-500 mt-3">
-          * Estimación basada en datos del sector de belleza en Europa. Los resultados individuales varían según tipo de clientela y configuración del negocio.
-        </p>
       </section>
 
       <!-- Checklist -->
@@ -317,7 +255,7 @@ const schema = {
             ))}
           </ul>
           <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-900">
-            <strong>Consejo:</strong> Si tienes varios barberos con especialidades distintas, configura un perfil por barbero. El cliente elegira quien le atiende y el sistema mostrara solo los huecos disponibles de esa persona.
+            <strong>Consejo:</strong> Si tienes varios barberos con especialidades distintas, configura un perfil por barbero. El cliente elegirá quién le atiende y el sistema mostrará solo los huecos disponibles de esa persona.
           </div>
         </div>
 
@@ -330,19 +268,19 @@ const schema = {
             </h2>
           </div>
           <p class="text-gray-700 mb-4 leading-relaxed">
-            Los recordatorios son la funcionalidad con mayor impacto económico inmediato. Un mensaje automático por WhatsApp 24 horas antes de la cita reduce los no-shows entre un 60% y un 80%, según datos del sector. Combina dos momentos de envío: 24 horas antes y 2 horas antes.
+            Los recordatorios son la funcionalidad con mayor impacto económico inmediato. Un mensaje automático por WhatsApp 24 horas antes de la cita ayuda a evitar las ausencias por olvido. En Agenda de Reservas eliges una antelación para el recordatorio, de 1 a 72 horas.
           </p>
           <p class="text-gray-700 mb-4 leading-relaxed">
-            El canal importa: WhatsApp tiene una tasa de apertura superior al 90% frente al 20-25% del email. Si el cliente tiene activo el <a href="/guias/reducir-ausencias" class="text-blue-600 hover:underline">sistema de recordatorios que describimos en nuestra guía completa para reducir ausencias en tu negocio</a>, el efecto se multiplica porque el cliente puede confirmar o cancelar con un solo mensaje, dando tiempo a rellenar el hueco.
+            El canal importa: Los mensajes de WhatsApp suelen leerse antes que el email. Si el cliente tiene activo el <a href="/guias/reducir-ausencias/" class="text-blue-600 hover:underline">sistema de recordatorios que describimos en nuestra guía completa para reducir ausencias en tu negocio</a>, el cliente puede abrir desde el mensaje el enlace de su reserva y cancelar a tiempo para que rellenes el hueco.
           </p>
           <div class="grid sm:grid-cols-2 gap-4 mt-4">
             <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
               <h3 class="font-semibold text-gray-900 mb-2">Recordatorio 24 h antes</h3>
-              <p class="text-sm text-gray-600">Permite al cliente confirmar o cancelar con antelación suficiente para que puedas ofrecer el hueco a otro.</p>
+              <p class="text-sm text-gray-600">Da al cliente margen para cancelar desde el enlace de su reserva y a ti para ofrecer el hueco a otro.</p>
             </div>
             <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
-              <h3 class="font-semibold text-gray-900 mb-2">Recordatorio 2 h antes</h3>
-              <p class="text-sm text-gray-600">Captura los olvidos del dia. Un recordatorio a primera hora de la tarde tiene tasa de lectura muy alta en dispositivos moviles.</p>
+              <h3 class="font-semibold text-gray-900 mb-2">Recordatorio el mismo día</h3>
+              <p class="text-sm text-gray-600">Si tu problema son los olvidos de última hora, elige una antelación corta, de pocas horas.</p>
             </div>
           </div>
         </div>
@@ -356,16 +294,16 @@ const schema = {
             </h2>
           </div>
           <p class="text-gray-700 mb-4 leading-relaxed">
-            Para servicios de más de 45 minutos —degradados, tratamientos, coloraciones— el anticipo es la herramienta mas efectiva contra los no-shows. Un cliente que ha pagado 5€ o 10€ por adelantado tiene un compromiso real con su cita. Esta funcionalidad se activa con el módulo opcional de Cobros Online (+<span data-price-key="addon_payments.monthly">18</span>€/mes), que conecta Stripe o Redsys a tu cuenta.
+            Para servicios de más de 45 minutos —degradados, tratamientos, coloraciones— el anticipo es la herramienta más efectiva contra los no-shows. Un cliente que ha pagado 5€ o 10€ por adelantado tiene un compromiso real con su cita. Esta funcionalidad se activa con el módulo opcional de Cobros Online (+%price:addon_payments.monthly%€/mes), que conecta Stripe o Redsys a tu cuenta.
           </p>
           <p class="text-gray-700 mb-4 leading-relaxed">
-            La clave esta en la comunicacion: presentalo como una "reserva garantizada" en lugar de un "deposito". El cliente entiende que esta asegurando su hueco, especialmente en las horas de mayor demanda (tardes de jueves y viernes, sábados por la mañana).
+            La clave está en la comunicación: preséntalo como una "reserva garantizada" en lugar de un "depósito". El cliente entiende que está asegurando su hueco, especialmente en las horas de mayor demanda (tardes de jueves y viernes, sábados por la mañana).
           </p>
           <div class="bg-blue-50 border border-blue-200 rounded-xl p-5 text-sm">
-            <h3 class="font-semibold text-blue-900 mb-2">Como configurarlo en Agenda de Reservas</h3>
+            <h3 class="font-semibold text-blue-900 mb-2">Cómo configurarlo en Agenda de Reservas</h3>
             <ol class="space-y-2 text-blue-800 list-decimal ml-4">
               <li>Ve a Servicios y selecciona el servicio que quieres proteger con anticipo.</li>
-              <li>Activa la opcion "Cobrar anticipo al reservar".</li>
+              <li>Activa la opción "Cobrar anticipo al reservar".</li>
               <li>Fija el importe: recomendamos entre el 20% y el 30% del precio del servicio.</li>
               <li>El cliente abona el anticipo al confirmar la reserva online con tarjeta.</li>
             </ol>
@@ -381,20 +319,20 @@ const schema = {
             </h2>
           </div>
           <p class="text-gray-700 mb-4 leading-relaxed">
-            WhatsApp es el canal de comunicacion dominante en España: el 85% de los adultos lo usa a diario (Statista, 2025). Conectar tu agenda a WhatsApp Business API permite que los clientes consulten disponibilidad y reserven sin salir del chat, sin instalar nada y sin que tu tengas que contestar manualmente (requiere también el módulo Asistente con IA).
+            WhatsApp es el canal de comunicación dominante en España: la mayoría de tus clientes ya lo usa a diario. Conectar tu agenda a WhatsApp Business API permite que los clientes consulten disponibilidad y reserven sin salir del chat, sin instalar nada y sin que tú tengas que contestar manualmente (requiere también el módulo Asistente con IA).
           </p>
           <p class="text-gray-700 mb-4 leading-relaxed">
-            El flujo es sencillo: el cliente escribe a tu numero de WhatsApp, el sistema le muestra los servicios disponibles, elige fecha y hora, y recibe la confirmacion automatica. Tu ves la nueva reserva en el panel en tiempo real.
+            El flujo es sencillo: el cliente escribe a tu número de WhatsApp, el sistema le muestra los servicios disponibles, elige fecha y hora, y recibe la confirmación automática. Tú ves la nueva reserva en el panel en tiempo real.
           </p>
           <div class="bg-gray-50 rounded-xl border border-gray-200 p-5">
-            <h3 class="font-semibold text-gray-900 mb-3">¿Que necesitas para activar WhatsApp Business API?</h3>
+            <h3 class="font-semibold text-gray-900 mb-3">¿Qué necesitas para activar WhatsApp Business API?</h3>
             <ul class="space-y-2 text-gray-700 text-sm">
               {[
-                'Un numero de telefono dedicado a tu barberia (puede ser el mismo que ya usas)',
+                'Un número de teléfono dedicado a tu barbería (puede ser el mismo que ya usas)',
                 'Verificar tu cuenta de empresa en Meta Business Manager',
-                'Activar el módulo de WhatsApp Business API en Agenda de Reservas (+<span data-price-key="addon_whatsapp.monthly">28</span>€/mes)',
-                'Configurar los mensajes automaticos de confirmacion y recordatorio',
-                'Para que el sistema responda y reserve de forma automática en el chat, activar también el módulo Asistente con IA (+<span data-price-key="addon_ai_assistant.monthly">29</span>€/mes, 100 conversaciones al mes incluidas)'
+                'Activar el módulo de WhatsApp Business API en Agenda de Reservas (+%price:addon_whatsapp.monthly%€/mes)',
+                'Configurar los mensajes automáticos de confirmación y recordatorio',
+                'Para que el sistema responda y reserve de forma automática en el chat, activa también el módulo Asistente con IA (+%price:addon_ai_assistant.monthly%€/mes, 100 conversaciones al mes incluidas)'
               ].map(item => (
                 <li class="flex items-start gap-2">
                   <svg class="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
@@ -409,24 +347,24 @@ const schema = {
       <!-- Seccion precio -->
       <section class="mb-16">
         <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
-          ¿Cuanto cuesta digitalizar la agenda de una barberia?
+          ¿Cuánto cuesta digitalizar la agenda de una barbería?
         </h2>
         <p class="text-gray-700 mb-6 leading-relaxed">
-          El coste depende de las funcionalidades que necesites. Para la mayoria de barberías, el plan base es suficiente. Aqui tienes el desglose real, sin letra pequeña.
+          El coste depende de las funcionalidades que necesites. Para la mayoría de barberías, el plan base es suficiente. Aquí tienes el desglose real, sin letra pequeña.
         </p>
 
         <div class="grid sm:grid-cols-3 gap-4 mb-6">
           <div class="bg-white border-2 border-blue-600 rounded-2xl p-6 shadow-sm">
             <p class="text-sm font-medium text-blue-600 mb-1">Plan Servicios</p>
-            <p class="text-3xl font-bold text-gray-900 mb-1"><span data-price-key="service_business.monthly">29</span>€<span class="text-base font-normal text-gray-500">/mes</span></p>
-            <p class="text-xs text-gray-500 mb-4">Precio unico, sin comisiones</p>
+            <p class="text-3xl font-bold text-gray-900 mb-1">%price:service_business.monthly%€<span class="text-base font-normal text-gray-500">/mes</span></p>
+            <p class="text-xs text-gray-500 mb-4">Precio único, sin comisiones</p>
             <ul class="space-y-2 text-sm text-gray-700">
               {[
                 'Agenda online 24/7',
-                'Multiples barberos',
+                'Múltiples barberos',
                 'Recordatorios por email',
                 'Historial de clientes',
-                'Estadisticas basicas',
+                'Estadísticas básicas',
                 'Soporte en español'
               ].map(f => (
                 <li class="flex items-center gap-2">
@@ -439,17 +377,17 @@ const schema = {
 
           <div class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
             <p class="text-sm font-medium text-gray-600 mb-1">Módulo WhatsApp Business</p>
-            <p class="text-3xl font-bold text-gray-900 mb-1">+<span data-price-key="addon_whatsapp.monthly">28</span>€<span class="text-base font-normal text-gray-500">/mes</span></p>
+            <p class="text-3xl font-bold text-gray-900 mb-1">+%price:addon_whatsapp.monthly%€<span class="text-base font-normal text-gray-500">/mes</span></p>
             <p class="text-xs text-gray-500 mb-4">Opcional, se añade al plan base</p>
             <ul class="space-y-2 text-sm text-gray-700">
               {[
                 'Reservas desde WhatsApp (con el módulo Asistente con IA)',
                 'Recordatorios por WhatsApp',
-                'Confirmaciones automaticas',
+                'Confirmaciones automáticas',
                 'API oficial de Meta'
               ].map(f => (
                 <li class="flex items-center gap-2">
-                  <svg class="w-4 h-4 text-green-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                  <svg class="w-4 h-4 text-green-700 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
                   {f}
                 </li>
               ))}
@@ -461,36 +399,36 @@ const schema = {
               <p class="text-sm font-medium text-gray-600 mb-1">Plan base + WhatsApp</p>
               <p class="text-3xl font-bold text-gray-900 mb-1"><span data-price-calc="service_business.monthly+addon_whatsapp.monthly">57</span>€<span class="text-base font-normal text-gray-500">/mes</span></p>
               <p class="text-xs text-gray-500 mb-4">Plan con WhatsApp</p>
-              <p class="text-sm text-gray-600">Sin comisiones por reserva. Sin limite de citas ni de barberos. Sin permanencia.</p>
+              <p class="text-sm text-gray-600">Sin comisiones por reserva. Sin límite de citas ni de barberos. Sin permanencia.</p>
             </div>
-            <p class="text-xs text-gray-500 mt-4">Para un equipo de 3, Booksy cuesta 50,99€/mes + IVA (34,99€ y 8€ por cada barbero extra). El plan base de <span data-price-key="service_business.monthly">29</span>€, sin WhatsApp, ahorra unos 264€ al año; con WhatsApp cuesta unos 72€ más al año que Booksy. Sin contar comisiones de Boost ni tarifas de pago. Ver <a href="/vs/booksy" class="text-blue-600 hover:underline">comparativa Booksy vs Agenda de Reservas para barberías</a>.</p>
+            <p class="text-xs text-gray-500 mt-4">Según su página de precios (consultada el 1 de enero de 2027), para un equipo de 3 Booksy cuesta 50,99€/mes + IVA (34,99€ y 8€ por cada barbero extra). El plan base de %price:service_business.monthly%€, sin WhatsApp, ahorra unos 264€ al año; con WhatsApp cuesta unos 72€ más al año que Booksy. Sin contar comisiones de Boost ni tarifas de pago. Ver <a href="/vs/booksy/" class="text-blue-600 hover:underline">comparativa Booksy vs Agenda de Reservas para barberías</a>.</p>
           </div>
         </div>
 
         <p class="text-gray-700">
-          Consulta todos los detalles y la comparativa de funcionalidades en nuestra pagina de <a href="/precios" class="text-blue-600 hover:underline font-medium">planes desde <span data-price-key="service_business.monthly">29</span>€/mes sin comisiones</a>.
+          Consulta todos los detalles y la comparativa de funcionalidades en nuestra página de <a href="/precios/" class="text-blue-600 hover:underline font-medium">planes desde %price:service_business.monthly%€/mes sin comisiones</a>.
         </p>
       </section>
 
       <!-- Sección facilidad de cambio -->
       <section class="mb-16">
         <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
-          ¿Es dificil el cambio desde una libreta o Google Calendar?
+          ¿Es difícil el cambio desde una libreta o Google Calendar?
         </h2>
         <p class="text-gray-700 mb-4 leading-relaxed">
-          No. La configuracion basica —servicios, horarios y primer barbero— se completa en menos de 30 minutos. No hace falta saber de informatica ni contratar a nadie: el asistente de configuracion guia el proceso paso a paso.
+          No. La configuración básica —servicios, horarios y primer barbero— se completa en menos de 30 minutos. No hace falta saber de informática ni contratar a nadie: el asistente de configuración guía el proceso paso a paso.
         </p>
         <p class="text-gray-700 mb-6 leading-relaxed">
-          Si llevas años con una libreta o con Google Calendar, el cambio tiene una sola curva: la de convencer a los clientes habituales de reservar online. El 90% lo adopta en las primeras 2-3 semanas cuando descubren que es mas rapido que llamar. Para los que prefieren llamar, siempre puedes introducir la reserva manualmente desde el panel en segundos.
+          Si llevas años con una libreta o con Google Calendar, el cambio tiene una sola curva: la de convencer a los clientes habituales de reservar online. La mayoría se adapta en pocas semanas cuando descubren que es más rápido que llamar. Para los que prefieren llamar, siempre puedes introducir la reserva manualmente desde el panel en segundos.
         </p>
 
         <div class="grid sm:grid-cols-3 gap-4">
           <div class="text-center bg-white border border-gray-200 rounded-xl p-5">
             <p class="text-3xl font-bold text-blue-600 mb-1">&lt; 30 min</p>
-            <p class="text-sm text-gray-600">Configuracion inicial completa</p>
+            <p class="text-sm text-gray-600">Configuración inicial completa</p>
           </div>
           <div class="text-center bg-white border border-gray-200 rounded-xl p-5">
-            <p class="text-3xl font-bold text-blue-600 mb-1">15 dias</p>
+            <p class="text-3xl font-bold text-blue-600 mb-1">15 días</p>
             <p class="text-sm text-gray-600">Prueba gratuita sin tarjeta</p>
           </div>
           <div class="text-center bg-white border border-gray-200 rounded-xl p-5">
@@ -507,24 +445,7 @@ const schema = {
         </h2>
 
         <div class="space-y-4">
-          {[
-            {
-              q: '¿Puede usar el software un barbero autonomo sin empleados?',
-              a: 'Si. El plan Servicios de <span data-price-key="service_business.monthly">29</span>€/mes esta diseñado exactamente para autonomos y pequeños negocios. Un unico barbero gestiona toda su agenda y los recordatorios sin pagar mas por empleados adicionales.'
-            },
-            {
-              q: '¿Funciona en el movil sin instalar una app?',
-              a: 'Si. Agenda de Reservas es una aplicacion web que funciona desde cualquier navegador en el movil: Chrome, Safari, Firefox. No hace falta descargar nada, ni el barbero para gestionar su agenda ni el cliente para hacer su reserva.'
-            },
-            {
-              q: '¿Que pasa si un cliente llama en lugar de reservar online?',
-              a: 'Puedes introducir la reserva manualmente desde el panel en dos o tres toques. Todas las reservas, independientemente del canal, quedan en el mismo calendario. No hay doble agenda ni riesgo de solapamientos.'
-            },
-            {
-              q: '¿Cuanto tiempo tarda la configuracion inicial?',
-              a: 'La configuracion basica (servicios, horarios y barbero) se completa en menos de 30 minutos. Si necesitas ayuda, el equipo de soporte de Agenda de Reservas responde en menos de 2 horas en horario laboral y en español. La mayoria de barberías estan operativas el mismo dia que se registran.'
-            }
-          ].map((faq, i) => (
+          {faqItems.map((faq, i) => (
             <details class="group bg-white border border-gray-200 rounded-xl overflow-hidden">
               <summary class="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer font-semibold text-gray-900 list-none hover:bg-gray-50 transition-colors">
                 <span>{faq.q}</span>
@@ -542,25 +463,25 @@ const schema = {
         <h2 class="text-2xl md:text-3xl font-bold mb-4">
           Tu barbería, con agenda digital desde hoy
         </h2>
-        <p class="text-blue-100 mb-8 max-w-xl mx-auto leading-relaxed">
-          15 dias de prueba gratuita. Sin tarjeta de credito. Configuracion en menos de 30 minutos con soporte en español incluido.
+        <p class="text-white mb-8 max-w-xl mx-auto leading-relaxed">
+          15 días de prueba gratuita. Sin tarjeta de crédito. Configuración en menos de 30 minutos con soporte en español incluido.
         </p>
         <div class="flex flex-wrap justify-center gap-4">
           <a
             href="https://app.agendadereservas.com"
             class="inline-block bg-white text-blue-700 font-semibold px-8 py-4 rounded-xl hover:bg-blue-50 transition-colors shadow-sm"
           >
-            Empieza gratis — 15 dias sin tarjeta
+            Empieza gratis — 15 días sin tarjeta
           </a>
           <a
-            href="/precios"
+            href="/precios/"
             class="inline-block bg-white/10 text-white font-medium px-8 py-4 rounded-xl border border-white/30 hover:bg-white/20 transition-colors"
           >
             Ver planes y precios
           </a>
         </div>
         <p class="text-blue-200 text-sm mt-6">
-          Desde <span data-price-key="service_business.monthly">29</span>€/mes · Sin comisiones · Soporte en español · RGPD europeo
+          Desde %price:service_business.monthly%€/mes · Sin comisiones · Soporte en español · RGPD europeo
         </p>
       </section>
 

@@ -4,7 +4,6 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import HeroV2 from '../components/HeroV2.astro';
 import Features from '../components/Features.astro';
-import Testimonials from '../components/Testimonials.astro';
 import FAQ from '../components/FAQ.astro';
 import DashboardMockup from '../components/DashboardMockup.astro';
 import '../styles/apple-design.css';
@@ -13,7 +12,7 @@ import '../styles/apple-design.css';
 import content from '../content/sectors/clinicas-psicologia.json';
 import Icon from '../components/Icon.astro';
 import { Check, X, Frown, Smile } from '@lucide/astro';
-const { pageTitle, pageDescription, features, testimonials, faqs, heroTitle, heroSubtitle } = content;
+const { pageTitle, pageDescription, features, faqs, heroTitle, heroSubtitle } = content;
 
 const canonicalUrl = 'https://agendadereservas.com/clinicas-psicologia/';
 
@@ -27,9 +26,8 @@ const schema = {
       operatingSystem: 'Web',
       offers: {
         '@type': 'Offer',
-        price: '29',
+        price: '%price:service_business.monthly%',
         priceCurrency: 'EUR',
-        priceValidUntil: '2027-12-31',
         description: 'Precio plano mensual, citas ilimitadas, sin comisiones'
       },
       description: pageDescription,
@@ -44,48 +42,11 @@ const schema = {
     },
     {
       '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: '¿Es seguro para los datos de mis pacientes?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí. Agenda de Reservas cumple con el RGPD europeo. Los datos de tus pacientes se almacenan en servidores europeos, con cifrado en tránsito y reposo. Puedes firmar un acuerdo de encargado del tratamiento (DPA) con nosotros.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Puedo gestionar terapia online y presencial?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí. Puedes configurar servicios diferenciados para sesiones presenciales, online (videollamada) o mixtas. Cada tipo puede tener precio y duración distintos.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Los recordatorios de WhatsApp respetan la confidencialidad?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí. Los recordatorios nunca incluyen el motivo de la consulta ni información clínica. Solo confirman fecha, hora y nombre del profesional. El contenido es personalizable.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Puedo cobrar la sesión al reservar?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí, con el módulo de Cobros online (desde 18€/mes). Puedes activar el pago anticipado completo o un depósito para reducir cancelaciones de último minuto. El paciente paga con tarjeta al reservar a través de Stripe o Redsys.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Funciona para un solo psicólogo o para una clínica con varios terapeutas?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Para ambos. Un psicólogo autónomo con una cuota plana mensual gestiona su agenda completa. Una clínica puede añadir todos los terapeutas sin coste adicional por usuario.'
-          }
-        }
-      ]
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer }
+      }))
     }
   ]
 };
@@ -96,6 +57,7 @@ const schema = {
 
   <main>
     <HeroV2
+      sector="clinicas"
       title={heroTitle}
       subtitle={heroSubtitle}
       ctaText="Prueba gratis 15 días"
@@ -122,16 +84,16 @@ const schema = {
         <div class="text-center max-w-3xl mx-auto mb-12">
           <span class="feature-bubble mb-4 inline-block">El problema que conoces bien</span>
           <h2 class="text-headline text-gray-900 mb-4">
-            Cada sesión perdida son <span class="text-red-600">60-120€ que no vuelven</span>
+            Cada sesión perdida son <span class="text-red-700">60-120€ que no vuelven</span>
           </h2>
           <p class="text-body">
-            El 18% de las citas psicológicas tienen ausencia o cancelación tardía. Con una agenda de 30 sesiones mensuales, eso son 5-6 sesiones perdidas. Hasta 720€ al mes en ingresos no realizados.
+            Una ausencia o una cancelación tardía deja un hueco que casi nunca se puede volver a ocupar. Los recordatorios automáticos ayudan a evitar los olvidos.
           </p>
         </div>
 
         <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
           {[
-            { stat: '−70%', label: 'ausencias con recordatorio automático 48h+2h antes' },
+            { stat: '1-72 h', label: 'de antelación, a tu elección, para el recordatorio automático' },
             { stat: '0€', label: 'comisión por reserva, para siempre' },
             { stat: '2 min', label: 'setup inicial con preset "Psicología" preconfigurado' }
           ].map(({ stat, label }) => (
@@ -182,18 +144,18 @@ const schema = {
 
           <div class="bg-green-50 rounded-2xl p-8 border-2 border-green-200">
             <h3 class="font-bold text-gray-900 mb-4 flex items-center gap-2">
-              <Icon icon={Smile} size={24} class="text-green-600" /> Con Agenda de Reservas
+              <Icon icon={Smile} size={24} class="text-green-700" /> Con Agenda de Reservas
             </h3>
             <ul class="space-y-3 text-sm text-green-800">
               {[
-                'Recordatorio automático 48h y 2h antes por email (o WhatsApp con el módulo adicional)',
+                'Recordatorio automático antes de cada sesión por email (o WhatsApp con el módulo adicional)',
                 'Página de reservas propia con tu marca, 24/7',
                 'Cero tiempo en gestión: todo automatizado',
                 'Política de cancelación con depósito configurable',
                 'Número personal protegido, horarios respetados'
               ].map(item => (
                 <li class="flex items-start gap-2">
-                  <span class="text-green-600 mt-0.5"><Icon icon={Check} size={16} /></span>
+                  <span class="text-green-700 mt-0.5"><Icon icon={Check} size={16} /></span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -202,12 +164,6 @@ const schema = {
         </div>
       </div>
     </section>
-
-    <Testimonials
-      title="Lo que dicen los psicólogos"
-      subtitle="Más de 80 profesionales de la salud mental usan Agenda de Reservas en España."
-      testimonials={testimonials}
-    />
 
     <FAQ
       title="Preguntas frecuentes para psicólogos"
@@ -221,7 +177,7 @@ const schema = {
           Céntrate en tus pacientes.<br/>
           <span class="text-green-400">Nosotros gestionamos tu agenda.</span>
         </h2>
-        <p class="text-gray-400 mb-8"><span data-price-key="service_business.monthly">29</span>€/mes · Sin comisiones · Sin permanencia · Soporte en español</p>
+        <p class="text-gray-400 mb-8">%price:service_business.monthly%€/mes · Sin comisiones · Sin permanencia · Soporte en español</p>
         <a href="https://app.agendadereservas.com" class="inline-block bg-white text-gray-900 font-bold px-10 py-4 rounded-2xl hover:bg-gray-100 transition-colors">
           Prueba gratis 15 días — sin tarjeta
         </a>

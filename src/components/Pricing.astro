@@ -69,7 +69,7 @@ const {
         }`}>
           {plan.popular && (
             <div class="absolute -top-4 left-1/2 -translate-x-1/2">
-              <span class="bg-warning text-white text-sm font-semibold px-4 py-1 rounded-full">
+              <span class="bg-amber-700 text-white text-sm font-semibold px-4 py-1 rounded-full">
                 Más popular
               </span>
             </div>
@@ -79,7 +79,7 @@ const {
             <h3 class={`text-xl font-bold ${plan.popular ? 'text-white' : 'text-gray-900'}`}>
               {plan.name}
             </h3>
-            <p class={`mt-2 text-sm ${plan.popular ? 'text-primary-100' : 'text-gray-500'}`}>
+            <p class={`mt-2 text-sm ${plan.popular ? 'text-white' : 'text-gray-500'}`}>
               {plan.description}
             </p>
           </div>
@@ -88,7 +88,7 @@ const {
             <span class={`text-4xl font-bold ${plan.popular ? 'text-white' : 'text-gray-900'}`}>
               <span data-price-key={plan.priceKey}>{plan.priceValue}</span>€
             </span>
-            <span class={`text-sm ${plan.popular ? 'text-primary-100' : 'text-gray-500'}`}>
+            <span class={`text-sm ${plan.popular ? 'text-white' : 'text-gray-500'}`}>
               {plan.period}
             </span>
           </div>
@@ -96,7 +96,7 @@ const {
           <ul class="space-y-3 mb-8">
             {plan.features.map((feature) => (
               <li class="flex items-start gap-3">
-                <svg class={`w-5 h-5 mt-0.5 ${plan.popular ? 'text-primary-200' : 'text-success'}`} fill="currentColor" viewBox="0 0 20 20">
+                <svg class={`w-5 h-5 mt-0.5 ${plan.popular ? 'text-white' : 'text-success'}`} fill="currentColor" viewBox="0 0 20 20">
                   <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
                 </svg>
                 <span class={plan.popular ? 'text-primary-50' : 'text-gray-600'} set:html={feature} />
@@ -121,12 +121,6 @@ const {
     <!-- Trust badges -->
     <div class="mt-12 text-center">
       <div class="flex flex-wrap items-center justify-center gap-6 text-sm text-gray-700">
-        <div class="flex items-center gap-2">
-          <svg class="w-5 h-5 text-success" fill="currentColor" viewBox="0 0 20 20">
-            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-          </svg>
-          <span>30 días garantía</span>
-        </div>
         <div class="flex items-center gap-2">
           <svg class="w-5 h-5 text-success" fill="currentColor" viewBox="0 0 20 20">
             <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />

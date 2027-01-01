@@ -8,7 +8,7 @@ const posts = defineCollection({
     description: z.string(),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
-    author: z.string().default('Agenda de Reservas Team'),
+    author: z.string().default('Equipo de Agenda de Reservas'),
     category: z.string().default('general'),
     tags: z.array(z.string()).default([]),
     featured: z.boolean().default(false),

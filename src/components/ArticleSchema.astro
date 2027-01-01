@@ -1,0 +1,21 @@
+---
+// Article JSON-LD. Every value must match what the page shows.
+interface Props {
+  data: { title: string; slug: string; pubDate: string; updatedDate?: string; author: string };
+}
+
+const { data } = Astro.props;
+const url = `https://agendadereservas.com/blog/${data.slug}/`;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: data.title,
+  datePublished: data.pubDate,
+  dateModified: data.updatedDate || data.pubDate,
+  author: { '@type': 'Organization', name: data.author },
+  publisher: { '@id': 'https://agendadereservas.com/#organization' },
+  mainEntityOfPage: url,
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

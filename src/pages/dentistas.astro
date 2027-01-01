@@ -4,14 +4,13 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Hero from '../components/Hero.astro';
 import Features from '../components/Features.astro';
-import Testimonials from '../components/Testimonials.astro';
 import Pricing from '../components/Pricing.astro';
 import FAQ from '../components/FAQ.astro';
 import CTA from '../components/CTA.astro';
 
 import content from '../content/sectors/dentistas.json';
 
-const { pageTitle, pageDescription, aiDescription, heroTitle, heroSubtitle, features, testimonials, faqs } = content;
+const { pageTitle, pageDescription, aiDescription, heroTitle, heroSubtitle, features, faqs } = content;
 
 const canonicalUrl = 'https://agendadereservas.com/dentistas/';
 
@@ -25,9 +24,8 @@ const schema = {
       operatingSystem: 'Web',
       offers: {
         '@type': 'Offer',
-        price: '29',
+        price: '%price:service_business.monthly%',
         priceCurrency: 'EUR',
-        priceValidUntil: '2027-12-31'
       },
     },
     {
@@ -50,22 +48,15 @@ const schema = {
     <Hero 
       title={heroTitle}
       subtitle={heroSubtitle}
-      primaryCta="Prueba gratis 15 días"
-      primaryCtaHref="https://app.agendadereservas.com"
-      secondaryCta="Ver funcionalidades"
-      secondaryCtaHref="#producto"
+      ctaText="Prueba gratis 15 días"
+      ctaHref="https://app.agendadereservas.com"
+      secondaryCta={{ text: 'Ver funcionalidades', href: '#producto' }}
     />
 
     <Features 
       title="¿Qué conseguirás con Agenda de Reservas?"
       subtitle="Funcionalidades específicas para clínicas dentales."
       features={features}
-    />
-
-    <Testimonials 
-      title="Lo que dicen los dentistas"
-      subtitle="Más de 120 clínicas dentales ya usan Agenda de Reservas."
-      testimonials={testimonials}
     />
 
     <Pricing />
@@ -78,7 +69,7 @@ const schema = {
 
     <CTA 
       title="Digitaliza tu clínica dental hoy"
-      subtitle="Únete a 120+ clínicas que ya ahorran tiempo y ofrecen mejor servicio con Agenda de Reservas."
+      subtitle="Prueba Agenda de Reservas 15 días gratis, sin tarjeta."
     />
   </main>
   

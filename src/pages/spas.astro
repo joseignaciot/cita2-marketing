@@ -4,14 +4,13 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Hero from '../components/Hero.astro';
 import Features from '../components/Features.astro';
-import Testimonials from '../components/Testimonials.astro';
 import Pricing from '../components/Pricing.astro';
 import FAQ from '../components/FAQ.astro';
 import CTA from '../components/CTA.astro';
 
 import content from '../content/sectors/spas.json';
 
-const { pageTitle, pageDescription, aiDescription, heroTitle, heroSubtitle, features, testimonials, faqs } = content;
+const { pageTitle, pageDescription, aiDescription, heroTitle, heroSubtitle, features, faqs } = content;
 
 const canonicalUrl = 'https://agendadereservas.com/spas/';
 
@@ -25,9 +24,8 @@ const schema = {
       operatingSystem: 'Web',
       offers: {
         '@type': 'Offer',
-        price: '29',
+        price: '%price:service_business.monthly%',
         priceCurrency: 'EUR',
-        priceValidUntil: '2027-12-31'
       },
     },
     {
@@ -49,22 +47,15 @@ const schema = {
     <Hero 
       title={heroTitle}
       subtitle={heroSubtitle}
-      primaryCta="Prueba gratis 15 días"
-      primaryCtaHref="https://app.agendadereservas.com"
-      secondaryCta="Ver funcionalidades"
-      secondaryCtaHref="#producto"
+      ctaText="Prueba gratis 15 días"
+      ctaHref="https://app.agendadereservas.com"
+      secondaryCta={{ text: 'Ver funcionalidades', href: '#producto' }}
     />
 
     <Features 
       title="¿Qué conseguirás con Agenda de Reservas?"
       subtitle="Funcionalidades específicas para spas y balnearios."
       features={features}
-    />
-
-    <Testimonials 
-      title="Lo que dicen los spas"
-      subtitle="Más de 60 spas y balnearios confían en Agenda de Reservas."
-      testimonials={testimonials}
     />
 
     <Pricing />
@@ -75,9 +66,13 @@ const schema = {
       items={faqs}
     />
 
+    <p class="container-apple max-w-3xl mx-auto text-center text-gray-700 py-10">
+      ¿Comparando opciones? Lee la guía sobre qué pedir a un <a href="/guias/software-cabinas-estetica/" class="text-blue-700 underline">programa para centros de estética y spas</a>: cabinas, citas online, recordatorios y precios.
+    </p>
+
     <CTA 
       title="Mejora la experiencia en tu spa"
-      subtitle="Únete a 60+ spas que ya gestionan mejor sus reservas con Agenda de Reservas."
+      subtitle="Prueba Agenda de Reservas 15 días gratis, sin tarjeta."
     />
   </main>
   

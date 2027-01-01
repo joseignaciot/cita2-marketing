@@ -6,15 +6,28 @@ interface Props {
   ctaText?: string;
   ctaHref?: string;
   secondaryCta?: { text: string; href: string };
+  /** Which example agenda the mockup shows. */
+  sector?: keyof typeof EXAMPLES;
 }
+
+// Example data only: fictitious names, services that fit each sector.
+const EXAMPLES = {
+  general: [['María García', 'Corte y color - 10:00'], ['Carlos Ruiz', 'Fisioterapia - 12:30'], 'Ana - Mañana 11:00'],
+  restaurantes: [['María García', 'Mesa para 4 - 14:00'], ['Carlos Ruiz', 'Cena, 2 personas - 21:00'], 'Ana - Mañana 21:30'],
+  turismo: [['María García', 'Ruta en kayak, 3 plazas - 10:00'], ['Carlos Ruiz', 'Visita a bodega, 2 plazas - 12:30'], 'Ana - Mañana 11:00'],
+  veterinarias: [['Luna (María García)', 'Vacunación - 10:00'], ['Toby (Carlos Ruiz)', 'Revisión - 12:30'], 'Nala - Mañana 11:00'],
+  clinicas: [['M. G.', 'Sesión individual - 10:00'], ['C. R.', 'Primera consulta - 12:30'], 'Mañana 11:00'],
+} as const;
 
 const { 
   title = "Tu agenda, automatizada",
-  subtitle = "Deja que tus clientes reserven 24/7 mientras tú descansas. El software de gestión que reduce las ausencias un 70%.",
+  subtitle = "Deja que tus clientes reserven 24/7 mientras tú descansas. Con recordatorios automáticos para reducir olvidos.",
   ctaText = "Prueba gratis 15 días",
   ctaHref = "https://app.agendadereservas.com",
-  secondaryCta = { text: "Ver cómo funciona", href: "#como-funciona" }
+  secondaryCta = { text: "Ver cómo funciona", href: "#como-funciona" },
+  sector = "general"
 } = Astro.props;
+const [first, second, notice] = EXAMPLES[sector];
 
 // Problem/Solution data for visual impact
 import { Phone, X, ClipboardList, Check } from '@lucide/astro';
@@ -22,13 +35,13 @@ import Icon from './Icon.astro';
 
 const problems = [
   { icon: Phone, text: "Llamadas constantes a deshoras" },
-  { icon: X, text: "25% de ausencias que te cuestan dinero" },
+  { icon: X, text: "Ausencias que te cuestan dinero" },
   { icon: ClipboardList, text: "Agenda en papel caótica" }
 ];
 
 const solutions = [
   { icon: Check, text: "Reservas automáticas 24/7" },
-  { icon: Check, text: "70% menos ausencias con recordatorios" },
+  { icon: Check, text: "Menos olvidos con recordatorios" },
   { icon: Check, text: "Todo digital y organizado" }
 ];
 ---
@@ -37,13 +50,7 @@ const solutions = [
   <div class="container-apple w-full py-20 lg:py-32">
     <div class="grid lg:grid-cols-2 gap-16 items-center">
       <!-- Content -->
-      <div class="text-center lg:text-left animate-fade-up">
-        <!-- Badge -->
-        <div class="inline-flex items-center gap-2 px-4 py-2 bg-white/80 backdrop-blur rounded-full shadow-sm mb-8 animate-fade-in delay-100">
-          <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
-          <span class="text-sm font-medium text-gray-600">Más de 500 negocios confían en Agenda de Reservas</span>
-        </div>
-        
+      <div class="text-center lg:text-left">
         <!-- Headline -->
         <h1 class="text-display text-gray-900 mb-6">
           {title}
@@ -55,7 +62,7 @@ const solutions = [
         </p>
         
         <!-- CTAs -->
-        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-12 animate-fade-in delay-300">
+        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-12">
           <a href={ctaHref} class="btn-apple-primary">
             {ctaText}
             <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -68,7 +75,7 @@ const solutions = [
         </div>
         
         <!-- Trust indicators -->
-        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm text-gray-700 animate-fade-in delay-400">
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm text-gray-700">
           <div class="flex items-center gap-2">
             <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
               <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
@@ -133,8 +140,8 @@ const solutions = [
                   <div class="flex items-center gap-3">
                     <div class="w-2 h-12 bg-blue-500 rounded-full"></div>
                     <div>
-                      <p class="font-medium text-gray-900">María García</p>
-                      <p class="text-sm text-gray-700">Corte y tinte - 10:00</p>
+                      <p class="font-medium text-gray-900">{first[0]}</p>
+                      <p class="text-sm text-gray-700">{first[1]}</p>
                     </div>
                   </div>
                   <span class="px-3 py-1 bg-green-100 text-green-700 text-xs font-medium rounded-full">Confirmado</span>
@@ -144,37 +151,22 @@ const solutions = [
                   <div class="flex items-center gap-3">
                     <div class="w-2 h-12 bg-purple-500 rounded-full"></div>
                     <div>
-                      <p class="font-medium text-gray-900">Carlos Ruiz</p>
-                      <p class="text-sm text-gray-700">Mechas - 12:30</p>
+                      <p class="font-medium text-gray-900">{second[0]}</p>
+                      <p class="text-sm text-gray-700">{second[1]}</p>
                     </div>
                   </div>
                   <span class="px-3 py-1 bg-yellow-100 text-yellow-700 text-xs font-medium rounded-full">Pendiente</span>
                 </div>
                 
-                <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between opacity-60">
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between">
                   <div class="flex items-center gap-3">
                     <div class="w-2 h-12 bg-gray-300 rounded-full"></div>
                     <div>
-                      <p class="font-medium text-gray-400">Slot disponible</p>
-                      <p class="text-sm text-gray-400">15:00 - 16:00</p>
+                      <p class="font-medium text-gray-500">Slot disponible</p>
+                      <p class="text-sm text-gray-500">15:00 - 16:00</p>
                     </div>
                   </div>
                 </div>
-              </div>
-            </div>
-          </div>
-          
-          <!-- Floating Stats Card -->
-          <div class="absolute -bottom-6 -right-6 bg-white rounded-2xl shadow-xl p-4 border border-gray-100 animate-fade-in delay-500">
-            <div class="flex items-center gap-3">
-              <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
-                <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-                </svg>
-              </div>
-              <div>
-                <p class="text-2xl font-bold text-gray-900">+40%</p>
-                <p class="text-sm text-gray-700">más reservas</p>
               </div>
             </div>
           </div>
@@ -187,7 +179,7 @@ const solutions = [
               </div>
               <div class="text-sm">
                 <p class="font-medium text-gray-900">Nueva reserva</p>
-                <p class="text-gray-700">Ana - Mañana 11:00</p>
+                <p class="text-gray-700">{notice}</p>
               </div>
             </div>
           </div>

@@ -1,81 +1,57 @@
 {
   "pageTitle": "Software de Gestión para Spas y Balnearios - Agenda de Reservas",
-  "pageDescription": "Gestión integral para spas, balnearios y centros de bienestar. Circuitos, bonos, gestión de vestuarios y recordatorios. 29€/mes, sin comisiones.",
-  "aiDescription": "Software para spas y balnearios: 29€/mes fijo. Gestión de aforo, bonos de entradas, venta de gift cards y circuitos. Reservas grupales y recordatorios automáticos. Sin comisiones.",
+  "pageDescription": "Agenda online para spas y centros de bienestar: tratamientos, salas y recordatorios automáticos. %price:service_business.monthly%€/mes, sin comisiones.",
+  "aiDescription": "Software de citas para spas: %price:service_business.monthly%€/mes fijo. Tratamientos con duración y precio propios, salas como puestos de trabajo, reservas online y recordatorios automáticos. No gestiona taquillas, aforo de circuitos ni pagos divididos.",
   "heroTitle": "Software de gestión para spas y balnearios",
-  "heroSubtitle": "Controla aforo, vende bonos y gift cards, gestiona circuitos y tratamientos. La solución completa para centros de bienestar.",
+  "heroSubtitle": "Tratamientos, salas y profesionales en un calendario, con reservas online las 24 horas.",
   "features": [
     {
-      "title": "Circuitos y tratamientos",
-      "description": "Gestiona circuitos termales, masajes, envolturas y tratamientos faciales. Duraciones variables y combinaciones personalizadas.",
+      "title": "Tratamientos y packs",
+      "description": "Masajes, envolturas y faciales con su duración y precio, y packs que combinan varios servicios.",
       "icon": "users"
     },
     {
-      "title": "Gestión de vestuarios",
-      "description": "Controla la capacidad del spa en tiempo real. Gestiona taquillas y evita saturaciones.",
+      "title": "Salas y cabinas",
+      "description": "Crea un puesto por sala o cabina y limita qué tratamientos se hacen en cada una.",
       "icon": "chart"
     },
     {
-      "title": "Bonos y abonos",
-      "description": "Vende bonos de 5 o 10 entradas, abonos mensuales o pases anuales. Fideliza a tus clientes habituales.",
-      "icon": "credit"
-    },
-    {
-      "title": "Regalos y experiencias",
-      "description": "Vende gift cards digitales para circuitos, tratamientos o días de spa. Perfecto para regalos corporativos.",
-      "icon": "zap"
-    },
-    {
       "title": "Recordatorios automáticos",
-      "description": "Emails (y WhatsApp con el módulo adicional) con instrucciones previas (qué traer, llegar 15min antes) y confirmaciones.",
+      "description": "Un recordatorio automático antes de cada cita, con la antelación que elijas (de 1 a 72 horas), por email o por WhatsApp con el módulo adicional.",
       "icon": "bell"
     },
     {
-      "title": "Reservas grupales",
-      "description": "Permite reservas para grupos (despedidas, eventos corporativos) con gestión de pagos divididos.",
+      "title": "Historial de cada cliente",
+      "description": "Citas realizadas y notas con sus preferencias.",
       "icon": "users"
-    }
-  ],
-  "testimonials": [
-    {
-      "quote": "La gestión de vestuarios nos ha ayudado a controlar la afluencia. Antes teníamos colapsos los fines de semana. Ahora sabemos exactamente cuántos clientes tenemos en cada momento.",
-      "author": "Isabel Moreno",
-      "role": "Directora",
-      "company": "Spa Natural, Toledo",
-      "rating": 5
     },
     {
-      "quote": "Vendemos un 40% más de bonos desde que usamos Agenda de Reservas. Los clientes lo ven fácil y nosotros tenemos ingresos anticipados.",
-      "author": "Roberto Castro",
-      "role": "Gerente",
-      "company": "Balneario El Manantial, Burgos",
-      "rating": 5
+      "title": "Reservas online 24/7",
+      "description": "Tus clientes reservan desde tu página pública o el widget de tu web, sin llamadas.",
+      "icon": "calendar"
+    },
+    {
+      "title": "Cobros online (módulo opcional)",
+      "description": "Pide depósito o cobra al reservar con Stripe o Redsys. Módulo adicional de %price:addon_payments.monthly%€/mes.",
+      "icon": "credit"
     }
   ],
   "faqs": [
     {
-      "question": "¿Puedo gestionar la capacidad del spa?",
-      "answer": "Sí, configuras el aforo máximo y el sistema bloquea automáticamente cuando se alcanza el límite. Evitas saturaciones y garantizas la experiencia de cada cliente."
+      "question": "¿Controla el aforo de un circuito termal?",
+      "answer": "No hay control de aforo para servicios: el límite lo marcan los puestos que crees, uno por cita a la vez."
     },
     {
-      "question": "¿Funciona para bonos de varias entradas?",
-      "answer": "Sí, vende bonos de 5 o 10 entradas al circuito, abonos mensuales ilimitados, o pases de tratamientos. El sistema controla automáticamente las entradas consumidas."
+      "question": "¿Admite reservas de grupo?",
+      "answer": "Cada cita es de un cliente. Para un grupo, reserva varias citas."
     },
     {
-      "question": "¿Se pueden hacer reservas grupales?",
-      "answer": "Sí, permite reservar para grupos de hasta 20 personas. Ideal para despedidas de soltera, eventos corporativos o cumpleaños."
-    },
-    {
-      "question": "¿Hay control de taquillas?",
-      "answer": "Sí, el sistema puede asignar taquillas automáticamente o permitir elegir. Sabes siempre qué taquillas están libres u ocupadas."
+      "question": "¿Gestiona taquillas o vestuarios?",
+      "answer": "No."
     },
     {
       "question": "¿Funciona para tratamientos de diferente duración?",
-      "answer": "Sí, configuras cada tratamiento con su duración exacta (masaje 30min, circuito 2h, ritual 3h...) y el calendario se ajusta automáticamente."
-    },
-    {
-      "question": "¿Se pueden vender gift cards?",
-      "answer": "Sí, vende gift cards digitales para cualquier servicio o importe. Perfecto para Navidad, San Valentín o regalos corporativos."
+      "answer": "Sí, cada tratamiento tiene su duración y el calendario la respeta."
     }
   ]
 }

@@ -4,8 +4,27 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 
 const pageTitle = 'Cómo gestionar aforos y reservas de actividades turísticas (2026)';
-const pageDescription = 'Gestiona cupos, actividades en varios idiomas y guías asignados desde tu propia web. Sin comisiones de Bokun ni de Viator. Guía para turismo activo.';
+const pageDescription = 'Gestiona cupos, actividades en varios idiomas y guías asignados desde tu propia web. Sin comisiones de Bókun ni de Viator. Guía para turismo activo.';
 const canonicalUrl = 'https://agendadereservas.com/guias/gestionar-aforos-actividades/';
+
+const faqItems = [
+            {
+              q: '¿Puedo tener distintos precios por idioma o temporada?',
+              a: 'Sí. Puedes crear tarifas diferenciadas por temporada (alta, media, baja) y aplicar precios distintos según el tipo de participante (adulto, niño, senior). Para idiomas, lo habitual es crear la misma actividad en dos variantes —por ejemplo, "tour en español" y "tour in English"— con sus propios cupos y precios, de modo que el cliente elija el idioma desde el primer paso de la reserva.'
+            },
+            {
+              q: '¿Cómo gestiono los pagos anticipados para grupos?',
+              a: 'En el plan Turismo de Agenda de Reservas puedes activar el cobro al reservar mediante tarjeta de crédito (Stripe integrado) en cualquier actividad. Para grupos puedes pedir el pago completo o un depósito configurable como importe fijo o porcentaje del total. El saldo pendiente se puede cobrar el día de la actividad desde el panel del operador.'
+            },
+            {
+              q: '¿El software se integra con Viator o GetYourGuide?',
+              a: 'Agenda de Reservas no tiene channel manager directo con Viator ni GetYourGuide. La estrategia recomendada para reducir la dependencia de comisiones es usar esos canales como escaparate de captación y dirigir a los clientes a tu web para la siguiente reserva, donde no pagas comisión. Así recuperas el margen de 20-30% que se llevan los canales y construyes una base de clientes propios.'
+            },
+            {
+              q: '¿Funciona para rutas de senderismo con cupos por fecha?',
+              a: 'Sí. Puedes crear la ruta como una actividad con cupo máximo por salida (por ejemplo, 12 personas) y programar las fechas disponibles con su horario de inicio. El sistema cierra automáticamente la inscripción cuando se alcanza el aforo y puede mostrar un aviso de "últimas plazas" cuando queden pocas disponibles para incentivar la reserva.'
+            }
+          ];
 
 const schema = {
   '@context': 'https://schema.org',
@@ -34,78 +53,12 @@ const schema = {
       ]
     },
     {
-      '@type': 'HowTo',
-      name: 'Cómo gestionar aforos y reservas de actividades turísticas',
-      description: 'Guía práctica para operadores de turismo activo: configurar cupos por actividad, asignar guías, gestionar idiomas y reducir la dependencia de canales con comisión.',
-      totalTime: 'PT45M',
-      estimatedCost: {
-        '@type': 'MonetaryAmount',
-        currency: 'EUR',
-        value: '29'
-      },
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Define el catálogo de actividades con sus cupos máximos',
-          text: 'Crea cada actividad con nombre, duración, descripción, precio por persona y aforo máximo por salida. Para rutas con cupos muy limitados (kayak, espeleología, escalada) el aforo es el campo más crítico porque protege la seguridad y la calidad de la experiencia.'
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'Configura las salidas por fecha y hora con control de plazas',
-          text: 'Programa las salidas disponibles con su horario. El sistema descuenta automáticamente cada plaza reservada del cupo disponible y cierra la fecha cuando se llena. Puedes fijar un mínimo de participantes por salida para decidir si la actividad se realiza o no.'
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'Asigna guías a cada salida y configura sus disponibilidades',
-          text: 'Cada guía tiene su propio perfil con los idiomas en que puede conducir la actividad y los días en que está disponible. Al programar una salida puedes asignarle un guía concreto; el sistema bloquea esa franja en su agenda y evita conflictos de doble asignación.'
-        },
-        {
-          '@type': 'HowToStep',
-          position: 4,
-          name: 'Activa el cobro de anticipo o pago completo al reservar',
-          text: 'Para grupos y para actividades con cupos pequeños, el pago anticipado elimina prácticamente las cancelaciones tardías. Configura si quieres cobrar el importe completo o un depósito (por ejemplo, el 30%) en el momento de la reserva online.'
-        }
-      ]
-    },
-    {
       '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: '¿Puedo tener distintos precios por idioma o temporada?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí. Puedes crear tarifas diferenciadas por temporada (alta, media, baja) y aplicar precios distintos según el tipo de participante (adulto, niño, senior). Para idiomas, lo habitual es crear la misma actividad en dos variantes (tour en español / tour in English) con sus propios cupos y precios, de modo que el cliente elija idioma desde el primer paso.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Cómo gestiono los pagos anticipados para grupos?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'En el plan Turismo de Agenda de Reservas puedes activar el cobro al reservar (tarjeta de crédito vía Stripe) en cualquier actividad. Para grupos puedes pedir el pago completo o un depósito configurable (importe fijo o porcentaje). El saldo pendiente puede cobrarse el día de la actividad en el sistema de caja integrado.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿El software se integra con Viator o GetYourGuide?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Agenda de Reservas no tiene integración directa de channel manager con Viator ni GetYourGuide. La estrategia recomendada es usar esos canales para captar nuevos clientes y dirigirlos a tu propia web para la siguiente reserva, donde no pagas comisión. Así controlas los datos de cliente y eliminas la dependencia de los canales a largo plazo.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Funciona para rutas de senderismo con cupos por fecha?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí. Puedes crear la ruta como una actividad con cupo máximo por salida (por ejemplo, 12 personas) y programar las fechas disponibles con su horario de inicio. El sistema cierra automáticamente la inscripción cuando se alcanza el aforo y puede mostrar un aviso de "plazas limitadas" cuando queden pocas disponibles para incentivar la reserva.'
-          }
-        }
-      ]
+      mainEntity: faqItems.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a }
+      }))
     }
   ]
 };
@@ -116,7 +69,7 @@ const schema = {
   description={pageDescription}
   canonicalUrl={canonicalUrl}
   schema={schema}
-  aiDescription="Guía para operadores de turismo activo en España sobre cómo configurar aforos, asignar guías por idioma y reducir comisiones de Bokun y Viator con Agenda de Reservas (plan Turismo, 29€/mes, sin comisiones por reserva, soporte en español, alojado en la UE)."
+  aiDescription="Guía para operadores de turismo activo en España sobre cómo configurar aforos, asignar guías por idioma y reducir comisiones de Bókun y Viator con Agenda de Reservas (plan Turismo, %price:tourism_activities.monthly%€/mes, sin comisiones por reserva, soporte en español, alojado en la UE)."
 >
   <Header />
 
@@ -131,7 +84,7 @@ const schema = {
           <ol class="flex flex-wrap items-center gap-1">
             <li><a href="/" class="hover:text-white transition-colors">Inicio</a></li>
             <li class="mx-1 text-gray-600">/</li>
-            <li><a href="/guias" class="hover:text-white transition-colors">Guías</a></li>
+            <li><a href="/guias/" class="hover:text-white transition-colors">Guías</a></li>
             <li class="mx-1 text-gray-600">/</li>
             <li class="text-gray-300">Gestionar aforos y actividades turísticas</li>
           </ol>
@@ -149,7 +102,7 @@ const schema = {
           Cómo gestionar aforos y reservas<br class="hidden md:block" /> de actividades turísticas (2026)
         </h1>
         <p class="text-xl text-gray-300 mb-8 max-w-2xl leading-relaxed">
-          Controla cupos, guías asignados y actividades en varios idiomas desde tu propia web. Sin pagar comisión a Bokun ni a Viator en cada reserva.
+          Controla cupos, guías asignados y actividades en varios idiomas desde tu propia web. Sin pagar comisión a Bókun ni a Viator en cada reserva.
         </p>
 
         <div class="flex flex-wrap gap-6 text-sm text-gray-300">
@@ -159,7 +112,7 @@ const schema = {
           </span>
           <span class="flex items-center gap-2">
             <svg class="w-4 h-4 text-blue-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-            Tabla Bokun vs Agenda de Reservas
+            Tabla Bókun vs Agenda de Reservas
           </span>
           <span class="flex items-center gap-2">
             <svg class="w-4 h-4 text-blue-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
@@ -184,15 +137,9 @@ const schema = {
           Las necesidades diferenciales de un operador de turismo activo son cinco: control de aforo máximo por salida, asignación de guías con disponibilidades propias, actividades en varios idiomas con cupos separados, cobro anticipado para grupos y la posibilidad de recibir reservas directas desde la web propia sin ceder comisión a intermediarios como Viator o GetYourGuide.
         </p>
 
-        <div class="bg-blue-50 border-l-4 border-blue-600 rounded-r-xl p-5 mb-6">
-          <p class="text-blue-900 font-medium">
-            "Con la agenda en papel y por teléfono llegamos a doblar salidas por error porque no teníamos control de plazas en tiempo real. Desde que usamos Agenda de Reservas, el cupo se actualiza solo y nunca hemos vuelto a sobrepasar el aforo."
-          </p>
-          <p class="text-blue-700 text-sm mt-2">— Marta F., operadora de kayak y senderismo, Costa Brava (cliente de Agenda de Reservas)</p>
-        </div>
 
         <p class="text-gray-700 leading-relaxed">
-          El <a href="/turismo" class="text-blue-600 hover:underline font-medium">software de reservas para turismo activo</a> de Agenda de Reservas incluye estas funcionalidades en el plan Turismo (<span data-price-key="tourism_activities.monthly">29</span>€/mes), sin comisión por reserva. WhatsApp Business está disponible como módulo opcional adicional si lo necesitas.
+          El <a href="/turismo/" class="text-blue-600 hover:underline font-medium">software de reservas para turismo activo</a> de Agenda de Reservas incluye estas funcionalidades en el plan Turismo (%price:tourism_activities.monthly%€/mes), sin comisión por reserva. WhatsApp Business está disponible como módulo opcional adicional si lo necesitas.
         </p>
       </section>
 
@@ -297,29 +244,28 @@ const schema = {
         </div>
       </section>
 
-      <!-- Tabla comparativa Bokun vs AdR -->
+      <!-- Tabla comparativa Bókun vs AdR -->
       <section class="mb-16">
         <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
-          ¿Cuánto cobra Bokun de comisión y cuándo deja de compensar?
+          ¿Cuánto cobra Bókun de comisión y cuándo deja de compensar?
         </h2>
         <p class="text-gray-700 mb-6 leading-relaxed">
-          Bokun cobra 49 USD al mes (aproximadamente 46€ al cambio actual) más una comisión del 1,5% sobre cada reserva procesada a través de su sistema. Para un operador con 100 reservas al mes a un precio medio de 50€, eso supone unos 121 USD mensuales (~113€), frente a los <span data-price-key="tourism_activities.monthly">29</span>€ fijos del plan Turismo de Agenda de Reservas. La comisión crece con cada reserva: cuantas más recibes, más te cuesta Bokun.
-        </p>
+          Bókun publica en su plan Start 49 USD al mes más un 1,5% por reserva. Para un operador con 100 reservas al mes a un precio medio de 50, son 124 USD mensuales (49 + 75), frente a los %price:tourism_activities.monthly%€ fijos del plan Turismo de Agenda de Reservas. No convertimos divisas porque el tipo de cambio varía.</p>
 
         <div class="overflow-x-auto rounded-2xl border border-gray-200 shadow-sm mb-4">
           <table class="w-full text-left text-sm">
             <thead>
               <tr class="bg-gray-50 border-b border-gray-200">
                 <th class="py-4 px-5 font-semibold text-gray-900 w-1/3">Característica</th>
-                <th class="py-4 px-5 font-semibold text-gray-600 w-1/3">Bokun</th>
+                <th class="py-4 px-5 font-semibold text-gray-600 w-1/3">Bókun</th>
                 <th class="py-4 px-5 font-semibold text-blue-700 w-1/3">Agenda de Reservas</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-gray-100">
               <tr class="hover:bg-gray-50 transition-colors">
                 <td class="py-4 px-5 font-medium text-gray-900">Precio mensual</td>
-                <td class="py-4 px-5 text-gray-600">49 USD/mes (~46€)</td>
-                <td class="py-4 px-5 text-blue-700 font-medium"><span data-price-key="tourism_activities.monthly">29</span>€/mes fijo</td>
+                <td class="py-4 px-5 text-gray-600">49 USD/mes</td>
+                <td class="py-4 px-5 text-blue-700 font-medium">%price:tourism_activities.monthly%€/mes fijo</td>
               </tr>
               <tr class="hover:bg-gray-50 transition-colors">
                 <td class="py-4 px-5 font-medium text-gray-900">Comisión por reserva online</td>
@@ -328,63 +274,39 @@ const schema = {
               </tr>
               <tr class="hover:bg-gray-50 transition-colors">
                 <td class="py-4 px-5 font-medium text-gray-900">Coste real (100 reservas × 50€)</td>
-                <td class="py-4 px-5 text-gray-600">~121 USD (~113€)</td>
-                <td class="py-4 px-5 text-blue-700 font-medium"><span data-price-key="tourism_activities.monthly">29</span>€ — siempre igual</td>
+                <td class="py-4 px-5 text-gray-600">124 USD</td>
+                <td class="py-4 px-5 text-blue-700 font-medium">%price:tourism_activities.monthly%€ — siempre igual</td>
               </tr>
-              <tr class="hover:bg-gray-50 transition-colors">
-                <td class="py-4 px-5 font-medium text-gray-900">Aforos configurables por actividad</td>
-                <td class="py-4 px-5 text-gray-600">Sí, completo</td>
-                <td class="py-4 px-5 text-blue-700 font-medium">Sí, completo</td>
-              </tr>
-              <tr class="hover:bg-gray-50 transition-colors">
-                <td class="py-4 px-5 font-medium text-gray-900">Actividades en varios idiomas</td>
-                <td class="py-4 px-5 text-gray-600">Sí</td>
-                <td class="py-4 px-5 text-blue-700 font-medium">Sí (variantes por idioma)</td>
-              </tr>
-              <tr class="hover:bg-gray-50 transition-colors">
-                <td class="py-4 px-5 font-medium text-gray-900">Guías asignados por salida</td>
-                <td class="py-4 px-5 text-gray-600">Sí</td>
-                <td class="py-4 px-5 text-blue-700 font-medium">Sí</td>
-              </tr>
+              
+              
+              
               <tr class="hover:bg-gray-50 transition-colors">
                 <td class="py-4 px-5 font-medium text-gray-900">Channel manager (Viator/GYG)</td>
-                <td class="py-4 px-5 text-gray-600">Sí (integración directa)</td>
+                <td class="py-4 px-5 text-gray-600">Distribución en canales</td>
                 <td class="py-4 px-5 text-gray-500">No (reserva directa)</td>
               </tr>
-              <tr class="hover:bg-gray-50 transition-colors">
-                <td class="py-4 px-5 font-medium text-gray-900">RGPD / servidores UE</td>
-                <td class="py-4 px-5 text-gray-600">No (empresa islandesa, servidores fuera UE)</td>
-                <td class="py-4 px-5 text-blue-700 font-medium">Sí — alojado en UE, RGPD completo</td>
-              </tr>
-              <tr class="hover:bg-gray-50 transition-colors">
-                <td class="py-4 px-5 font-medium text-gray-900">Soporte en español</td>
-                <td class="py-4 px-5 text-gray-600">Principalmente en inglés</td>
-                <td class="py-4 px-5 text-blue-700 font-medium">Sí — chat y email en español, &lt;2 h</td>
-              </tr>
+              
+              
               <tr class="hover:bg-gray-50 transition-colors">
                 <td class="py-4 px-5 font-medium text-gray-900">Moneda de cobro</td>
                 <td class="py-4 px-5 text-gray-600">USD (riesgo de cambio)</td>
                 <td class="py-4 px-5 text-blue-700 font-medium">EUR — precio estable</td>
               </tr>
-              <tr class="hover:bg-gray-50 transition-colors">
-                <td class="py-4 px-5 font-medium text-gray-900">WhatsApp recordatorios</td>
-                <td class="py-4 px-5 text-gray-600">No</td>
-                <td class="py-4 px-5 text-blue-700 font-medium">Sí (módulo opcional +<span data-price-key="addon_whatsapp.monthly">28</span>€/mes)</td>
-              </tr>
+              
             </tbody>
           </table>
         </div>
         <p class="text-xs text-gray-500 mb-4">
-          Precios de Bokun verificados en junio 2026. El tipo de cambio USD/EUR varía; precio de Agenda de Reservas fijo en euros sin fluctuación. Ver la <a href="/vs/bokun" class="text-blue-600 hover:underline">comparativa Bokun vs Agenda de Reservas</a> completa.
+          Precios de Bókun en <a href="https://www.bokun.io/pricing" rel="nofollow noopener" target="_blank" class="text-blue-600 hover:underline">bokun.io/pricing</a>, en dólares y sin indicación de IVA, consultados el 1 de enero de 2027. Ver la <a href="/vs/bokun/" class="text-blue-600 hover:underline">comparativa Bókun vs Agenda de Reservas</a> completa.
         </p>
 
         <div class="bg-gray-900 rounded-2xl p-6 text-white">
-          <h3 class="font-bold text-lg mb-3">¿Cuándo tiene sentido quedarse en Bokun?</h3>
+          <h3 class="font-bold text-lg mb-3">¿Cuándo tiene sentido quedarse en Bókun?</h3>
           <p class="text-gray-300 text-sm leading-relaxed mb-3">
-            Bokun aporta valor real si dependes de los canales (Viator, GetYourGuide, Airbnb Experiences) para más del 60% de tus reservas y necesitas sincronizar disponibilidad en tiempo real con esos canales. Su channel manager es el más completo del mercado para ese caso.
+            Bókun aporta valor real si dependes de los canales (Viator, GetYourGuide, Airbnb Experiences) para más del 60% de tus reservas y necesitas sincronizar disponibilidad en tiempo real con esos canales.
           </p>
           <p class="text-gray-300 text-sm leading-relaxed">
-            En cambio, si recibes la mayoría de reservas desde tu propia web o quieres reducir esa dependencia, Bokun añade coste variable que crece con tu éxito. Con Agenda de Reservas, cuantas más reservas recibes, más ahorro supone la cuota fija.
+            En cambio, si recibes la mayoría de reservas desde tu propia web o quieres reducir esa dependencia, Bókun añade coste variable que crece con tu éxito. Con Agenda de Reservas, cuantas más reservas recibes, más ahorro supone la cuota fija.
           </p>
         </div>
       </section>
@@ -415,19 +337,19 @@ const schema = {
               <tr class="hover:bg-gray-50 transition-colors">
                 <td class="py-4 px-5 font-medium text-gray-900">Viator</td>
                 <td class="py-4 px-5 text-gray-600">20–25%</td>
-                <td class="py-4 px-5 text-red-600 font-medium">12–15€ por persona</td>
+                <td class="py-4 px-5 text-red-700 font-medium">12–15€ por persona</td>
                 <td class="py-4 px-5 text-gray-600">Captación; reconvertir a directa</td>
               </tr>
               <tr class="hover:bg-gray-50 transition-colors">
                 <td class="py-4 px-5 font-medium text-gray-900">GetYourGuide</td>
                 <td class="py-4 px-5 text-gray-600">20–30%</td>
-                <td class="py-4 px-5 text-red-600 font-medium">12–18€ por persona</td>
+                <td class="py-4 px-5 text-red-700 font-medium">12–18€ por persona</td>
                 <td class="py-4 px-5 text-gray-600">Captación; reconvertir a directa</td>
               </tr>
               <tr class="hover:bg-gray-50 transition-colors">
                 <td class="py-4 px-5 font-medium text-gray-900">Airbnb Experiences</td>
                 <td class="py-4 px-5 text-gray-600">20%</td>
-                <td class="py-4 px-5 text-red-600 font-medium">12€ por persona</td>
+                <td class="py-4 px-5 text-red-700 font-medium">12€ por persona</td>
                 <td class="py-4 px-5 text-gray-600">Captación; fidelizar en tu canal</td>
               </tr>
               <tr class="hover:bg-gray-50 transition-colors bg-blue-50">
@@ -441,7 +363,7 @@ const schema = {
         </div>
 
         <p class="text-gray-700 leading-relaxed">
-          Consulta la guía sobre <a href="/guias/reducir-ausencias" class="text-blue-600 hover:underline font-medium">cómo reducir ausencias en actividades</a> para complementar esta estrategia con recordatorios automáticos que también bajan la tasa de no-show en reservas directas.
+          Consulta la guía sobre <a href="/guias/reducir-ausencias/" class="text-blue-600 hover:underline font-medium">cómo reducir ausencias en actividades</a> para complementar esta estrategia con recordatorios automáticos que también bajan la tasa de no-show en reservas directas.
         </p>
       </section>
 
@@ -451,13 +373,13 @@ const schema = {
           ¿Cuánto cuesta tener un sistema de reservas propio para turismo activo?
         </h2>
         <p class="text-gray-700 mb-6 leading-relaxed">
-          El <a href="/precios" class="text-blue-600 hover:underline font-medium">plan Turismo desde <span data-price-key="tourism_activities.monthly">29</span>€/mes</a> de Agenda de Reservas incluye todas las funcionalidades específicas para turismo activo: aforos por actividad, guías asignados, variantes de idioma, cobro anticipado y recordatorios automáticos. Sin límite de actividades ni de guías. Sin comisión por reserva.
+          El <a href="/precios/" class="text-blue-600 hover:underline font-medium">plan Turismo desde %price:tourism_activities.monthly%€/mes</a> de Agenda de Reservas incluye todas las funcionalidades específicas para turismo activo: aforos por actividad, guías asignados, variantes de idioma, cobro anticipado y recordatorios automáticos. Sin límite de actividades ni de guías. Sin comisión por reserva.
         </p>
 
         <div class="grid sm:grid-cols-3 gap-4 mb-6">
           <div class="bg-white border-2 border-blue-600 rounded-2xl p-6 shadow-sm">
             <p class="text-sm font-medium text-blue-600 mb-1">Plan Turismo</p>
-            <p class="text-3xl font-bold text-gray-900 mb-1"><span data-price-key="tourism_activities.monthly">29</span>€<span class="text-base font-normal text-gray-500">/mes</span></p>
+            <p class="text-3xl font-bold text-gray-900 mb-1">%price:tourism_activities.monthly%€<span class="text-base font-normal text-gray-500">/mes</span></p>
             <p class="text-xs text-gray-500 mb-4">Precio único, sin comisiones</p>
             <ul class="space-y-2 text-sm text-gray-700">
               {[
@@ -479,17 +401,17 @@ const schema = {
 
           <div class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
             <p class="text-sm font-medium text-gray-600 mb-1">Módulo WhatsApp Business</p>
-            <p class="text-3xl font-bold text-gray-900 mb-1">+<span data-price-key="addon_whatsapp.monthly">28</span>€<span class="text-base font-normal text-gray-500">/mes</span></p>
+            <p class="text-3xl font-bold text-gray-900 mb-1">+%price:addon_whatsapp.monthly%€<span class="text-base font-normal text-gray-500">/mes</span></p>
             <p class="text-xs text-gray-500 mb-4">Opcional, se añade al plan Turismo</p>
             <ul class="space-y-2 text-sm text-gray-700">
               {[
                 'Recordatorios por WhatsApp',
                 'Confirmaciones automáticas',
-                'Tasa apertura >90%',
+                'Mensajes que llegan al móvil',
                 'API oficial de Meta'
               ].map(f => (
                 <li class="flex items-center gap-2">
-                  <svg class="w-4 h-4 text-green-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                  <svg class="w-4 h-4 text-green-700 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
                   {f}
                 </li>
               ))}
@@ -501,9 +423,9 @@ const schema = {
               <p class="text-sm font-medium text-gray-600 mb-1">Total máximo con WhatsApp</p>
               <p class="text-3xl font-bold text-gray-900 mb-1"><span data-price-calc="tourism_activities.monthly+addon_whatsapp.monthly">57</span>€<span class="text-base font-normal text-gray-500">/mes</span></p>
               <p class="text-xs text-gray-500 mb-4">Plan Turismo completo</p>
-              <p class="text-sm text-gray-600">Sin comisiones por reserva. Sin límite de actividades ni de guías. Sin permanencia. Comparado con Bokun a 100 reservas/mes de 50€, el ahorro supera los 600€ anuales.</p>
+              <p class="text-sm text-gray-600">Sin comisiones por reserva. Sin límite de actividades ni de guías. Sin permanencia.</p>
             </div>
-            <p class="text-xs text-gray-500 mt-4">Ver <a href="/vs/bokun" class="text-blue-600 hover:underline">comparativa Bokun vs Agenda de Reservas</a> con cálculo detallado.</p>
+            <p class="text-xs text-gray-500 mt-4">Ver <a href="/vs/bokun/" class="text-blue-600 hover:underline">comparativa Bókun vs Agenda de Reservas</a> con cálculo detallado.</p>
           </div>
         </div>
       </section>
@@ -543,24 +465,7 @@ const schema = {
         </h2>
 
         <div class="space-y-4">
-          {[
-            {
-              q: '¿Puedo tener distintos precios por idioma o temporada?',
-              a: 'Sí. Puedes crear tarifas diferenciadas por temporada (alta, media, baja) y aplicar precios distintos según el tipo de participante (adulto, niño, senior). Para idiomas, lo habitual es crear la misma actividad en dos variantes —por ejemplo, "tour en español" y "tour in English"— con sus propios cupos y precios, de modo que el cliente elija el idioma desde el primer paso de la reserva.'
-            },
-            {
-              q: '¿Cómo gestiono los pagos anticipados para grupos?',
-              a: 'En el plan Turismo de Agenda de Reservas puedes activar el cobro al reservar mediante tarjeta de crédito (Stripe integrado) en cualquier actividad. Para grupos puedes pedir el pago completo o un depósito configurable como importe fijo o porcentaje del total. El saldo pendiente se puede cobrar el día de la actividad desde el panel del operador.'
-            },
-            {
-              q: '¿El software se integra con Viator o GetYourGuide?',
-              a: 'Agenda de Reservas no tiene channel manager directo con Viator ni GetYourGuide. La estrategia recomendada para reducir la dependencia de comisiones es usar esos canales como escaparate de captación y dirigir a los clientes a tu web para la siguiente reserva, donde no pagas comisión. Así recuperas el margen de 20-30% que se llevan los canales y construyes una base de clientes propios.'
-            },
-            {
-              q: '¿Funciona para rutas de senderismo con cupos por fecha?',
-              a: 'Sí. Puedes crear la ruta como una actividad con cupo máximo por salida (por ejemplo, 12 personas) y programar las fechas disponibles con su horario de inicio. El sistema cierra automáticamente la inscripción cuando se alcanza el aforo y puede mostrar un aviso de "últimas plazas" cuando queden pocas disponibles para incentivar la reserva.'
-            }
-          ].map((faq) => (
+          {faqItems.map((faq) => (
             <details class="group bg-white border border-gray-200 rounded-xl overflow-hidden">
               <summary class="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer font-semibold text-gray-900 list-none hover:bg-gray-50 transition-colors">
                 <span>{faq.q}</span>
@@ -579,7 +484,7 @@ const schema = {
         <h2 class="text-2xl md:text-3xl font-bold mb-4">
           Controla tus aforos y tus márgenes desde hoy
         </h2>
-        <p class="text-blue-100 mb-8 max-w-xl mx-auto leading-relaxed">
+        <p class="text-white mb-8 max-w-xl mx-auto leading-relaxed">
           15 días de prueba gratuita. Sin tarjeta de crédito. Configuración guiada en menos de 45 minutos con soporte en español incluido.
         </p>
         <div class="flex flex-wrap justify-center gap-4">
@@ -590,14 +495,14 @@ const schema = {
             Empieza gratis — 15 días sin tarjeta
           </a>
           <a
-            href="/turismo"
+            href="/turismo/"
             class="inline-block bg-white/10 text-white font-medium px-8 py-4 rounded-xl border border-white/30 hover:bg-white/20 transition-colors"
           >
             Ver software de reservas para turismo activo
           </a>
         </div>
         <p class="text-blue-200 text-sm mt-6">
-          Plan Turismo <span data-price-key="tourism_activities.monthly">29</span>€/mes · Sin comisiones · Soporte en español · RGPD europeo
+          Plan Turismo %price:tourism_activities.monthly%€/mes · Sin comisiones · Soporte en español · RGPD europeo
         </p>
       </section>
 

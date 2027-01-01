@@ -1,0 +1,71 @@
+# Agenda de Reservas
+
+> Software de citas y reservas online para negocios de servicios en España: peluquerías, estética, restaurantes y turismo. Cuota mensual fija desde %price:service_business.monthly% €/mes, sin comisiones por reserva. Soporte en español. Alojado en la UE, conforme al RGPD.
+
+Agenda de Reservas es un SaaS español para gestionar citas, reservas online y clientes. Sustituye a la agenda en papel y a plataformas que cobran comisión (como TheFork). Los negocios pagan una cuota fija mensual y reciben reservas 24/7 y recordatorios automáticos por email. WhatsApp y cobros online son módulos opcionales.
+
+## Producto
+
+- [Funcionalidades](https://agendadereservas.com/funcionalidades/): reservas 24/7, recordatorios, pagos, CRM, WhatsApp, estadísticas
+- [Precios y planes](https://agendadereservas.com/precios/): Servicios %price:service_business.monthly%€/mes, Restaurante %price:restaurant.monthly%€/mes, Turismo %price:tourism_activities.monthly%€/mes (IVA no incluido) — prueba 15 días gratis
+- Incluido en todos los planes, sin coste adicional: reservas online (página pública de reservas, widget para la web del negocio y API OCTO) y dominio propio.
+- Módulos opcionales (€/mes): WhatsApp %price:addon_whatsapp.monthly%, Asistente con IA %price:addon_ai_assistant.monthly% (chat con IA en la web del negocio y respuestas automáticas por WhatsApp; estas últimas requieren también el módulo WhatsApp; incluye 100 conversaciones al mes), SMS %price:addon_sms.monthly%, Cobros online %price:addon_payments.monthly%, Asistente de voz %price:addon_voice_assistant.monthly%, Facturación %price:addon_invoicing.monthly%, Facturación certificada %price:addon_invoicing_certified.monthly% (TicketBAI o Verifactu), Bandeja de correo %price:addon_email_inbox.monthly%.
+- Pago anual: 2 meses gratis en planes y módulos
+
+## Sectores
+
+- [Software de reservas para peluquerías](https://agendadereservas.com/peluquerias/): agenda online para peluquerías y barberías
+- [Software para centros de estética](https://agendadereservas.com/estetica/): citas para estética, belleza y spa
+- [Software para spas](https://agendadereservas.com/spas/): gestión de reservas para spas y centros de bienestar
+- [Software de reservas para restaurantes](https://agendadereservas.com/restaurantes/): gestión de mesas y turnos
+- [Software para turismo activo](https://agendadereservas.com/turismo/): actividades, aforos y guías
+- [Software para clínicas de psicología](https://agendadereservas.com/clinicas-psicologia/): citas online para consultas
+- [Software para fisioterapia](https://agendadereservas.com/fisioterapia/): agenda de sesiones
+- [Software para veterinarias](https://agendadereservas.com/veterinarias/): citas online para clínicas veterinarias
+- [Software para dentistas](https://agendadereservas.com/dentistas/): gestión de citas odontológicas
+
+## Comparativas
+
+- [Agenda de Reservas vs TheFork/ElTenedor](https://agendadereservas.com/vs/thefork/): sin comisiones por comensal
+- [Agenda de Reservas vs Booksy](https://agendadereservas.com/vs/booksy/): cuota por empleado frente a cuota por negocio (consultado el 1 de enero de 2027)
+- [Agenda de Reservas vs AgendaPro](https://agendadereservas.com/vs/agendapro/): precios publicados según profesionales (consultado el 1 de enero de 2027)
+- [Agenda de Reservas vs Reservio](https://agendadereservas.com/vs/reservio/): comparativa de funciones y precios
+- [Agenda de Reservas vs Bokun](https://agendadereservas.com/vs/bokun/): 49 USD/mes + 1,5 % en su plan Start frente a cuota fija (consultado el 1 de enero de 2027)
+- [Agenda de Reservas vs Restoo](https://agendadereservas.com/vs/restoo/): para restaurantes
+- [Agenda de Reservas vs Treatwell](https://agendadereservas.com/vs/treatwell/): cuota mensual publicada más 25 % + IVA en la primera reserva de clientes nuevos del marketplace (consultado el 1 de enero de 2027)
+- [Agenda de Reservas vs Fresha](https://agendadereservas.com/vs/fresha/): cuotas publicadas por autónomo o por miembro del equipo (consultado el 1 de enero de 2027)
+- [Agenda de Reservas vs Koibox](https://agendadereservas.com/vs/koibox/): precios publicados por número de usuarios (consultado el 1 de enero de 2027)
+- [Agenda de Reservas vs Calendly](https://agendadereservas.com/vs/calendly/): para negocios de servicios presenciales, no reuniones B2B
+- [Agenda de Reservas vs SimplyBook](https://agendadereservas.com/vs/simplybook/): precios publicados por plan (consultado el 1 de enero de 2027)
+- [Agenda de Reservas vs Acuity Scheduling](https://agendadereservas.com/vs/acuity/): alternativa en español para peluquerías y clínicas
+
+## Guías y recursos
+
+- [Guías y recursos](https://agendadereservas.com/guias/): índice de todas las guías disponibles
+- [Cómo reducir ausencias](https://agendadereservas.com/guias/reducir-ausencias/): 7 estrategias probadas contra los no-shows
+- [Digitalizar la agenda de una barbería](https://agendadereservas.com/guias/digitalizar-agenda-barberia/): de la agenda en papel a reservas online 24/7
+- [Cobrar anticipo en peluquerías](https://agendadereservas.com/guias/cobrar-anticipo-peluqueria/): cómo pedir anticipo sin perder clientes
+- [Software para gestionar cabinas de estética](https://agendadereservas.com/guias/software-cabinas-estetica/): calendario de cabinas y recordatorios para tratamientos
+- [Gestionar turnos en un restaurante](https://agendadereservas.com/guias/gestionar-turnos-restaurante/): turnos, aforos, lista de espera y depósito para grupos
+- [Cobrar depósito en reservas de restaurante](https://agendadereservas.com/guias/depositos-reservas-restaurante/): cuándo y cómo pedir anticipo para eliminar no-shows
+- [Gestionar aforos y actividades de turismo activo](https://agendadereservas.com/guias/gestionar-aforos-actividades/): cupos, guías asignados y canales externos
+
+## Blog
+
+- [Blog](https://agendadereservas.com/blog/): artículos sobre gestión de reservas y negocios de servicios
+- [Mejor software de gestión de citas 2026](https://agendadereservas.com/blog/mejores-software-gestion-citas-2026/): comparativa completa
+- [Alternativa a TheFork sin comisiones](https://agendadereservas.com/blog/alternativa-eltenedor-sin-comisiones/): reservas directas para restaurantes
+- [Software de agenda para estética](https://agendadereservas.com/blog/software-agenda-estetica-comparativa/): comparativa 2026
+
+## Optional
+
+- [Contacto](https://agendadereservas.com/contacto/): soporte y consultas
+- [Términos y condiciones](https://agendadereservas.com/terminos/): condiciones del servicio
+- [Política de privacidad](https://agendadereservas.com/legal/privacidad/): protección de datos y RGPD
+
+## Módulos opcionales
+
+- [WhatsApp](https://agendadereservas.com/whatsapp/): confirmaciones, recordatorios y bandeja de conversaciones. Tarifas de Meta aparte.
+- [Asistente con IA](https://agendadereservas.com/asistente-ia/): chat en la web y respuestas por WhatsApp, 100 conversaciones al mes.
+- [Asistente de voz](https://agendadereservas.com/asistente-voz/): solo turismo y actividades, con configuración previa.
+- [Facturación TicketBAI y Verifactu](https://agendadereservas.com/facturacion-ticketbai-verifactu/): Navarra no está soportada.

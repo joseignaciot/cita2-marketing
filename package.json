@@ -8,11 +8,10 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test": "node --test src/__tests__/pricingCalculations.test.mjs",
-    "test:watch": "node --test --watch src/__tests__/pricingCalculations.test.mjs"
+    "test": "node --test src/__tests__/pricing.test.mjs",
+    "test:watch": "node --test --watch src/__tests__/pricing.test.mjs"
   },
   "dependencies": {
-    "@astrojs/partytown": "^2.1.6",
     "@astrojs/sitemap": "^3.7.2",
     "@astrojs/tailwind": "^6.0.2",
     "@lucide/astro": "1.7.0",
