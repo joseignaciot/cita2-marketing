@@ -302,7 +302,7 @@ const schema = {
             ))}
           </ul>
           <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-900">
-            <strong>Consejo:</strong> Si tienes varios barberos con especialidades distintas, configura un perfil por barbero. El cliente elegira quien le atiende y el sistema mostrara solo los huecos disponibles de esa persona.
+            <strong>Consejo:</strong> Si tienes varios barberos con especialidades distintas, configura un perfil por barbero. El cliente elegirá quién le atiende y el sistema mostrará solo los huecos disponibles de esa persona.
           </div>
         </div>
 
@@ -327,7 +327,7 @@ const schema = {
             </div>
             <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
               <h3 class="font-semibold text-gray-900 mb-2">Recordatorio 2 h antes</h3>
-              <p class="text-sm text-gray-600">Captura los olvidos del dia. Un recordatorio a primera hora de la tarde tiene tasa de lectura muy alta en dispositivos moviles.</p>
+              <p class="text-sm text-gray-600">Captura los olvidos del día. Un recordatorio a primera hora de la tarde tiene tasa de lectura muy alta en dispositivos móviles.</p>
             </div>
           </div>
         </div>
@@ -341,16 +341,16 @@ const schema = {
             </h2>
           </div>
           <p class="text-gray-700 mb-4 leading-relaxed">
-            Para servicios de más de 45 minutos —degradados, tratamientos, coloraciones— el anticipo es la herramienta mas efectiva contra los no-shows. Un cliente que ha pagado 5€ o 10€ por adelantado tiene un compromiso real con su cita. Esta funcionalidad se activa con el módulo opcional de Cobros Online (+%price:addon_payments.monthly%€/mes), que conecta Stripe o Redsys a tu cuenta.
+            Para servicios de más de 45 minutos —degradados, tratamientos, coloraciones— el anticipo es la herramienta más efectiva contra los no-shows. Un cliente que ha pagado 5€ o 10€ por adelantado tiene un compromiso real con su cita. Esta funcionalidad se activa con el módulo opcional de Cobros Online (+%price:addon_payments.monthly%€/mes), que conecta Stripe o Redsys a tu cuenta.
           </p>
           <p class="text-gray-700 mb-4 leading-relaxed">
-            La clave esta en la comunicacion: presentalo como una "reserva garantizada" en lugar de un "deposito". El cliente entiende que esta asegurando su hueco, especialmente en las horas de mayor demanda (tardes de jueves y viernes, sábados por la mañana).
+            La clave está en la comunicación: preséntalo como una "reserva garantizada" en lugar de un "depósito". El cliente entiende que está asegurando su hueco, especialmente en las horas de mayor demanda (tardes de jueves y viernes, sábados por la mañana).
           </p>
           <div class="bg-blue-50 border border-blue-200 rounded-xl p-5 text-sm">
-            <h3 class="font-semibold text-blue-900 mb-2">Como configurarlo en Agenda de Reservas</h3>
+            <h3 class="font-semibold text-blue-900 mb-2">Cómo configurarlo en Agenda de Reservas</h3>
             <ol class="space-y-2 text-blue-800 list-decimal ml-4">
               <li>Ve a Servicios y selecciona el servicio que quieres proteger con anticipo.</li>
-              <li>Activa la opcion "Cobrar anticipo al reservar".</li>
+              <li>Activa la opción "Cobrar anticipo al reservar".</li>
               <li>Fija el importe: recomendamos entre el 20% y el 30% del precio del servicio.</li>
               <li>El cliente abona el anticipo al confirmar la reserva online con tarjeta.</li>
             </ol>
@@ -366,20 +366,20 @@ const schema = {
             </h2>
           </div>
           <p class="text-gray-700 mb-4 leading-relaxed">
-            WhatsApp es el canal de comunicacion dominante en España: la mayoría de tus clientes ya lo usa a diario. Conectar tu agenda a WhatsApp Business API permite que los clientes consulten disponibilidad y reserven sin salir del chat, sin instalar nada y sin que tu tengas que contestar manualmente (requiere también el módulo Asistente con IA).
+            WhatsApp es el canal de comunicación dominante en España: la mayoría de tus clientes ya lo usa a diario. Conectar tu agenda a WhatsApp Business API permite que los clientes consulten disponibilidad y reserven sin salir del chat, sin instalar nada y sin que tú tengas que contestar manualmente (requiere también el módulo Asistente con IA).
           </p>
           <p class="text-gray-700 mb-4 leading-relaxed">
-            El flujo es sencillo: el cliente escribe a tu numero de WhatsApp, el sistema le muestra los servicios disponibles, elige fecha y hora, y recibe la confirmacion automatica. Tu ves la nueva reserva en el panel en tiempo real.
+            El flujo es sencillo: el cliente escribe a tu número de WhatsApp, el sistema le muestra los servicios disponibles, elige fecha y hora, y recibe la confirmación automática. Tú ves la nueva reserva en el panel en tiempo real.
           </p>
           <div class="bg-gray-50 rounded-xl border border-gray-200 p-5">
-            <h3 class="font-semibold text-gray-900 mb-3">¿Que necesitas para activar WhatsApp Business API?</h3>
+            <h3 class="font-semibold text-gray-900 mb-3">¿Qué necesitas para activar WhatsApp Business API?</h3>
             <ul class="space-y-2 text-gray-700 text-sm">
               {[
-                'Un numero de telefono dedicado a tu barberia (puede ser el mismo que ya usas)',
+                'Un número de teléfono dedicado a tu barbería (puede ser el mismo que ya usas)',
                 'Verificar tu cuenta de empresa en Meta Business Manager',
                 'Activar el módulo de WhatsApp Business API en Agenda de Reservas (+%price:addon_whatsapp.monthly%€/mes)',
-                'Configurar los mensajes automaticos de confirmacion y recordatorio',
-                'Para que el sistema responda y reserve de forma automática en el chat, activar también el módulo Asistente con IA (+%price:addon_ai_assistant.monthly%€/mes, 100 conversaciones al mes incluidas)'
+                'Configurar los mensajes automáticos de confirmación y recordatorio',
+                'Para que el sistema responda y reserve de forma automática en el chat, activa también el módulo Asistente con IA (+%price:addon_ai_assistant.monthly%€/mes, 100 conversaciones al mes incluidas)'
               ].map(item => (
                 <li class="flex items-start gap-2">
                   <svg class="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
@@ -394,24 +394,24 @@ const schema = {
       <!-- Seccion precio -->
       <section class="mb-16">
         <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
-          ¿Cuanto cuesta digitalizar la agenda de una barberia?
+          ¿Cuánto cuesta digitalizar la agenda de una barbería?
         </h2>
         <p class="text-gray-700 mb-6 leading-relaxed">
-          El coste depende de las funcionalidades que necesites. Para la mayoria de barberías, el plan base es suficiente. Aqui tienes el desglose real, sin letra pequeña.
+          El coste depende de las funcionalidades que necesites. Para la mayoría de barberías, el plan base es suficiente. Aquí tienes el desglose real, sin letra pequeña.
         </p>
 
         <div class="grid sm:grid-cols-3 gap-4 mb-6">
           <div class="bg-white border-2 border-blue-600 rounded-2xl p-6 shadow-sm">
             <p class="text-sm font-medium text-blue-600 mb-1">Plan Servicios</p>
             <p class="text-3xl font-bold text-gray-900 mb-1">%price:service_business.monthly%€<span class="text-base font-normal text-gray-500">/mes</span></p>
-            <p class="text-xs text-gray-500 mb-4">Precio unico, sin comisiones</p>
+            <p class="text-xs text-gray-500 mb-4">Precio único, sin comisiones</p>
             <ul class="space-y-2 text-sm text-gray-700">
               {[
                 'Agenda online 24/7',
-                'Multiples barberos',
+                'Múltiples barberos',
                 'Recordatorios por email',
                 'Historial de clientes',
-                'Estadisticas basicas',
+                'Estadísticas básicas',
                 'Soporte en español'
               ].map(f => (
                 <li class="flex items-center gap-2">
@@ -430,7 +430,7 @@ const schema = {
               {[
                 'Reservas desde WhatsApp (con el módulo Asistente con IA)',
                 'Recordatorios por WhatsApp',
-                'Confirmaciones automaticas',
+                'Confirmaciones automáticas',
                 'API oficial de Meta'
               ].map(f => (
                 <li class="flex items-center gap-2">
@@ -446,36 +446,36 @@ const schema = {
               <p class="text-sm font-medium text-gray-600 mb-1">Plan base + WhatsApp</p>
               <p class="text-3xl font-bold text-gray-900 mb-1"><span data-price-calc="service_business.monthly+addon_whatsapp.monthly">57</span>€<span class="text-base font-normal text-gray-500">/mes</span></p>
               <p class="text-xs text-gray-500 mb-4">Plan con WhatsApp</p>
-              <p class="text-sm text-gray-600">Sin comisiones por reserva. Sin limite de citas ni de barberos. Sin permanencia.</p>
+              <p class="text-sm text-gray-600">Sin comisiones por reserva. Sin límite de citas ni de barberos. Sin permanencia.</p>
             </div>
             <p class="text-xs text-gray-500 mt-4">Según su página de precios (consultada el 1 de enero de 2027), para un equipo de 3 Booksy cuesta 50,99€/mes + IVA (34,99€ y 8€ por cada barbero extra). El plan base de %price:service_business.monthly%€, sin WhatsApp, ahorra unos 264€ al año; con WhatsApp cuesta unos 72€ más al año que Booksy. Sin contar comisiones de Boost ni tarifas de pago. Ver <a href="/vs/booksy" class="text-blue-600 hover:underline">comparativa Booksy vs Agenda de Reservas para barberías</a>.</p>
           </div>
         </div>
 
         <p class="text-gray-700">
-          Consulta todos los detalles y la comparativa de funcionalidades en nuestra pagina de <a href="/precios" class="text-blue-600 hover:underline font-medium">planes desde %price:service_business.monthly%€/mes sin comisiones</a>.
+          Consulta todos los detalles y la comparativa de funcionalidades en nuestra página de <a href="/precios" class="text-blue-600 hover:underline font-medium">planes desde %price:service_business.monthly%€/mes sin comisiones</a>.
         </p>
       </section>
 
       <!-- Sección facilidad de cambio -->
       <section class="mb-16">
         <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
-          ¿Es dificil el cambio desde una libreta o Google Calendar?
+          ¿Es difícil el cambio desde una libreta o Google Calendar?
         </h2>
         <p class="text-gray-700 mb-4 leading-relaxed">
-          No. La configuracion basica —servicios, horarios y primer barbero— se completa en menos de 30 minutos. No hace falta saber de informatica ni contratar a nadie: el asistente de configuracion guia el proceso paso a paso.
+          No. La configuración básica —servicios, horarios y primer barbero— se completa en menos de 30 minutos. No hace falta saber de informática ni contratar a nadie: el asistente de configuración guía el proceso paso a paso.
         </p>
         <p class="text-gray-700 mb-6 leading-relaxed">
-          Si llevas años con una libreta o con Google Calendar, el cambio tiene una sola curva: la de convencer a los clientes habituales de reservar online. La mayoría se adapta en pocas semanas cuando descubren que es mas rapido que llamar. Para los que prefieren llamar, siempre puedes introducir la reserva manualmente desde el panel en segundos.
+          Si llevas años con una libreta o con Google Calendar, el cambio tiene una sola curva: la de convencer a los clientes habituales de reservar online. La mayoría se adapta en pocas semanas cuando descubren que es más rápido que llamar. Para los que prefieren llamar, siempre puedes introducir la reserva manualmente desde el panel en segundos.
         </p>
 
         <div class="grid sm:grid-cols-3 gap-4">
           <div class="text-center bg-white border border-gray-200 rounded-xl p-5">
             <p class="text-3xl font-bold text-blue-600 mb-1">&lt; 30 min</p>
-            <p class="text-sm text-gray-600">Configuracion inicial completa</p>
+            <p class="text-sm text-gray-600">Configuración inicial completa</p>
           </div>
           <div class="text-center bg-white border border-gray-200 rounded-xl p-5">
-            <p class="text-3xl font-bold text-blue-600 mb-1">15 dias</p>
+            <p class="text-3xl font-bold text-blue-600 mb-1">15 días</p>
             <p class="text-sm text-gray-600">Prueba gratuita sin tarjeta</p>
           </div>
           <div class="text-center bg-white border border-gray-200 rounded-xl p-5">
@@ -494,20 +494,20 @@ const schema = {
         <div class="space-y-4">
           {[
             {
-              q: '¿Puede usar el software un barbero autonomo sin empleados?',
-              a: 'Si. El plan Servicios de %price:service_business.monthly%€/mes esta diseñado exactamente para autonomos y pequeños negocios. Un unico barbero gestiona toda su agenda y los recordatorios sin pagar mas por empleados adicionales.'
+              q: '¿Puede usar el software un barbero autónomo sin empleados?',
+              a: 'Sí. El plan Servicios de %price:service_business.monthly%€/mes está diseñado exactamente para autónomos y pequeños negocios. Un único barbero gestiona toda su agenda y los recordatorios sin pagar más por empleados adicionales.'
             },
             {
-              q: '¿Funciona en el movil sin instalar una app?',
-              a: 'Si. Agenda de Reservas es una aplicacion web que funciona desde cualquier navegador en el movil: Chrome, Safari, Firefox. No hace falta descargar nada, ni el barbero para gestionar su agenda ni el cliente para hacer su reserva.'
+              q: '¿Funciona en el móvil sin instalar una app?',
+              a: 'Sí. Agenda de Reservas es una aplicación web que funciona desde cualquier navegador en el móvil: Chrome, Safari, Firefox. No hace falta descargar nada, ni el barbero para gestionar su agenda ni el cliente para hacer su reserva.'
             },
             {
-              q: '¿Que pasa si un cliente llama en lugar de reservar online?',
+              q: '¿Qué pasa si un cliente llama en lugar de reservar online?',
               a: 'Puedes introducir la reserva manualmente desde el panel en dos o tres toques. Todas las reservas, independientemente del canal, quedan en el mismo calendario. No hay doble agenda ni riesgo de solapamientos.'
             },
             {
-              q: '¿Cuanto tiempo tarda la configuracion inicial?',
-              a: 'La configuracion basica (servicios, horarios y barbero) se completa en menos de 30 minutos. Si necesitas ayuda, el equipo de soporte de Agenda de Reservas responde en menos de 24 horas y en español. La mayoria de barberías estan operativas el mismo dia que se registran.'
+              q: '¿Cuánto tiempo tarda la configuración inicial?',
+              a: 'La configuración básica (servicios, horarios y barbero) se completa en menos de 30 minutos. Si necesitas ayuda, el equipo de soporte de Agenda de Reservas responde en menos de 24 horas y en español. La mayoría de barberías están operativas el mismo día que se registran.'
             }
           ].map((faq, i) => (
             <details class="group bg-white border border-gray-200 rounded-xl overflow-hidden">
@@ -528,14 +528,14 @@ const schema = {
           Tu barbería, con agenda digital desde hoy
         </h2>
         <p class="text-blue-100 mb-8 max-w-xl mx-auto leading-relaxed">
-          15 dias de prueba gratuita. Sin tarjeta de credito. Configuracion en menos de 30 minutos con soporte en español incluido.
+          15 días de prueba gratuita. Sin tarjeta de crédito. Configuración en menos de 30 minutos con soporte en español incluido.
         </p>
         <div class="flex flex-wrap justify-center gap-4">
           <a
             href="https://app.agendadereservas.com"
             class="inline-block bg-white text-blue-700 font-semibold px-8 py-4 rounded-xl hover:bg-blue-50 transition-colors shadow-sm"
           >
-            Empieza gratis — 15 dias sin tarjeta
+            Empieza gratis — 15 días sin tarjeta
           </a>
           <a
             href="/precios"
