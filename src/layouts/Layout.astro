@@ -35,17 +35,27 @@ const fullCanonical = canonicalUrl || `${siteUrl}${Astro.url.pathname}`;
 
 const fontUrl = 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap';
 
-// Default WebSite schema
-const websiteSchema = {
+// Site-wide entities. Only facts the pages show.
+const siteSchema = {
   '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  '@id': 'https://agendadereservas.com/#website',
-  name: 'Agenda de Reservas',
-  url: siteUrl,
-  description: 'Software de gestión de citas y reservas para peluquerías, estética, restaurantes y turismo. Sin comisiones, setup en 2 minutos.',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${siteUrl}/#organization`,
+      name: 'Agenda de Reservas',
+      url: `${siteUrl}/`,
+      logo: `${siteUrl}/favicon.svg`,
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      name: 'Agenda de Reservas',
+      url: `${siteUrl}/`,
+    },
+  ],
 };
 
-const finalSchema = schema ? [websiteSchema, schema] : websiteSchema;
+const finalSchema = schema ? [siteSchema, schema] : siteSchema;
 ---
 
 <!DOCTYPE html>

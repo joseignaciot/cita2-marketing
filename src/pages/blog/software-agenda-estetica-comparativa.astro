@@ -4,7 +4,7 @@ import { prices } from '../../lib/pricing.js';
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
-import AdvancedSEO from '../../components/AdvancedSEO.astro';
+import ArticleSchema from '../../components/ArticleSchema.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import Icon from '../../components/Icon.astro';
 import { Check, DoorOpen, ClipboardList, Ticket, MessageCircle, ChartColumn } from '@lucide/astro';
@@ -70,7 +70,7 @@ const faqs = [
 ---
 
 <Layout title={pageTitle} description={pageDescription} canonicalUrl={canonicalUrl} ogType="article">
-  <AdvancedSEO type="article" data={articleData} />
+  <ArticleSchema data={{ ...articleData, title: 'Software de Agenda para Estética' }} />
   <Header />
   
   <main class="pt-24">

@@ -26,46 +26,16 @@ const schema = {
         '@type': 'Offer',
         price: '%price:service_business.monthly%',
         priceCurrency: 'EUR',
-        priceValidUntil: '2027-12-31'
       },
       description: pageDescription
     },
     {
       '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: '¿Puedo tener una ficha por mascota, no solo por dueño?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí. En Agenda de Reservas puedes asociar múltiples mascotas a un mismo cliente. Cada mascota tiene su ficha propia con especie, raza, fecha de nacimiento y notas clínicas. Al reservar, el dueño selecciona para qué mascota es la cita.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Se pueden programar recordatorios de vacunas?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí. Puedes programar recordatorios automáticos con antelación configurable (1 mes, 2 semanas, 1 semana antes). El cliente recibe un email (o WhatsApp con el módulo adicional) recordándole que su mascota necesita la vacuna anual.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Funciona para clínicas con varios veterinarios?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí. Puedes añadir tantos veterinarios como necesites sin coste adicional. Cada uno tiene su propia agenda y el cliente puede elegir profesional al reservar.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Puedo diferenciar consulta general, urgencias y peluquería?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí. Cada servicio tiene su duración, precio y disponibilidad configurables de forma independiente. La peluquería puede tener horario diferente a la consulta médica, por ejemplo.'
-          }
-        }
-      ]
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer }
+      }))
     }
   ]
 };

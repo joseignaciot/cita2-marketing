@@ -30,45 +30,15 @@ const schema = {
         '@type': 'Offer',
         price: '%price:restaurant.monthly%',
         priceCurrency: 'EUR',
-        priceValidUntil: '2027-12-31'
       },
     },
     {
       '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: '¿Qué cobra TheFork?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'TheFork indica una comisión basada en un porcentaje del ticket medio por cliente y no publica el importe; consulta tu contrato. Con Agenda de Reservas pagas %price:restaurant.monthly%€ al mes, sin comisión por comensal.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Puedo gestionar turnos de comida y cena?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí, configuras horarios específicos para cada turno con duración y cubiertos máximos independientes.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Cómo funciona la lista de espera?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Cuando estás lleno, el cliente se apunta a lista de espera. Si hay cancelación, el sistema notifica automáticamente por email (y por WhatsApp si tienes activo el módulo) al primero de la lista.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Se pueden pedir depósitos al reservar?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí, es opcional y configurable por tamaño de grupo o día de la semana. El pago se procesa mediante Stripe o Redsys, con el módulo de Cobros online.'
-          }
-        }
-      ]
+      mainEntity: restaurantFAQs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer }
+      }))
     }
   ]
 };

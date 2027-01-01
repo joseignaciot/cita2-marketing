@@ -41,15 +41,15 @@ const priceKeyMap: Record<string, string> = {
 
 const schema = {
   '@context': 'https://schema.org',
-  '@type': 'Product',
+  '@type': 'SoftwareApplication',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
   name: 'Agenda de Reservas',
-  description: 'Software de gestión de citas y reservas por tipo de negocio',
   offers: businessTypes.map(bt => ({
     '@type': 'Offer',
     name: bt.label,
     price: String(bt.monthly),
     priceCurrency: 'EUR',
-    availability: 'https://schema.org/InStock'
   }))
 };
 

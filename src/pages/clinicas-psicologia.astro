@@ -28,7 +28,6 @@ const schema = {
         '@type': 'Offer',
         price: '%price:service_business.monthly%',
         priceCurrency: 'EUR',
-        priceValidUntil: '2027-12-31',
         description: 'Precio plano mensual, citas ilimitadas, sin comisiones'
       },
       description: pageDescription,
@@ -43,48 +42,11 @@ const schema = {
     },
     {
       '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: '¿Es seguro para los datos de mis pacientes?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí. Agenda de Reservas cumple con el RGPD europeo. Los datos de tus pacientes se almacenan en servidores europeos, con cifrado en tránsito y reposo. Puedes firmar un acuerdo de encargado del tratamiento (DPA) con nosotros.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Puedo gestionar terapia online y presencial?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí. Puedes configurar servicios diferenciados para sesiones presenciales, online (videollamada) o mixtas. Cada tipo puede tener precio y duración distintos.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Los recordatorios de WhatsApp respetan la confidencialidad?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí. Los recordatorios nunca incluyen el motivo de la consulta ni información clínica. Solo confirman fecha, hora y nombre del profesional. El contenido es personalizable.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Puedo cobrar la sesión al reservar?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí, con el módulo de Cobros online (desde %price:addon_payments.monthly%€/mes). Puedes activar el pago anticipado completo o un depósito para reducir cancelaciones de último minuto. El paciente paga con tarjeta al reservar a través de Stripe o Redsys.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Funciona para un solo psicólogo o para una clínica con varios terapeutas?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Para ambos. Un psicólogo autónomo con una cuota plana mensual gestiona su agenda completa. Una clínica puede añadir todos los terapeutas sin coste adicional por usuario.'
-          }
-        }
-      ]
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer }
+      }))
     }
   ]
 };

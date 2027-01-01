@@ -7,6 +7,25 @@ const pageTitle = 'Cómo digitalizar la agenda de tu barbería en 2026';
 const pageDescription = 'Guía paso a paso para gestionar las citas de tu barbería online: software, recordatorios WhatsApp, cobro de anticipo y cero llamadas perdidas.';
 const canonicalUrl = 'https://agendadereservas.com/guias/digitalizar-agenda-barberia/';
 
+const faqItems = [
+            {
+              q: '¿Puede usar el software un barbero autónomo sin empleados?',
+              a: 'Sí. El plan Servicios de %price:service_business.monthly%€/mes está diseñado exactamente para autónomos y pequeños negocios. Un único barbero gestiona toda su agenda y los recordatorios sin pagar más por empleados adicionales.'
+            },
+            {
+              q: '¿Funciona en el móvil sin instalar una app?',
+              a: 'Sí. Agenda de Reservas es una aplicación web que funciona desde cualquier navegador en el móvil: Chrome, Safari, Firefox. No hace falta descargar nada, ni el barbero para gestionar su agenda ni el cliente para hacer su reserva.'
+            },
+            {
+              q: '¿Qué pasa si un cliente llama en lugar de reservar online?',
+              a: 'Puedes introducir la reserva manualmente desde el panel en dos o tres toques. Todas las reservas, independientemente del canal, quedan en el mismo calendario. No hay doble agenda ni riesgo de solapamientos.'
+            },
+            {
+              q: '¿Cuánto tiempo tarda la configuración inicial?',
+              a: 'La configuración básica (servicios, horarios y barbero) se completa en menos de 30 minutos. Si necesitas ayuda, el equipo de soporte de Agenda de Reservas responde en menos de 24 horas y en español. La mayoría de barberías están operativas el mismo día que se registran.'
+            }
+          ];
+
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -34,78 +53,12 @@ const schema = {
       ]
     },
     {
-      '@type': 'HowTo',
-      name: 'Cómo digitalizar la agenda de tu barbería paso a paso',
-      description: 'Guía práctica para pasar de libreta o teléfono a un sistema de citas online con recordatorios automáticos y cobro de anticipo.',
-      totalTime: 'PT30M',
-      estimatedCost: {
-        '@type': 'MonetaryAmount',
-        currency: 'EUR',
-        value: '29'
-      },
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Elige qué servicios y barberos incluir en tu agenda online',
-          text: 'Define el catálogo de servicios (corte, barba, degradado, tratamientos) y asigna a cada barbero los servicios que ofrece con su duración y precio. Esto es la base de tu agenda digital.'
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'Activa los recordatorios automáticos para eliminar ausencias',
-          text: 'Configura al menos dos recordatorios: uno por email 24 horas antes y otro 2 horas antes (o por WhatsApp con el módulo activado). Los recordatorios automáticos reducen las ausencias por olvido.'
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'Configura el cobro de anticipo para servicios largos',
-          text: 'Con el módulo de Cobros Online activado, configura el anticipo (10-20% del precio) para degradados, tratamientos de barba y servicios de más de 45 minutos. Reduce drásticamente los no-shows en las franjas de mayor demanda.'
-        },
-        {
-          '@type': 'HowToStep',
-          position: 4,
-          name: 'Conecta tu agenda con WhatsApp para que los clientes reserven sin llamar',
-          text: 'Integra WhatsApp Business API para que los clientes puedan ver disponibilidad y confirmar su cita directamente desde el chat, sin necesidad de llamar ni instalar una app. Las respuestas automáticas en el chat requieren, además del módulo WhatsApp, el módulo Asistente con IA.'
-        }
-      ]
-    },
-    {
       '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: '¿Puede usar el software un barbero autónomo sin empleados?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí. El plan Servicios de %price:service_business.monthly%€/mes está pensado para autónomos y pequeños negocios. Un único barbero puede gestionar toda su agenda y recordatorios sin necesidad de añadir empleados ni pagar más.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Funciona en el móvil sin instalar una app?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí. Agenda de Reservas es una aplicación web que funciona desde cualquier navegador móvil, tanto para el barbero (gestión) como para el cliente (reserva). No hace falta descargar nada.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Qué pasa si un cliente llama en lugar de reservar online?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Puedes introducir la reserva manualmente desde el panel en segundos. La agenda digital y las reservas telefónicas conviven sin problema: todo queda registrado en el mismo sistema.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Cuánto tiempo tarda la configuración inicial?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'La configuración básica (servicios, horarios y primer barbero) se completa en menos de 30 minutos. Con la ayuda del equipo de soporte en español de Agenda de Reservas, la mayoría de barberías están operativas el mismo día.'
-          }
-        }
-      ]
+      mainEntity: faqItems.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a.replace(/<[^>]+>/g, '') }
+      }))
     }
   ]
 };
@@ -492,24 +445,7 @@ const schema = {
         </h2>
 
         <div class="space-y-4">
-          {[
-            {
-              q: '¿Puede usar el software un barbero autónomo sin empleados?',
-              a: 'Sí. El plan Servicios de %price:service_business.monthly%€/mes está diseñado exactamente para autónomos y pequeños negocios. Un único barbero gestiona toda su agenda y los recordatorios sin pagar más por empleados adicionales.'
-            },
-            {
-              q: '¿Funciona en el móvil sin instalar una app?',
-              a: 'Sí. Agenda de Reservas es una aplicación web que funciona desde cualquier navegador en el móvil: Chrome, Safari, Firefox. No hace falta descargar nada, ni el barbero para gestionar su agenda ni el cliente para hacer su reserva.'
-            },
-            {
-              q: '¿Qué pasa si un cliente llama en lugar de reservar online?',
-              a: 'Puedes introducir la reserva manualmente desde el panel en dos o tres toques. Todas las reservas, independientemente del canal, quedan en el mismo calendario. No hay doble agenda ni riesgo de solapamientos.'
-            },
-            {
-              q: '¿Cuánto tiempo tarda la configuración inicial?',
-              a: 'La configuración básica (servicios, horarios y barbero) se completa en menos de 30 minutos. Si necesitas ayuda, el equipo de soporte de Agenda de Reservas responde en menos de 24 horas y en español. La mayoría de barberías están operativas el mismo día que se registran.'
-            }
-          ].map((faq, i) => (
+          {faqItems.map((faq, i) => (
             <details class="group bg-white border border-gray-200 rounded-xl overflow-hidden">
               <summary class="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer font-semibold text-gray-900 list-none hover:bg-gray-50 transition-colors">
                 <span>{faq.q}</span>

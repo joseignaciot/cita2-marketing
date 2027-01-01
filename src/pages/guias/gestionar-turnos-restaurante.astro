@@ -7,6 +7,25 @@ const pageTitle = 'Cómo gestionar los turnos de tu restaurante sin TheFork (202
 const pageDescription = 'Gestiona reservas de mesas, turnos de comida y cena y lista de espera desde tu web, sin pagar comisión por comensal. Guía práctica para restaurantes.';
 const canonicalUrl = 'https://agendadereservas.com/guias/gestionar-turnos-restaurante/';
 
+const faqItems = [
+            {
+              q: '¿Puedo tener turnos de comida y cena con aforos distintos?',
+              a: 'Sí. En el plan Restaurante de Agenda de Reservas cada turno tiene su propio aforo independiente. El turno de comida puede tener 60 comensales y el de cena 80, por ejemplo, sin que un turno afecte al otro. También puedes tener aforos distintos para días entre semana y fin de semana.'
+            },
+            {
+              q: '¿Cómo aviso a los comensales con recordatorio automático?',
+              a: 'El sistema envía recordatorios por email automáticamente sin configuración adicional. Con el módulo de WhatsApp Business API (+%price:addon_whatsapp.monthly%€/mes), los recordatorios se envían también por WhatsApp. Puedes elegir el momento del envío: 24 horas antes, 2 horas antes o ambos. El comensal puede confirmar o cancelar directamente desde el mensaje de WhatsApp.'
+            },
+            {
+              q: '¿Puedo cobrar depósito solo para grupos grandes?',
+              a: 'Sí, es una de las configuraciones más habituales. Defines el umbral de comensales a partir del cual se activa el depósito, por ejemplo 8 personas, y el importe (fijo por reserva o por comensal). Para reservas por debajo de ese umbral no se aplica ningún cargo. El comensal abona el depósito con tarjeta al confirmar la reserva online.'
+            },
+            {
+              q: '¿El sistema funciona para terrazas con aforo separado?',
+              a: 'Sí. Puedes crear zonas diferenciadas como sala interior, terraza o privado, cada una con su propio aforo. Dentro de cada turno, el sistema gestiona el cupo por zona de forma independiente. El comensal puede elegir zona al reservar si así lo configuras, o puedes dejar la asignación de mesa a criterio del restaurante.'
+            }
+          ];
+
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -34,78 +53,12 @@ const schema = {
       ]
     },
     {
-      '@type': 'HowTo',
-      name: 'Cómo gestionar los turnos de comida y cena en un restaurante sin depender de TheFork',
-      description: 'Guía práctica para configurar turnos, lista de espera digital y cobro de depósito en grupos grandes con un sistema de reservas propio para restaurantes.',
-      totalTime: 'PT45M',
-      estimatedCost: {
-        '@type': 'MonetaryAmount',
-        currency: 'EUR',
-        value: '39'
-      },
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Configura los turnos de comida y cena con sus aforos',
-          text: 'Define cada turno (comida 13:00-15:30, cena 20:30-23:00) con su propio aforo máximo de comensales. El sistema bloqueará automáticamente nuevas reservas cuando se alcance el límite de cada turno, sin que tengas que controlarlo manualmente.'
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'Activa la lista de espera digital',
-          text: 'Cuando un turno está completo, el sistema puede ofrecer al comensal unirse a la lista de espera. Si se produce una cancelación, el sistema avisa al siguiente de la lista de forma automática por WhatsApp o email.'
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'Configura el depósito para reservas de grupos grandes',
-          text: 'Activa el cobro de un depósito (fijo o por comensal) para reservas a partir de un número de personas que determines, por ejemplo 8 o más comensales. El comensal abona el depósito con tarjeta al confirmar la reserva online.'
-        },
-        {
-          '@type': 'HowToStep',
-          position: 4,
-          name: 'Publica el botón de reserva en tu web y redes sociales',
-          text: 'Incrusta el widget de reservas en tu web o comparte el enlace directo en Instagram, Google Business Profile y en el menú de WhatsApp. Los comensales reservan directamente contigo, sin comisión para ningún intermediario.'
-        }
-      ]
-    },
-    {
       '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: '¿Puedo tener turnos de comida y cena con aforos distintos?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí. En el plan Restaurante de Agenda de Reservas puedes configurar cada turno de forma independiente con su propio aforo máximo de comensales. Así el turno de comida puede tener un aforo diferente al de cena, por ejemplo por disponibilidad de terraza o por configuración de sala.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Cómo aviso a los comensales con recordatorio automático?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'El sistema envía recordatorios automáticos por email y, con el módulo de WhatsApp Business API (+%price:addon_whatsapp.monthly%€/mes), también por WhatsApp. Puedes configurar el momento del envío: habitualmente 24 horas antes y 2 horas antes de la reserva. El comensal puede confirmar o cancelar directamente desde el mensaje.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Puedo cobrar depósito solo para grupos grandes?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí. Puedes configurar el cobro de depósito únicamente cuando la reserva supera un número de comensales que determines (por ejemplo, a partir de 8 personas). Para reservas individuales o de pareja no se aplica ningún cargo, y el cliente lo vive como algo natural y razonable.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿El sistema funciona para terrazas con aforo separado?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí. Puedes crear zonas diferenciadas (sala interior, terraza, privado) con sus propios aforos. El comensal puede elegir zona al reservar o dejarla a criterio del restaurante. Cada zona gestiona su propio cupo dentro del turno.'
-          }
-        }
-      ]
+      mainEntity: faqItems.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a.replace(/<[^>]+>/g, '') }
+      }))
     }
   ]
 };
@@ -503,24 +456,7 @@ const schema = {
         </h2>
 
         <div class="space-y-4">
-          {[
-            {
-              q: '¿Puedo tener turnos de comida y cena con aforos distintos?',
-              a: 'Sí. En el plan Restaurante de Agenda de Reservas cada turno tiene su propio aforo independiente. El turno de comida puede tener 60 comensales y el de cena 80, por ejemplo, sin que un turno afecte al otro. También puedes tener aforos distintos para días entre semana y fin de semana.'
-            },
-            {
-              q: '¿Cómo aviso a los comensales con recordatorio automático?',
-              a: 'El sistema envía recordatorios por email automáticamente sin configuración adicional. Con el módulo de WhatsApp Business API (+%price:addon_whatsapp.monthly%€/mes), los recordatorios se envían también por WhatsApp. Puedes elegir el momento del envío: 24 horas antes, 2 horas antes o ambos. El comensal puede confirmar o cancelar directamente desde el mensaje de WhatsApp.'
-            },
-            {
-              q: '¿Puedo cobrar depósito solo para grupos grandes?',
-              a: 'Sí, es una de las configuraciones más habituales. Defines el umbral de comensales a partir del cual se activa el depósito, por ejemplo 8 personas, y el importe (fijo por reserva o por comensal). Para reservas por debajo de ese umbral no se aplica ningún cargo. El comensal abona el depósito con tarjeta al confirmar la reserva online.'
-            },
-            {
-              q: '¿El sistema funciona para terrazas con aforo separado?',
-              a: 'Sí. Puedes crear zonas diferenciadas como sala interior, terraza o privado, cada una con su propio aforo. Dentro de cada turno, el sistema gestiona el cupo por zona de forma independiente. El comensal puede elegir zona al reservar si así lo configuras, o puedes dejar la asignación de mesa a criterio del restaurante.'
-            }
-          ].map((faq) => (
+          {faqItems.map((faq) => (
             <details class="group bg-white border border-gray-200 rounded-xl overflow-hidden">
               <summary class="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer font-semibold text-gray-900 list-none hover:bg-gray-50 transition-colors">
                 <span>{faq.q}</span>

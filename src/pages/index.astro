@@ -7,7 +7,6 @@ import ProblemSolution from '../components/ProblemSolution.astro';
 import FeatureShowcase from '../components/FeatureShowcase.astro';
 import PricingV2 from '../components/PricingV2.astro';
 import FAQ from '../components/FAQ.astro';
-import AdvancedSEO from '../components/AdvancedSEO.astro';
 
 // Import Apple Design System
 import '../styles/apple-design.css';
@@ -85,63 +84,17 @@ const schema = {
       name: 'Agenda de Reservas',
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Web',
-      softwareVersion: '2.0',
       offers: {
         '@type': 'Offer',
         price: '%price:service_business.monthly%',
         priceCurrency: 'EUR',
-        priceValidUntil: '2027-12-31',
-        availability: 'https://schema.org/InStock'
       },
-      description: home.aiDescription,
-      featureList: 'Reservas online 24/7, Recordatorios automáticos por email, CRM de clientes, Encuestas de satisfacción, Estadísticas y dashboard, WhatsApp Business, Asistente con IA y Cobros online disponibles como módulos adicionales'
-    },
-    {
-      '@type': 'WebSite',
-      '@id': 'https://agendadereservas.com/#website',
-      name: 'Agenda de Reservas',
-      url: 'https://agendadereservas.com',
-      potentialAction: {
-        '@type': 'SearchAction',
-        target: 'https://agendadereservas.com/search/?q={search_term_string}',
-        'query-input': 'required name=search_term_string'
-      }
-    },
-    {
-      '@type': 'Organization',
-      '@id': 'https://agendadereservas.com/#organization',
-      name: 'Agenda de Reservas',
-      url: 'https://agendadereservas.com',
-      logo: 'https://agendadereservas.com/favicon.svg',
-      description: 'Software de gestión de citas y reservas para negocios de servicios',
-      foundingDate: '2023',
-      address: {
-        '@type': 'PostalAddress',
-        addressCountry: 'ES',
-        addressLocality: 'Santiago de Compostela'
-      },
-      contactPoint: {
-        '@type': 'ContactPoint',
-        contactType: 'customer support',
-        email: 'soporte@agendadereservas.com',
-        availableLanguage: ['Spanish', 'English']
-      },
-      sameAs: [
-        'https://twitter.com/agendadereservas',
-        'https://linkedin.com/company/agendadereservas',
-        'https://instagram.com/agendadereservas'
-      ]
     }
   ]
 };
 ---
 
 <Layout title={title} description={description} aiDescription={home.aiDescription} schema={schema}>
-  <AdvancedSEO type="service" data={{
-    name: 'Agenda de Reservas - Software de Gestión de Citas',
-    description: description,
-    url: '/'
-  }} />
   
   <Header />
   

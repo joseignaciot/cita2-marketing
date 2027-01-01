@@ -7,6 +7,25 @@ const pageTitle = 'Cobrar depósito en reservas de restaurante: guía completa (
 const pageDescription = 'Cómo configurar y comunicar el cobro de anticipos en tu restaurante: cuánto pedir, cuándo activarlo, qué política de cancelación aplicar y cómo automatizarlo sin comisiones.';
 const canonicalUrl = 'https://agendadereservas.com/guias/depositos-reservas-restaurante/';
 
+const faqItems = [
+            {
+              q: '¿Es legal cobrar un depósito por una reserva de restaurante en España?',
+              a: 'Sí, es completamente legal. La reserva con depósito es un acuerdo contractual entre el restaurante y el comensal. Para que sea válido y exigible, la política debe estar informada de forma clara y visible antes de que el cliente realice el pago, y el comensal debe aceptarla expresamente (mediante el botón de confirmación de la reserva online). La retención del depósito ante un incumplimiento del cliente es válida bajo el derecho de obligaciones español siempre que se cumplan esos requisitos de transparencia previa.'
+            },
+            {
+              q: '¿Puedo cobrar depósito solo para ciertos días o tipos de reserva?',
+              a: 'Sí. En Agenda de Reservas puedes configurar el cobro de depósito de forma selectiva: solo para grupos que superen un número de personas, solo para determinados turnos o servicios, o solo para fechas especiales. No es un interruptor global: tienes control granular sobre cuándo aplica y cuándo no, sin necesidad de hacer cambios manuales cada vez.'
+            },
+            {
+              q: '¿Qué pasa si el cliente hace una contracargo (chargeback) al banco?',
+              a: 'Stripe gestiona el proceso de disputa. La clave es tener documentación clara: el email de confirmación con la política de cancelación aceptada, el registro de la reserva y la evidencia de que el cliente no se presentó o canceló fuera de plazo. Agenda de Reservas registra toda la trazabilidad de la reserva, lo que facilita la defensa ante una disputa. La tasa de contracargos en depósitos de restaurante bien documentados es muy baja.'
+            },
+            {
+              q: '¿El comensal puede pagar el depósito con Bizum o transferencia?',
+              a: 'La integración con Stripe de Agenda de Reservas procesa pagos con tarjeta (débito y crédito) y, dependiendo de la configuración de tu cuenta Stripe, también puede aceptar otros métodos como transferencia SEPA o Apple Pay / Google Pay. Bizum no está disponible como método de pago en la pasarela actual. Para grupos que prefieran otros métodos, puedes gestionar el cobro manual del depósito fuera del sistema y marcar la reserva como "depósito recibido" desde el panel.'
+            }
+          ];
+
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -34,78 +53,12 @@ const schema = {
       ]
     },
     {
-      '@type': 'HowTo',
-      name: 'Cómo configurar el cobro de depósito en reservas de restaurante',
-      description: 'Guía práctica para activar el cobro automático de anticipos en reservas de grupos o eventos, definir la política de reembolso y comunicarla sin perder clientes.',
-      totalTime: 'PT30M',
-      estimatedCost: {
-        '@type': 'MonetaryAmount',
-        currency: 'EUR',
-        value: '57'
-      },
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Define el umbral y el importe del depósito',
-          text: 'Decide a partir de cuántos comensales se activa el depósito (habitualmente 8 o más personas) y el importe: fijo por reserva (p. ej. 50€) o por comensal (p. ej. 10€/persona). El sistema solo pedirá el depósito cuando la reserva supere ese umbral.'
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'Activa el módulo de Cobros Online (Stripe)',
-          text: 'En el panel de Agenda de Reservas, ve a Configuración > Módulos y activa el módulo de Cobros Online (%price:addon_payments.monthly%€/mes). Conecta tu cuenta de Stripe en menos de cinco minutos: los cobros llegan directamente a tu cuenta bancaria, sin intermediarios.'
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'Configura la política de cancelación y reembolso',
-          text: 'Define el plazo de cancelación con devolución completa (p. ej. 48 horas antes) y qué ocurre si se cancela fuera de plazo (depósito perdido o descuento parcial). Esta política queda visible para el comensal durante el proceso de reserva y en el email de confirmación.'
-        },
-        {
-          '@type': 'HowToStep',
-          position: 4,
-          name: 'Publica y comunica la política en todos tus canales',
-          text: 'Añade un texto claro en tu web, en el widget de reservas y en tu perfil de Google Business Profile. Usa siempre el encuadre positivo: "Tu mesa queda garantizada con un anticipo de X€ descontable del total". Evita el lenguaje de "cobro de penalización".'
-        }
-      ]
-    },
-    {
       '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: '¿Cuándo tiene sentido cobrar depósito en un restaurante?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Tiene sentido cobrar depósito en tres situaciones claras: grupos de 8 o más comensales, eventos privados (cumpleaños, celebraciones, menús cerrados) y reservas en fechas de alta demanda como Nochevieja, San Valentín o Semana Santa. Para reservas habituales de dos o cuatro personas, el depósito genera fricción innecesaria y no está justificado.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Cuánto cobrar de depósito en un restaurante: por persona, por mesa o porcentaje del menú?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'La fórmula más habitual en restaurantes españoles es entre 10€ y 15€ por comensal para grupos, o el 30%-50% del menú cerrado cuando ya se conoce el importe total. Para reservas de eventos completos (sala privada), el prepago del 100% del menú elimina completamente el riesgo de no-show. El importe debe ser lo suficientemente alto para que el compromiso sea real, pero no tan alto como para ser un obstáculo.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Cómo comunicar la política de depósito sin espantar clientes?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'La clave es el encuadre: presentar el depósito como una garantía de disponibilidad de mesa, no como una penalización. El mensaje "Tu reserva queda confirmada y tu mesa garantizada con un anticipo de X€ que se descuenta de tu consumición" convierte el cobro en un beneficio para el cliente. Mostrar la política de cancelación de forma clara y honesta, antes de que el cliente pague, reduce las quejas y aumenta la confianza.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Qué pasa con el depósito si el cliente cancela?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Depende de la política que definas. La práctica más habitual es: devolución completa si se cancela con más de 48 horas de antelación, y depósito no reembolsable si la cancelación es en las últimas 24-48 horas o en caso de no presentación. Los reembolsos se gestionan desde el panel de Agenda de Reservas en un clic, y el dinero vuelve al cliente en 5-10 días hábiles según el banco.'
-          }
-        }
-      ]
+      mainEntity: faqItems.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a }
+      }))
     }
   ]
 };
@@ -628,24 +581,7 @@ const schema = {
         </h2>
 
         <div class="space-y-4">
-          {[
-            {
-              q: '¿Es legal cobrar un depósito por una reserva de restaurante en España?',
-              a: 'Sí, es completamente legal. La reserva con depósito es un acuerdo contractual entre el restaurante y el comensal. Para que sea válido y exigible, la política debe estar informada de forma clara y visible antes de que el cliente realice el pago, y el comensal debe aceptarla expresamente (mediante el botón de confirmación de la reserva online). La retención del depósito ante un incumplimiento del cliente es válida bajo el derecho de obligaciones español siempre que se cumplan esos requisitos de transparencia previa.'
-            },
-            {
-              q: '¿Puedo cobrar depósito solo para ciertos días o tipos de reserva?',
-              a: 'Sí. En Agenda de Reservas puedes configurar el cobro de depósito de forma selectiva: solo para grupos que superen un número de personas, solo para determinados turnos o servicios, o solo para fechas especiales. No es un interruptor global: tienes control granular sobre cuándo aplica y cuándo no, sin necesidad de hacer cambios manuales cada vez.'
-            },
-            {
-              q: '¿Qué pasa si el cliente hace una contracargo (chargeback) al banco?',
-              a: 'Stripe gestiona el proceso de disputa. La clave es tener documentación clara: el email de confirmación con la política de cancelación aceptada, el registro de la reserva y la evidencia de que el cliente no se presentó o canceló fuera de plazo. Agenda de Reservas registra toda la trazabilidad de la reserva, lo que facilita la defensa ante una disputa. La tasa de contracargos en depósitos de restaurante bien documentados es muy baja.'
-            },
-            {
-              q: '¿El comensal puede pagar el depósito con Bizum o transferencia?',
-              a: 'La integración con Stripe de Agenda de Reservas procesa pagos con tarjeta (débito y crédito) y, dependiendo de la configuración de tu cuenta Stripe, también puede aceptar otros métodos como transferencia SEPA o Apple Pay / Google Pay. Bizum no está disponible como método de pago en la pasarela actual. Para grupos que prefieran otros métodos, puedes gestionar el cobro manual del depósito fuera del sistema y marcar la reserva como "depósito recibido" desde el panel.'
-            }
-          ].map((faq) => (
+          {faqItems.map((faq) => (
             <details class="group bg-white border border-gray-200 rounded-xl overflow-hidden">
               <summary class="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer font-semibold text-gray-900 list-none hover:bg-gray-50 transition-colors">
                 <span>{faq.q}</span>

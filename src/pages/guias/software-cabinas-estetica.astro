@@ -7,6 +7,21 @@ const pageTitle = 'Software para gestionar cabinas de estética en 2026 | Guía'
 const pageDescription = 'Cómo gestionar las cabinas, tratamientos y profesionales de tu centro de estética online. Reservas 24/7 y recordatorios incluidos; cobro de anticipo como módulo opcional.';
 const canonicalUrl = 'https://agendadereservas.com/guias/software-cabinas-estetica/';
 
+const faqItems = [
+            {
+              q: '¿Puedo gestionar varios tipos de cabina con diferente disponibilidad?',
+              a: 'Sí. Cada cabina se configura como un recurso independiente con su propio horario de disponibilidad. Puedes tener una cabina facial activa de lunes a sábado y una sala de masajes solo martes, jueves y sábado. El sistema solo ofrecerá reservas en los huecos en que la cabina específica esté disponible, sin posibilidad de solapamiento.'
+            },
+            {
+              q: '¿Funciona para spas con varios profesionales especializados?',
+              a: 'Sí. Puedes añadir todos los terapeutas con sus especialidades, disponibilidad horaria y cabinas asignadas. El cliente elige el tratamiento y el sistema muestra solo los profesionales que lo realizan en los huecos disponibles. Es la forma más eficiente de gestionar un equipo especializado sin conflictos de agenda ni solapamientos.'
+            },
+            {
+              q: '¿Cuánto tiempo tarda la configuración inicial?',
+              a: 'La configuración básica (cabinas, terapeutas, catálogo de tratamientos y horarios) se completa en menos de 45 minutos. El equipo de soporte en español de Agenda de Reservas responde en menos de 24 horas. La mayoría de centros de estética están operativos el mismo día que se registran.'
+            }
+          ];
+
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -34,64 +49,12 @@ const schema = {
       ]
     },
     {
-      '@type': 'HowTo',
-      name: 'Cómo gestionar las cabinas de estética con software de reservas',
-      description: 'Guía práctica para centros de estética y spas que quieren digitalizar la gestión de cabinas, terapeutas, anticipos y recordatorios automáticos.',
-      totalTime: 'PT45M',
-      estimatedCost: {
-        '@type': 'MonetaryAmount',
-        currency: 'EUR',
-        value: '29'
-      },
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Configura cada cabina como recurso independiente con su disponibilidad',
-          text: 'Define cada cabina del centro (cabina 1, cabina facial, sala de masajes…) como un recurso con su propio calendario. Asigna a cada terapeuta las cabinas que puede usar y los tratamientos que ofrece, con sus duraciones reales incluyendo tiempo de preparación entre cliente y cliente.'
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'Activa el calendario de terapeutas para evitar solapamientos',
-          text: 'Configura la disponibilidad horaria de cada terapeuta y vincula su agenda a las cabinas asignadas. El sistema cruzará ambos calendarios y solo mostrará huecos donde haya terapeuta disponible Y cabina libre, eliminando los solapamientos manuales.'
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'Configura recordatorios adaptados a la duración de cada tratamiento',
-          text: 'Para tratamientos de 60 minutos o más, programa un recordatorio de preparación (lo que el cliente debe hacer antes: no depilarse, no aplicar cremas, acudir con ropa cómoda). Combínalo con el recordatorio estándar de confirmación 24 horas antes y el de último aviso 2 horas antes.'
-        }
-      ]
-    },
-    {
       '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: '¿Puedo gestionar varios tipos de cabina con diferente disponibilidad?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí. Cada cabina se configura como un recurso independiente con su propio horario de disponibilidad. Puedes tener una cabina facial activa de lunes a sábado y una sala de masajes solo martes, jueves y sábado. El sistema solo ofrecerá reservas en los huecos en que la cabina específica esté disponible.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Funciona para spas con varios profesionales especializados?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí. Puedes añadir todos los terapeutas con sus especialidades y disponibilidad horaria. El cliente elige el tratamiento y el sistema solo muestra los profesionales que lo realizan y los huecos en que están libres. Es la forma más eficiente de gestionar un equipo especializado sin conflictos de agenda.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Cuánto tiempo tarda la configuración inicial?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'La configuración básica (cabinas, terapeutas, catálogo de tratamientos y horarios) se completa en menos de 45 minutos. Con el apoyo del equipo de soporte en español de Agenda de Reservas, la mayoría de centros de estética están operativos el mismo día del registro.'
-          }
-        }
-      ]
+      mainEntity: faqItems.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a }
+      }))
     }
   ]
 };
@@ -469,20 +432,7 @@ const schema = {
         </h2>
 
         <div class="space-y-4">
-          {[
-            {
-              q: '¿Puedo gestionar varios tipos de cabina con diferente disponibilidad?',
-              a: 'Sí. Cada cabina se configura como un recurso independiente con su propio horario de disponibilidad. Puedes tener una cabina facial activa de lunes a sábado y una sala de masajes solo martes, jueves y sábado. El sistema solo ofrecerá reservas en los huecos en que la cabina específica esté disponible, sin posibilidad de solapamiento.'
-            },
-            {
-              q: '¿Funciona para spas con varios profesionales especializados?',
-              a: 'Sí. Puedes añadir todos los terapeutas con sus especialidades, disponibilidad horaria y cabinas asignadas. El cliente elige el tratamiento y el sistema muestra solo los profesionales que lo realizan en los huecos disponibles. Es la forma más eficiente de gestionar un equipo especializado sin conflictos de agenda ni solapamientos.'
-            },
-            {
-              q: '¿Cuánto tiempo tarda la configuración inicial?',
-              a: 'La configuración básica (cabinas, terapeutas, catálogo de tratamientos y horarios) se completa en menos de 45 minutos. El equipo de soporte en español de Agenda de Reservas responde en menos de 24 horas. La mayoría de centros de estética están operativos el mismo día que se registran.'
-            }
-          ].map(faq => (
+          {faqItems.map(faq => (
             <details class="group bg-white border border-gray-200 rounded-xl overflow-hidden">
               <summary class="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer font-semibold text-gray-900 list-none hover:bg-gray-50 transition-colors">
                 <span>{faq.q}</span>

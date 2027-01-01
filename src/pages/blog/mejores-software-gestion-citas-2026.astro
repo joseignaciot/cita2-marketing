@@ -4,7 +4,7 @@ import { prices } from '../../lib/pricing.js';
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
-import AdvancedSEO from '../../components/AdvancedSEO.astro';
+import ArticleSchema from '../../components/ArticleSchema.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import Icon from '../../components/Icon.astro';
 import { Check, Trophy, X, Star } from '@lucide/astro';
@@ -122,7 +122,7 @@ const faqs = [
 ---
 
 <Layout title={pageTitle} description={pageDescription} canonicalUrl={canonicalUrl} ogType="article">
-  <AdvancedSEO type="article" data={articleData} />
+  <ArticleSchema data={{ ...articleData, title: 'Mejor Software de Gestión de Citas 2026' }} />
   <Header />
   
   <main class="pt-24">
@@ -271,7 +271,6 @@ const faqs = [
         </div>
 
         {/* How to Choose */}
-        <AdvancedSEO type="howto" data={howToData} />
         <div class="bg-gray-50 rounded-2xl p-8 mb-16">
           <h2 class="text-title text-gray-900 mb-8 text-center">Cómo elegir el software perfecto para tu negocio</h2>
           <div class="space-y-6">

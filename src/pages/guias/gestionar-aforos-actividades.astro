@@ -7,6 +7,25 @@ const pageTitle = 'Cómo gestionar aforos y reservas de actividades turísticas 
 const pageDescription = 'Gestiona cupos, actividades en varios idiomas y guías asignados desde tu propia web. Sin comisiones de Bókun ni de Viator. Guía para turismo activo.';
 const canonicalUrl = 'https://agendadereservas.com/guias/gestionar-aforos-actividades/';
 
+const faqItems = [
+            {
+              q: '¿Puedo tener distintos precios por idioma o temporada?',
+              a: 'Sí. Puedes crear tarifas diferenciadas por temporada (alta, media, baja) y aplicar precios distintos según el tipo de participante (adulto, niño, senior). Para idiomas, lo habitual es crear la misma actividad en dos variantes —por ejemplo, "tour en español" y "tour in English"— con sus propios cupos y precios, de modo que el cliente elija el idioma desde el primer paso de la reserva.'
+            },
+            {
+              q: '¿Cómo gestiono los pagos anticipados para grupos?',
+              a: 'En el plan Turismo de Agenda de Reservas puedes activar el cobro al reservar mediante tarjeta de crédito (Stripe integrado) en cualquier actividad. Para grupos puedes pedir el pago completo o un depósito configurable como importe fijo o porcentaje del total. El saldo pendiente se puede cobrar el día de la actividad desde el panel del operador.'
+            },
+            {
+              q: '¿El software se integra con Viator o GetYourGuide?',
+              a: 'Agenda de Reservas no tiene channel manager directo con Viator ni GetYourGuide. La estrategia recomendada para reducir la dependencia de comisiones es usar esos canales como escaparate de captación y dirigir a los clientes a tu web para la siguiente reserva, donde no pagas comisión. Así recuperas el margen de 20-30% que se llevan los canales y construyes una base de clientes propios.'
+            },
+            {
+              q: '¿Funciona para rutas de senderismo con cupos por fecha?',
+              a: 'Sí. Puedes crear la ruta como una actividad con cupo máximo por salida (por ejemplo, 12 personas) y programar las fechas disponibles con su horario de inicio. El sistema cierra automáticamente la inscripción cuando se alcanza el aforo y puede mostrar un aviso de "últimas plazas" cuando queden pocas disponibles para incentivar la reserva.'
+            }
+          ];
+
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -34,78 +53,12 @@ const schema = {
       ]
     },
     {
-      '@type': 'HowTo',
-      name: 'Cómo gestionar aforos y reservas de actividades turísticas',
-      description: 'Guía práctica para operadores de turismo activo: configurar cupos por actividad, asignar guías, gestionar idiomas y reducir la dependencia de canales con comisión.',
-      totalTime: 'PT45M',
-      estimatedCost: {
-        '@type': 'MonetaryAmount',
-        currency: 'EUR',
-        value: '29'
-      },
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Define el catálogo de actividades con sus cupos máximos',
-          text: 'Crea cada actividad con nombre, duración, descripción, precio por persona y aforo máximo por salida. Para rutas con cupos muy limitados (kayak, espeleología, escalada) el aforo es el campo más crítico porque protege la seguridad y la calidad de la experiencia.'
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'Configura las salidas por fecha y hora con control de plazas',
-          text: 'Programa las salidas disponibles con su horario. El sistema descuenta automáticamente cada plaza reservada del cupo disponible y cierra la fecha cuando se llena. Puedes fijar un mínimo de participantes por salida para decidir si la actividad se realiza o no.'
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'Asigna guías a cada salida y configura sus disponibilidades',
-          text: 'Cada guía tiene su propio perfil con los idiomas en que puede conducir la actividad y los días en que está disponible. Al programar una salida puedes asignarle un guía concreto; el sistema bloquea esa franja en su agenda y evita conflictos de doble asignación.'
-        },
-        {
-          '@type': 'HowToStep',
-          position: 4,
-          name: 'Activa el cobro de anticipo o pago completo al reservar',
-          text: 'Para grupos y para actividades con cupos pequeños, el pago anticipado elimina prácticamente las cancelaciones tardías. Configura si quieres cobrar el importe completo o un depósito (por ejemplo, el 30%) en el momento de la reserva online.'
-        }
-      ]
-    },
-    {
       '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: '¿Puedo tener distintos precios por idioma o temporada?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí. Puedes crear tarifas diferenciadas por temporada (alta, media, baja) y aplicar precios distintos según el tipo de participante (adulto, niño, senior). Para idiomas, lo habitual es crear la misma actividad en dos variantes (tour en español / tour in English) con sus propios cupos y precios, de modo que el cliente elija idioma desde el primer paso.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Cómo gestiono los pagos anticipados para grupos?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'En el plan Turismo de Agenda de Reservas puedes activar el cobro al reservar (tarjeta de crédito vía Stripe) en cualquier actividad. Para grupos puedes pedir el pago completo o un depósito configurable (importe fijo o porcentaje). El saldo pendiente puede cobrarse el día de la actividad en el sistema de caja integrado.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿El software se integra con Viator o GetYourGuide?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Agenda de Reservas no tiene integración directa de channel manager con Viator ni GetYourGuide. La estrategia recomendada es usar esos canales para captar nuevos clientes y dirigirlos a tu propia web para la siguiente reserva, donde no pagas comisión. Así controlas los datos de cliente y eliminas la dependencia de los canales a largo plazo.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿Funciona para rutas de senderismo con cupos por fecha?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí. Puedes crear la ruta como una actividad con cupo máximo por salida (por ejemplo, 12 personas) y programar las fechas disponibles con su horario de inicio. El sistema cierra automáticamente la inscripción cuando se alcanza el aforo y puede mostrar un aviso de "plazas limitadas" cuando queden pocas disponibles para incentivar la reserva.'
-          }
-        }
-      ]
+      mainEntity: faqItems.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a }
+      }))
     }
   ]
 };
@@ -512,24 +465,7 @@ const schema = {
         </h2>
 
         <div class="space-y-4">
-          {[
-            {
-              q: '¿Puedo tener distintos precios por idioma o temporada?',
-              a: 'Sí. Puedes crear tarifas diferenciadas por temporada (alta, media, baja) y aplicar precios distintos según el tipo de participante (adulto, niño, senior). Para idiomas, lo habitual es crear la misma actividad en dos variantes —por ejemplo, "tour en español" y "tour in English"— con sus propios cupos y precios, de modo que el cliente elija el idioma desde el primer paso de la reserva.'
-            },
-            {
-              q: '¿Cómo gestiono los pagos anticipados para grupos?',
-              a: 'En el plan Turismo de Agenda de Reservas puedes activar el cobro al reservar mediante tarjeta de crédito (Stripe integrado) en cualquier actividad. Para grupos puedes pedir el pago completo o un depósito configurable como importe fijo o porcentaje del total. El saldo pendiente se puede cobrar el día de la actividad desde el panel del operador.'
-            },
-            {
-              q: '¿El software se integra con Viator o GetYourGuide?',
-              a: 'Agenda de Reservas no tiene channel manager directo con Viator ni GetYourGuide. La estrategia recomendada para reducir la dependencia de comisiones es usar esos canales como escaparate de captación y dirigir a los clientes a tu web para la siguiente reserva, donde no pagas comisión. Así recuperas el margen de 20-30% que se llevan los canales y construyes una base de clientes propios.'
-            },
-            {
-              q: '¿Funciona para rutas de senderismo con cupos por fecha?',
-              a: 'Sí. Puedes crear la ruta como una actividad con cupo máximo por salida (por ejemplo, 12 personas) y programar las fechas disponibles con su horario de inicio. El sistema cierra automáticamente la inscripción cuando se alcanza el aforo y puede mostrar un aviso de "últimas plazas" cuando queden pocas disponibles para incentivar la reserva.'
-            }
-          ].map((faq) => (
+          {faqItems.map((faq) => (
             <details class="group bg-white border border-gray-200 rounded-xl overflow-hidden">
               <summary class="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer font-semibold text-gray-900 list-none hover:bg-gray-50 transition-colors">
                 <span>{faq.q}</span>
