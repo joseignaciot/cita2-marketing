@@ -34,7 +34,7 @@ const navItems = [
   <nav class="max-w-7xl mx-auto container-padding">
     <div class="flex items-center justify-between h-16 md:h-20">
       <!-- Logo -->
-      <a href="/" class="flex items-center gap-2">
+      <a href="/" class="flex items-center gap-2 whitespace-nowrap">
         <div class="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center">
           <span class="text-white font-bold text-lg">A</span>
         </div>
@@ -42,7 +42,7 @@ const navItems = [
       </a>
 
       <!-- Desktop Nav -->
-      <div class="hidden lg:flex items-center gap-8">
+      <div class="hidden lg:flex items-center gap-5 xl:gap-8 whitespace-nowrap">
         {navItems.map((item) => (
           item.hasDropdown ? (
             <div class="relative group">
@@ -85,7 +85,7 @@ const navItems = [
       </div>
 
       <!-- CTA Buttons -->
-      <div class="hidden lg:flex items-center gap-4">
+      <div class="hidden lg:flex items-center gap-3 xl:gap-4 whitespace-nowrap">
         <a
           href="https://app.agendadereservas.com"
           class="text-sm font-medium text-gray-600 hover:text-gray-900"
