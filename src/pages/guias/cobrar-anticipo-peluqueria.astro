@@ -205,12 +205,6 @@ const schema = {
           </div>
         </div>
 
-        <div class="bg-blue-50 border-l-4 border-blue-600 rounded-r-xl p-5">
-          <p class="text-blue-900 font-medium">
-            "Tuve miedo de que los clientes se molestaran cuando empecé a pedir la seña para coloraciones. Solo dos de más de cien lo cuestionaron. El resto lo entendió al vuelo, sobre todo cuando les expliqué que así su cita quedaba garantizada."
-          </p>
-          <p class="text-blue-700 text-sm mt-2">— Marta G., propietaria de peluquería en Valencia (cliente de Agenda de Reservas)</p>
-        </div>
       </section>
 
       <!-- Sección 2: Cuánto cobrar -->
@@ -305,7 +299,7 @@ const schema = {
             {
               num: '3',
               title: 'Activa el módulo de Cobros Online',
-              body: 'Con el módulo opcional de Cobros Online (+<span data-price-key="addon_payments.monthly">18</span>€/mes) activado, el cliente introduce sus datos de tarjeta al confirmar la reserva, en un entorno seguro (PCI-DSS). No necesitas terminal físico ni gestionar cobros manualmente. El anticipo se descuenta del total al finalizar el servicio.'
+              body: 'Con el módulo opcional de Cobros Online (+%price:addon_payments.monthly%€/mes) activado, el cliente introduce sus datos de tarjeta al confirmar la reserva, en un entorno seguro (PCI-DSS). No necesitas terminal físico ni gestionar cobros manualmente. El anticipo se descuenta del total al finalizar el servicio.'
             },
             {
               num: '4',
@@ -463,52 +457,9 @@ const schema = {
           Sí, de forma significativa. La combinación de anticipo y recordatorio automático es la estrategia más efectiva para reducir ausencias en el sector de la belleza. El anticipo actúa como compromiso económico; el recordatorio elimina los olvidos.
         </p>
         <p class="text-gray-700 mb-6 leading-relaxed">
-          Los datos del sector de la belleza en Europa son consistentes: la tasa de no-show sin ninguna medida se sitúa entre el 15% y el 25%. Con recordatorios automáticos baja al 5-8%. Al añadir anticipo, desciende por debajo del 3% en la mayoría de negocios.
+          Los recordatorios evitan los olvidos y el anticipo añade un compromiso económico.
         </p>
 
-        <!-- Tabla no-shows -->
-        <div class="overflow-x-auto rounded-2xl border border-gray-200 shadow-sm mb-4">
-          <table class="w-full text-left text-sm">
-            <thead>
-              <tr class="bg-gray-50 border-b border-gray-200">
-                <th class="py-4 px-5 font-semibold text-gray-900">Tipo de negocio</th>
-                <th class="py-4 px-5 font-semibold text-red-700">Sin anticipo (tasa no-show)</th>
-                <th class="py-4 px-5 font-semibold text-green-700">Con anticipo (tasa no-show)</th>
-                <th class="py-4 px-5 font-semibold text-gray-600">Reducción estimada</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-gray-100">
-              <tr class="hover:bg-gray-50 transition-colors">
-                <td class="py-4 px-5 font-medium text-gray-900">Peluquería</td>
-                <td class="py-4 px-5 text-red-700 font-medium">15-22%</td>
-                <td class="py-4 px-5 text-green-700 font-medium">2-4%</td>
-                <td class="py-4 px-5 text-gray-600">-80% aprox.</td>
-              </tr>
-              <tr class="hover:bg-gray-50 transition-colors">
-                <td class="py-4 px-5 font-medium text-gray-900">Barbería</td>
-                <td class="py-4 px-5 text-red-700 font-medium">18-25%</td>
-                <td class="py-4 px-5 text-green-700 font-medium">3-5%</td>
-                <td class="py-4 px-5 text-gray-600">-78% aprox.</td>
-              </tr>
-              <tr class="hover:bg-gray-50 transition-colors">
-                <td class="py-4 px-5 font-medium text-gray-900">Centro de estética</td>
-                <td class="py-4 px-5 text-red-700 font-medium">20-30%</td>
-                <td class="py-4 px-5 text-green-700 font-medium">2-5%</td>
-                <td class="py-4 px-5 text-gray-600">-85% aprox.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="text-xs text-gray-500 mb-6">
-          Estimaciones orientativas basadas en datos del sector de la belleza en Europa (fuentes: informes de gestión de citas en belleza, estudios de no-show en servicios de salud y bienestar 2023-2025). Los resultados individuales varían según tipo de clientela, canal de comunicación y configuración del negocio.
-        </p>
-
-        <div class="bg-blue-50 border-l-4 border-blue-600 rounded-r-xl p-5 mb-6">
-          <p class="text-blue-900 font-medium">
-            "El primer mes con anticipo activado para mechas y coloraciones pasamos de 8-10 no-shows semanales a menos de 2. El impacto económico fue inmediato: recuperamos más de 400€ mensuales en huecos que antes se quedaban vacíos."
-          </p>
-          <p class="text-blue-700 text-sm mt-2">— Lucía P., directora de peluquería, Madrid (cliente de Agenda de Reservas)</p>
-        </div>
 
         <p class="text-gray-700 leading-relaxed">
           Si quieres combinar el anticipo con otras tácticas, consulta nuestra guía sobre <a href="/guias/reducir-ausencias" class="text-blue-600 hover:underline font-medium">otras estrategias para reducir ausencias</a> en tu negocio, donde también abordamos recordatorios, listas de espera y confirmaciones activas.
@@ -533,7 +484,7 @@ const schema = {
             },
             {
               q: '¿Cómo cobro el anticipo online de forma segura?',
-              a: 'A través de un software de reservas con pasarela de pago certificada (PCI-DSS). El cliente introduce sus datos de tarjeta directamente en el formulario de reserva, en un entorno encriptado. Nunca debería ser necesario pedir el número de tarjeta por teléfono ni por WhatsApp, ya que no estarías cumpliendo los estándares de seguridad de pago. En Agenda de Reservas, esta pasarela se activa con el módulo opcional de Cobros Online (+<span data-price-key="addon_payments.monthly">18</span>€/mes), sin comisión adicional de Agenda de Reservas por reserva.'
+              a: 'A través de un software de reservas con pasarela de pago certificada (PCI-DSS). El cliente introduce sus datos de tarjeta directamente en el formulario de reserva, en un entorno encriptado. Nunca debería ser necesario pedir el número de tarjeta por teléfono ni por WhatsApp, ya que no estarías cumpliendo los estándares de seguridad de pago. En Agenda de Reservas, esta pasarela se activa con el módulo opcional de Cobros Online (+%price:addon_payments.monthly%€/mes), sin comisión adicional de Agenda de Reservas por reserva.'
             },
             {
               q: '¿Funciona el cobro de anticipo también para barberías?',
@@ -575,7 +526,7 @@ const schema = {
             </li>
             <li class="flex items-start gap-3">
               <svg class="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
-              <a href="/precios" class="text-blue-600 hover:underline font-medium">Planes desde <span data-price-key="service_business.monthly">29</span>€/mes sin comisiones</a>
+              <a href="/precios" class="text-blue-600 hover:underline font-medium">Planes desde %price:service_business.monthly%€/mes sin comisiones</a>
               <span class="text-gray-500 text-sm">— Comparativa de planes y funcionalidades incluidas</span>
             </li>
           </ul>
@@ -605,7 +556,7 @@ const schema = {
           </a>
         </div>
         <p class="text-blue-200 text-sm mt-6">
-          Desde <span data-price-key="service_business.monthly">29</span>€/mes · Sin comisiones · Soporte en español · RGPD europeo
+          Desde %price:service_business.monthly%€/mes · Sin comisiones · Soporte en español · RGPD europeo
         </p>
       </section>
 

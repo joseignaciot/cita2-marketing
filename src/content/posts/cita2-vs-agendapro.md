@@ -3,7 +3,7 @@ title: 'Agenda de Reservas vs AgendaPro: Comparativa honesta para peluquerías 2
 description: 'Análisis detallado y comparativa real entre Agenda de Reservas y AgendaPro. Precios, funcionalidades, ventajas y desventajas para elegir el mejor software para tu peluquería.'
 pubDate: 2025-03-20
 updatedDate: 2026-04-27
-author: 'Agenda de Reservas Team'
+author: 'Equipo de Agenda de Reservas'
 category: 'sectores'
 tags: ['comparativa', 'agendapro', 'peluquería', 'software gestión']
 featured: true
@@ -16,13 +16,13 @@ Elegir software de gestión para tu peluquería es una decisión importante. Vam
 
 | Característica | Agenda de Reservas | AgendaPro |
 |---|---|---|
-| **Precio mensual (base)** | <span data-price-key="service_business.monthly">29</span>€ plan base | Desde 49€/usuario |
+| **Precio mensual (base)** | %price:service_business.monthly%€ plan base | Desde 49€/usuario |
 | **Setup** | Rápido, presets por sector | Más configuración inicial |
-| **WhatsApp Business** | <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-check inline-block shrink-0 align-[-0.125em] text-green-600"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg> Módulo opcional +<span data-price-key="addon_whatsapp.monthly">28</span>€/mes | <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-x inline-block shrink-0 align-[-0.125em] text-red-500"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg> No disponible |
+| **WhatsApp Business** | <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-check inline-block shrink-0 align-[-0.125em] text-green-600"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg> Módulo opcional +%price:addon_whatsapp.monthly%€/mes | <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-x inline-block shrink-0 align-[-0.125em] text-red-500"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg> No disponible |
 | **Comisiones** | <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-x inline-block shrink-0 align-[-0.125em] text-red-500"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg> Ninguna | <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-x inline-block shrink-0 align-[-0.125em] text-red-500"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg> Ninguna |
 | **Soporte español** | <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-check inline-block shrink-0 align-[-0.125em] text-green-600"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg> Chat en tiempo real | <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-check inline-block shrink-0 align-[-0.125em] text-green-600"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg> Email/teléfono |
 | **App móvil** | <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-check inline-block shrink-0 align-[-0.125em] text-green-600"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg> Web app responsive | <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-check inline-block shrink-0 align-[-0.125em] text-green-600"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg> Nativa iOS/Android |
-| **Pagos online** | <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-check inline-block shrink-0 align-[-0.125em] text-green-600"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg> Stripe/Redsys (módulo opcional +<span data-price-key="addon_payments.monthly">18</span>€/mes) | <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-check inline-block shrink-0 align-[-0.125em] text-green-600"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg> Redsys/TPE |
+| **Pagos online** | <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-check inline-block shrink-0 align-[-0.125em] text-green-600"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg> Stripe/Redsys (módulo opcional +%price:addon_payments.monthly%€/mes) | <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-check inline-block shrink-0 align-[-0.125em] text-green-600"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg> Redsys/TPE |
 
 ## Análisis detallado
 
@@ -30,10 +30,10 @@ Elegir software de gestión para tu peluquería es una decisión importante. Vam
 
 **AgendaPro** cobra por "puesto de trabajo". Si tienes 3 empleados, pagas 3 licencias. Con precios desde 49€/mes por puesto, una peluquería con 3 sillas paga **147€/mes**.
 
-**Agenda de Reservas** tiene un plan base de **<span data-price-key="service_business.monthly">29</span>€/mes** para peluquerías, sin importar cuántos empleados tengas. Los módulos opcionales (WhatsApp +<span data-price-key="addon_whatsapp.monthly">28</span>€/mes, Cobros Online +<span data-price-key="addon_payments.monthly">18</span>€/mes) se añaden solo si los necesitas.
+**Agenda de Reservas** tiene un plan base de **%price:service_business.monthly%€/mes** para peluquerías, sin importar cuántos empleados tengas. Los módulos opcionales (WhatsApp +%price:addon_whatsapp.monthly%€/mes, Cobros Online +%price:addon_payments.monthly%€/mes) se añaden solo si los necesitas.
 
 **Ejemplo de coste total:**
-- Agenda de Reservas solo base (3 empleados): <span data-price-key="service_business.monthly">29</span>€/mes
+- Agenda de Reservas solo base (3 empleados): %price:service_business.monthly%€/mes
 - Agenda de Reservas con WhatsApp: <span data-price-calc="service_business.monthly+addon_whatsapp.monthly">57</span>€/mes
 - AgendaPro (3 empleados): 147€/mes
 
@@ -47,11 +47,11 @@ Con Agenda de Reservas, al registrarte seleccionas el tipo de negocio y cargamos
 
 ### WhatsApp Business: El diferenciador
 
-Agenda de Reservas ofrece integración con WhatsApp Business API como módulo opcional (+<span data-price-key="addon_whatsapp.monthly">28</span>€/mes). Permite recordatorios automáticos con alta tasa de apertura, confirmaciones y mensajes personalizados.
+Agenda de Reservas ofrece integración con WhatsApp Business API como módulo opcional (+%price:addon_whatsapp.monthly%€/mes). Permite recordatorios automáticos con alta tasa de apertura, confirmaciones y mensajes personalizados.
 
 AgendaPro no ofrece esta integración nativa.
 
-> **Nota:** El plan base de <span data-price-key="service_business.monthly">29</span>€ incluye recordatorios por email; el módulo de WhatsApp se contrata aparte.
+> **Nota:** El plan base de %price:service_business.monthly%€ incluye recordatorios por email; el módulo de WhatsApp se contrata aparte.
 
 ### App nativa vs. Web app
 

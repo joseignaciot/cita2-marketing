@@ -4,7 +4,6 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import HeroV2 from '../components/HeroV2.astro';
 import Features from '../components/Features.astro';
-import Testimonials from '../components/Testimonials.astro';
 import FAQ from '../components/FAQ.astro';
 import '../styles/apple-design.css';
 
@@ -12,7 +11,7 @@ import '../styles/apple-design.css';
 import content from '../content/sectors/veterinarias.json';
 import Icon from '../components/Icon.astro';
 import { Check, ClipboardList, Phone, NotebookPen, PawPrint, MessageCircle, Bell, Syringe, Globe, Smartphone, Dog } from '@lucide/astro';
-const { pageTitle, pageDescription, features, testimonials, faqs, heroTitle, heroSubtitle } = content;
+const { pageTitle, pageDescription, features, faqs, heroTitle, heroSubtitle } = content;
 const canonicalUrl = 'https://agendadereservas.com/veterinarias/';
 
 const schema = {
@@ -25,7 +24,7 @@ const schema = {
       operatingSystem: 'Web',
       offers: {
         '@type': 'Offer',
-        price: '29',
+        price: '%price:service_business.monthly%',
         priceCurrency: 'EUR',
         priceValidUntil: '2027-12-31'
       },
@@ -90,8 +89,8 @@ const schema = {
       <div class="container-apple">
         <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto text-center">
           {[
-            { stat: '−85%', label: 'ausencias con recordatorio automático de citas' },
-            { stat: '2.8', label: 'mascotas de media por cliente en España (INE 2024)' },
+            { stat: '24/7', label: 'reservas online, también fuera del horario de la clínica' },
+            { stat: '1', label: 'ficha por mascota, aunque compartan dueño' },
             { stat: '0€', label: 'coste adicional por añadir más veterinarios al equipo' }
           ].map(({ stat, label }) => (
             <div>
@@ -144,7 +143,7 @@ const schema = {
               </ul>
               <ul class="space-y-2">
                 <li><Icon icon={MessageCircle} size={16} /> WhatsApp Business separado de tu número personal (módulo opcional)</li>
-                <li><Icon icon={Bell} size={16} /> Recordatorio automático 24h antes — 0 olvidos</li>
+                <li><Icon icon={Bell} size={16} /> Recordatorio automático 24h antes</li>
                 <li><Icon icon={Syringe} size={16} /> Alerta automática de vacunas programada por mascota</li>
               </ul>
             </div>
@@ -152,12 +151,6 @@ const schema = {
         </div>
       </div>
     </section>
-
-    <Testimonials
-      title="Lo que dicen las clínicas veterinarias"
-      subtitle="Más de 60 clínicas veterinarias en España ya gestionan sus citas con Agenda de Reservas."
-      testimonials={testimonials}
-    />
 
     <FAQ
       title="Preguntas frecuentes para veterinarias"
@@ -172,7 +165,7 @@ const schema = {
           Más tiempo para tus pacientes.<br/>
           <span class="text-green-400">Menos tiempo al teléfono.</span>
         </h2>
-        <p class="text-gray-400 mb-8"><span data-price-key="service_business.monthly">29</span>€/mes · Sin límite de citas ni veterinarios · Prueba 15 días gratis</p>
+        <p class="text-gray-400 mb-8">%price:service_business.monthly%€/mes · Sin límite de citas ni veterinarios · Prueba 15 días gratis</p>
         <a href="https://app.agendadereservas.com" class="inline-block bg-white text-gray-900 font-bold px-10 py-4 rounded-2xl hover:bg-gray-100 transition-colors">
           Empezar prueba gratuita — sin tarjeta
         </a>

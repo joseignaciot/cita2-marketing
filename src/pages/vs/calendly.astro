@@ -28,7 +28,7 @@ const comparativa = [
   {
     feature: 'Precio mensual',
     calendly: 'Gratis (limitado) / desde 10 USD/usuario/mes',
-    agenda: `<span data-price-key="service_business.monthly">${svcPrice}</span>€/mes (plan fijo, todos los profesionales)`,
+    agenda: `%price:service_business.monthly%€/mes (plan fijo, todos los profesionales)`,
     winner: 'agenda',
   },
   {
@@ -46,7 +46,7 @@ const comparativa = [
   {
     feature: 'WhatsApp Business API',
     calendly: 'No — no integrado de forma nativa',
-    agenda: `Sí — disponible (+<span data-price-key="addon_whatsapp.monthly">${whatsappPrice}</span>€/mes)`,
+    agenda: `Sí — disponible (+%price:addon_whatsapp.monthly%€/mes)`,
     winner: 'agenda',
   },
   {
@@ -58,7 +58,7 @@ const comparativa = [
   {
     feature: 'TPV / cobro online',
     calendly: 'Stripe/PayPal (plan de pago)',
-    agenda: `Stripe integrado (+<span data-price-key="addon_payments.monthly">${pagosPrice}</span>€/mes)`,
+    agenda: `Stripe integrado (+%price:addon_payments.monthly%€/mes)`,
     winner: 'empate',
   },
   {
@@ -213,7 +213,7 @@ const schema = {
           </p>
           <p class="text-body text-lg mb-8">
             <strong>Agenda de Reservas</strong> sí cubre todo eso, desde
-            <strong class="text-blue-600"><span data-price-key="service_business.monthly">{svcPrice}</span>€/mes</strong>,
+            <strong class="text-blue-600">%price:service_business.monthly%€/mes</strong>,
             sin comisiones y con soporte humano en español.
           </p>
           <div class="flex flex-col sm:flex-row gap-4 justify-center">
@@ -348,7 +348,7 @@ const schema = {
             },
             {
               titulo: 'Sin recordatorios por WhatsApp',
-              desc: 'En Espana, WhatsApp es el canal de comunicacion predominante. El 90 % de los mensajes de WhatsApp se abren, frente al 20-30 % del email. Calendly no ofrece integracion nativa con WhatsApp Business API.',
+              desc: 'En Espana, WhatsApp es el canal de comunicacion predominante. Calendly no ofrece integracion nativa con WhatsApp Business API.',
               icon: 'chat',
             },
             {
@@ -490,7 +490,7 @@ const schema = {
           ¿Cual es la mejor alternativa a Calendly para negocios de servicios en Espana?
         </h2>
         <p class="text-gray-700 mb-8 text-lg">
-          Para negocios de servicios presenciales en Espana — peluquerias, clinicas, fisioterapeutas, spas, tatuadores, centros veterinarios — <strong>Agenda de Reservas es la alternativa mas completa a Calendly</strong>: esta en espanol, tiene soporte humano, gestiona multiples profesionales, incluye recordatorios por WhatsApp y cumple el RGPD con datos en la UE, desde <strong class="text-blue-600"><span data-price-key="service_business.monthly">{svcPrice}</span>€/mes sin comisiones</strong>.
+          Para negocios de servicios presenciales en Espana — peluquerias, clinicas, fisioterapeutas, spas, tatuadores, centros veterinarios — <strong>Agenda de Reservas es la alternativa mas completa a Calendly</strong>: esta en espanol, tiene soporte humano, gestiona multiples profesionales, incluye recordatorios por WhatsApp y cumple el RGPD con datos en la UE, desde <strong class="text-blue-600">%price:service_business.monthly%€/mes sin comisiones</strong>.
         </p>
         <div class="grid md:grid-cols-2 gap-6 mb-8">
           <div class="bg-gray-50 rounded-2xl p-7 border border-gray-200">
@@ -516,7 +516,7 @@ const schema = {
                 'Tienes un negocio de servicios presenciales en Espana.',
                 'Necesitas gestionar varios profesionales o recursos fisicos (cabinas, salas).',
                 'Quieres recordatorios automaticos por WhatsApp para reducir no-shows.',
-                'Necesitas soporte en espanol con respuesta en menos de 2 horas.',
+                'Necesitas soporte en espanol con respuesta en menos de 24 horas.',
                 'Requieres factura espanola con IVA y datos alojados en la UE.',
               ].map(item => (
                 <li class="flex items-start gap-2">
@@ -562,7 +562,7 @@ const schema = {
             },
             {
               q: '¿Que alternativa a Calendly recomiendan para negocios de servicios en Espana?',
-              a: 'Para negocios de servicios presenciales en Espana (peluquerias, clinicas, spas, fisioterapia, actividades turisticas), Agenda de Reservas es la alternativa mas completa: interfaz y soporte en espanol, recordatorios por WhatsApp Business, gestion de multiples profesionales, cobro online y servidores en la UE conformes al RGPD, desde <span data-price-key="service_business.monthly">29</span>€/mes sin comisiones por reserva.'
+              a: 'Para negocios de servicios presenciales en Espana (peluquerias, clinicas, spas, fisioterapia, actividades turisticas), Agenda de Reservas es la alternativa mas completa: interfaz y soporte en espanol, recordatorios por WhatsApp Business, gestion de multiples profesionales, cobro online y servidores en la UE conformes al RGPD, desde %price:service_business.monthly%€/mes sin comisiones por reserva.'
             }
           ].map(({ q, a }) => (
             <div class="border border-gray-200 rounded-xl overflow-hidden bg-white">
@@ -608,7 +608,7 @@ const schema = {
             {
               href: '/precios',
               label: 'ver planes de Agenda de Reservas',
-              desc: 'Planes desde <span data-price-key="service_business.monthly">29</span>€/mes. Prueba 15 dias sin tarjeta.',
+              desc: 'Planes desde %price:service_business.monthly%€/mes. Prueba 15 dias sin tarjeta.',
             },
           ].map(({ href, label, desc }) => (
             <a
@@ -629,7 +629,7 @@ const schema = {
         <h2 class="text-headline text-white mb-4">
           La alternativa a Calendly pensada para negocios de servicios en Espana.<br/>
           <span class="text-blue-400">
-            <span data-price-key="service_business.monthly">{svcPrice}</span>€/mes, en espanol, sin comisiones.
+            %price:service_business.monthly%€/mes, en espanol, sin comisiones.
           </span>
         </h2>
         <p class="text-gray-400 mb-2">WhatsApp · Multi-profesional · RGPD · Soporte humano en espanol</p>

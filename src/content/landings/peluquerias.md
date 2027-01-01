@@ -23,7 +23,7 @@ faqTitle: "Preguntas frecuentes"
 faaSubtitle: "Respuestas a las dudas más comunes de las peluquerías."
 
 ctaTitle: "Empieza a gestionar tu peluquería como un profesional"
-ctaSubtitle: "Únete a 200+ peluquerías que ya ahorran tiempo y ganan más con Agenda de Reservas."
+ctaSubtitle: "Prueba Agenda de Reservas 15 días gratis, sin tarjeta."
 
 schemaType: "SoftwareApplication"
 ---

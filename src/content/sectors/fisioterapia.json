@@ -1,7 +1,7 @@
 {
   "pageTitle": "Software de Gestión para Fisioterapia - Agenda de Reservas",
-  "pageDescription": "Gestión integral para clínicas de fisioterapia. Historial de evolución, planes de tratamiento, recordatorios y gestión de salas. 29€/mes, sin comisiones.",
-  "aiDescription": "Software para fisioterapia y rehabilitación: 29€/mes fijo. Historial de evolución del paciente, planes de tratamiento multisesión, bonos de sesiones y recordatorios automáticos.",
+  "pageDescription": "Gestión integral para clínicas de fisioterapia. Historial de evolución, planes de tratamiento, recordatorios y gestión de salas. %price:service_business.monthly%€/mes, sin comisiones.",
+  "aiDescription": "Software para fisioterapia y rehabilitación: %price:service_business.monthly%€/mes fijo. Historial de evolución del paciente, planes de tratamiento multisesión, bonos de sesiones y recordatorios automáticos.",
   "heroTitle": "Software de gestión para fisioterapia y rehabilitación",
   "heroSubtitle": "Controla la evolución de tus pacientes, gestiona planes de tratamiento y vende bonos de sesiones. Diseñado para clínicas de fisioterapia.",
   "features": [
@@ -34,22 +34,6 @@
       "title": "Informes de alta",
       "description": "Genera informes de evolución y alta para médicos de cabecera o mutuas. Formato profesional en un clic.",
       "icon": "message"
-    }
-  ],
-  "testimonials": [
-    {
-      "quote": "El seguimiento de la evolución de los pacientes es fantástico. Puedo ver en qué sesión estamos, qué objetivos hemos cumplido y ajustar el tratamiento. Mis pacientes notan la diferencia.",
-      "author": "Carlos Ruiz",
-      "role": "Fisioterapeuta",
-      "company": "FisioClinic, Valencia",
-      "rating": 5
-    },
-    {
-      "quote": "Vendemos muchos más bonos de 10 sesiones desde que usamos Agenda de Reservas. Los pacientes se comprometen más y nosotros tenemos flujo de caja más estable.",
-      "author": "Laura Gómez",
-      "role": "Directora",
-      "company": "Centro de Rehabilitación Move, Sevilla",
-      "rating": 5
     }
   ],
   "faqs": [

@@ -40,18 +40,18 @@ const escenariosPct = [
 const ahorroEscenarios = escenariosPct.map(e => e.costeFresha - svcPrice);
 
 const comparativa = [
-  { feature: 'Precio mensual base',             fresha: 'Gratis (software)',                              agenda: `<span data-price-key="service_business.monthly">${svcPrice}</span>€/mes fijo`,                   winner: 'fresha' },
+  { feature: 'Precio mensual base',             fresha: 'Gratis (software)',                              agenda: `%price:service_business.monthly%€/mes fijo`,                   winner: 'fresha' },
   { feature: 'Comisión clientes nuevos (marketplace)', fresha: '~20% por reserva vía Fresha.com',         agenda: '0€ — ninguna comisión jamás',             winner: 'agenda' },
-  { feature: 'Coste real con 25 % de reservas vía marketplace', fresha: `~${escenariosPct[1].costeFresha}€/mes estimado`, agenda: `<span data-price-key="service_business.monthly">${svcPrice}</span>€/mes fijo`, winner: 'agenda' },
+  { feature: 'Coste real con 25 % de reservas vía marketplace', fresha: `~${escenariosPct[1].costeFresha}€/mes estimado`, agenda: `%price:service_business.monthly%€/mes fijo`, winner: 'agenda' },
   { feature: 'Control de datos del cliente',    fresha: `${tableIcon('warn','text-amber-500')} Compartidos con la plataforma Fresha`,       agenda: `${tableIcon('check','text-green-600')} 100% tuyos, exportables CSV`,           winner: 'agenda' },
   { feature: 'Soporte en español',              fresha: `${tableIcon('warn','text-amber-500')} Email/chat, principalmente en inglés`,       agenda: `${tableIcon('check','text-green-600')} Humano, <2h en español`,                winner: 'agenda' },
   { feature: 'RGPD / alojamiento UE',           fresha: `${tableIcon('warn','text-amber-500')} Empresa con sede en UK (post-Brexit)`,       agenda: `${tableIcon('check','text-green-600')} Servidores UE, RGPD conforme`,           winner: 'agenda' },
-  { feature: 'WhatsApp Business API',           fresha: `${tableIcon('x','text-red-500')} No integrado de forma nativa`,               agenda: `${tableIcon('check','text-green-600')} Disponible (+<span data-price-key="addon_whatsapp.monthly">${whatsappPrice}</span>€/mes)`,       winner: 'agenda' },
+  { feature: 'WhatsApp Business API',           fresha: `${tableIcon('x','text-red-500')} No integrado de forma nativa`,               agenda: `${tableIcon('check','text-green-600')} Disponible (+%price:addon_whatsapp.monthly%€/mes)`,       winner: 'agenda' },
   { feature: 'Reservas en tu web propia',       fresha: `${tableIcon('warn','text-amber-500')} Widget básico; prioridad al marketplace`,   agenda: `${tableIcon('check','text-green-600')} Widget en tu web + enlace directo`,     winner: 'agenda' },
   { feature: 'Prueba gratuita',                 fresha: `${tableIcon('check','text-green-600')} Gratis sin límite de tiempo (sin marketplace)`, agenda: `${tableIcon('check','text-green-600')} 15 días sin tarjeta`,                 winner: 'empate' },
   { feature: 'Marketplace de captación',        fresha: `${tableIcon('check','text-green-600')} Sí — visibilidad en Fresha.com`,             agenda: `${tableIcon('x','text-red-500')} No (reservas directas)`,                winner: 'fresha' },
   { feature: 'Gestión de personal/agenda',      fresha: `${tableIcon('check','text-green-600')} Completa`,                                    agenda: `${tableIcon('check','text-green-600')} Completa (multi-staff)`,               winner: 'empate' },
-  { feature: 'Pagos online',                    fresha: `${tableIcon('check','text-green-600')} Integrado (comisión en marketplace)`,         agenda: `${tableIcon('check','text-green-600')} Stripe (+<span data-price-key="addon_payments.monthly">${pagosPrice}</span>€/mes)`,         winner: 'empate' },
+  { feature: 'Pagos online',                    fresha: `${tableIcon('check','text-green-600')} Integrado (comisión en marketplace)`,         agenda: `${tableIcon('check','text-green-600')} Stripe (+%price:addon_payments.monthly%€/mes)`,         winner: 'empate' },
 ];
 
 const schema = {
@@ -89,7 +89,7 @@ const schema = {
           name: '¿Agenda de Reservas tiene las mismas funciones que Fresha?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Agenda de Reservas incluye calendario multi-staff, CRM de clientes, página de reservas personalizada bajo tu marca, recordatorios automáticos, estadísticas y pagos online opcionales (Stripe). La diferencia clave es que Agenda de Reservas no es un marketplace: tus clientes reservan directamente contigo, sin comisiones, y con soporte humano en español con respuesta en menos de 2 horas.'
+            text: 'Agenda de Reservas incluye calendario multi-staff, CRM de clientes, página de reservas personalizada bajo tu marca, recordatorios automáticos, estadísticas y pagos online opcionales (Stripe). La diferencia clave es que Agenda de Reservas no es un marketplace: tus clientes reservan directamente contigo, sin comisiones, y con soporte humano en español con respuesta en menos de 24 horas.'
           }
         }
       ]
@@ -166,7 +166,7 @@ const schema = {
             Fresha cobra entonces una <strong class="text-red-600">comisión de aproximadamente el 20 %</strong> sobre cada reserva que entra por Fresha.com.
           </p>
           <p class="text-body text-lg mb-8">
-            Con Agenda de Reservas pagas <strong class="text-green-600"><span data-price-key="service_business.monthly">{svcPrice}</span>€/mes fijo</strong>
+            Con Agenda de Reservas pagas <strong class="text-green-600">%price:service_business.monthly%€/mes fijo</strong>
             — sin marketplace, sin comisiones, con todos los datos de tus clientes en tu poder y soporte en español.
           </p>
           <div class="flex flex-col sm:flex-row gap-4 justify-center">
@@ -282,7 +282,7 @@ const schema = {
                     <td class="py-3 px-5 text-center text-gray-600">{reservasMkt} reservas</td>
                     <td class="py-3 px-5 text-center font-semibold text-red-700">{costeFresha}€/mes</td>
                     <td class="py-3 px-5 text-center bg-blue-50 text-green-700 font-bold">
-                      <span data-price-key="service_business.monthly">{svcPrice}</span>€/mes
+                      %price:service_business.monthly%€/mes
                     </td>
                     <td class="py-3 px-5 text-center bg-blue-50">
                       <span class={`text-xs font-semibold px-2 py-1 rounded-full ${diffClass}`}>
@@ -302,7 +302,7 @@ const schema = {
         <div class="mt-6 bg-white rounded-2xl p-5 border border-gray-200">
           <p class="text-sm text-gray-700">
             <strong>Conclusion:</strong> Si el 0 % de tus reservas viene del marketplace de Fresha, el software es efectivamente gratuito y Agenda de Reservas resulta mas cara.
-            A partir de un 25 % de reservas por marketplace, el coste de Fresha ya supera los <span data-price-key="service_business.monthly">29</span>€/mes de Agenda de Reservas.
+            A partir de un 25 % de reservas por marketplace, el coste de Fresha ya supera los %price:service_business.monthly%€/mes de Agenda de Reservas.
             Con un 50 % vía marketplace, el coste se multiplica hasta los {escenariosPct[2].costeFresha}€/mes.
           </p>
         </div>
@@ -367,7 +367,7 @@ const schema = {
           ¿Puedo tener todas las funciones de Fresha pagando una cuota fija?
         </h2>
         <p class="text-gray-700 mb-8 text-lg">
-          Si. Agenda de Reservas incluye las mismas funciones de gestion que Fresha — sin marketplace y sin comisiones — por <strong><span data-price-key="service_business.monthly">{svcPrice}</span>€/mes fijo</strong>.
+          Si. Agenda de Reservas incluye las mismas funciones de gestion que Fresha — sin marketplace y sin comisiones — por <strong>%price:service_business.monthly%€/mes fijo</strong>.
           Donde Fresha destaca es en la captacion de clientes nuevos via su listado; Agenda de Reservas no es un marketplace, pero ofrece herramientas para que construyas tu propio canal directo.
         </p>
         <div class="grid md:grid-cols-3 gap-5">
@@ -399,7 +399,7 @@ const schema = {
             },
             {
               titulo: 'Soporte en espanol <2h',
-              desc: 'Equipo humano en espanol. Respuesta media de menos de 2 horas en horario laboral. Sin bots ni respuestas automatizadas para problemas reales.',
+              desc: 'Equipo humano en espanol. Respuesta en menos de 24 horas en horario laboral. Sin bots ni respuestas automatizadas para problemas reales.',
               icono: 'Soporte',
             },
           ].map(({ titulo, desc, icono }) => (
@@ -479,7 +479,7 @@ const schema = {
             <ul class="space-y-3 text-sm text-gray-800">
               {[
                 'Tienes clientela recurrente y la comision del marketplace ya te duele.',
-                'Quieres un coste fijo y predecible: <span data-price-key="service_business.monthly">29</span>€/mes, siempre.',
+                'Quieres un coste fijo y predecible: %price:service_business.monthly%€/mes, siempre.',
                 'Necesitas soporte real en espanol con respuesta rapida.',
                 'Quieres que los datos de tus clientes sean siempre tuyos.',
                 'Buscas WhatsApp Business para recordatorios automaticos y fidelizacion.',
@@ -503,11 +503,11 @@ const schema = {
           {[
             {
               q: '¿Fresha cobra comision a las peluquerias?',
-              a: 'Fresha no cobra cuota mensual, pero si aplica una comision de aproximadamente el 20 % sobre las reservas que llegan a traves de su marketplace (Fresha.com). Si todos tus clientes ya te conocen y reservan directamente, el coste es cero. Si dependes del marketplace para conseguir clientes nuevos, esa comision puede superar con creces los <span data-price-key="service_business.monthly">29</span>€/mes de Agenda de Reservas. Verifica las condiciones actuales en fresha.com.'
+              a: 'Fresha no cobra cuota mensual, pero si aplica una comision de aproximadamente el 20 % sobre las reservas que llegan a traves de su marketplace (Fresha.com). Si todos tus clientes ya te conocen y reservan directamente, el coste es cero. Si dependes del marketplace para conseguir clientes nuevos, esa comision puede superar con creces los %price:service_business.monthly%€/mes de Agenda de Reservas. Verifica las condiciones actuales en fresha.com.'
             },
             {
               q: '¿Puedo usar Fresha sin el marketplace y sin pagar comision?',
-              a: 'Si. Fresha permite usar su software de gestion de citas de forma gratuita sin activar el marketplace. En ese caso no pagas ninguna comision. El inconveniente es que tampoco apareces en Fresha.com para captar clientes nuevos. Si ya tienes tu propia base de clientes, Fresha gratuito (sin marketplace) o Agenda de Reservas (<span data-price-key="service_business.monthly">29</span>€/mes fijo, con soporte en espanol) son las alternativas mas economicas.'
+              a: 'Si. Fresha permite usar su software de gestion de citas de forma gratuita sin activar el marketplace. En ese caso no pagas ninguna comision. El inconveniente es que tampoco apareces en Fresha.com para captar clientes nuevos. Si ya tienes tu propia base de clientes, Fresha gratuito (sin marketplace) o Agenda de Reservas (%price:service_business.monthly%€/mes fijo, con soporte en espanol) son las alternativas mas economicas.'
             },
             {
               q: '¿Que pasa con mis clientes si dejo Fresha?',
@@ -515,7 +515,7 @@ const schema = {
             },
             {
               q: '¿Agenda de Reservas tiene las mismas funciones que Fresha?',
-              a: 'Agenda de Reservas incluye calendario multi-staff, CRM de clientes, pagina de reservas personalizada bajo tu marca, recordatorios automaticos, estadisticas y pagos online opcionales (Stripe). La diferencia clave es que Agenda de Reservas no es un marketplace: tus clientes reservan directamente contigo, sin comisiones, y con soporte humano en espanol con respuesta en menos de 2 horas.'
+              a: 'Agenda de Reservas incluye calendario multi-staff, CRM de clientes, pagina de reservas personalizada bajo tu marca, recordatorios automaticos, estadisticas y pagos online opcionales (Stripe). La diferencia clave es que Agenda de Reservas no es un marketplace: tus clientes reservan directamente contigo, sin comisiones, y con soporte humano en espanol con respuesta en menos de 24 horas.'
             }
           ].map(({ q, a }) => (
             <div class="border border-gray-200 rounded-xl overflow-hidden">
@@ -561,7 +561,7 @@ const schema = {
             {
               href: '/precios',
               label: 'ver todos los planes de Agenda de Reservas',
-              desc: 'Planes desde <span data-price-key="service_business.monthly">29</span>€/mes. Prueba 15 dias sin tarjeta.',
+              desc: 'Planes desde %price:service_business.monthly%€/mes. Prueba 15 dias sin tarjeta.',
             },
           ].map(({ href, label, desc }) => (
             <a
@@ -582,7 +582,7 @@ const schema = {
         <h2 class="text-headline text-white mb-4">
           El "gratis" de Fresha tiene un precio.<br/>
           <span class="text-blue-400">
-            Con Agenda de Reservas, <span data-price-key="service_business.monthly">{svcPrice}</span>€/mes fijo y sin sorpresas.
+            Con Agenda de Reservas, %price:service_business.monthly%€/mes fijo y sin sorpresas.
           </span>
         </h2>
         <p class="text-gray-400 mb-2">Sin comisiones · Sin marketplace · Soporte humano en espanol</p>

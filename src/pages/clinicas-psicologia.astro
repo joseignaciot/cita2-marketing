@@ -4,7 +4,6 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import HeroV2 from '../components/HeroV2.astro';
 import Features from '../components/Features.astro';
-import Testimonials from '../components/Testimonials.astro';
 import FAQ from '../components/FAQ.astro';
 import DashboardMockup from '../components/DashboardMockup.astro';
 import '../styles/apple-design.css';
@@ -13,7 +12,7 @@ import '../styles/apple-design.css';
 import content from '../content/sectors/clinicas-psicologia.json';
 import Icon from '../components/Icon.astro';
 import { Check, X, Frown, Smile } from '@lucide/astro';
-const { pageTitle, pageDescription, features, testimonials, faqs, heroTitle, heroSubtitle } = content;
+const { pageTitle, pageDescription, features, faqs, heroTitle, heroSubtitle } = content;
 
 const canonicalUrl = 'https://agendadereservas.com/clinicas-psicologia/';
 
@@ -27,7 +26,7 @@ const schema = {
       operatingSystem: 'Web',
       offers: {
         '@type': 'Offer',
-        price: '29',
+        price: '%price:service_business.monthly%',
         priceCurrency: 'EUR',
         priceValidUntil: '2027-12-31',
         description: 'Precio plano mensual, citas ilimitadas, sin comisiones'
@@ -74,7 +73,7 @@ const schema = {
           name: '¿Puedo cobrar la sesión al reservar?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Sí, con el módulo de Cobros online (desde 18€/mes). Puedes activar el pago anticipado completo o un depósito para reducir cancelaciones de último minuto. El paciente paga con tarjeta al reservar a través de Stripe o Redsys.'
+            text: 'Sí, con el módulo de Cobros online (desde %price:addon_payments.monthly%€/mes). Puedes activar el pago anticipado completo o un depósito para reducir cancelaciones de último minuto. El paciente paga con tarjeta al reservar a través de Stripe o Redsys.'
           }
         },
         {
@@ -125,13 +124,13 @@ const schema = {
             Cada sesión perdida son <span class="text-red-600">60-120€ que no vuelven</span>
           </h2>
           <p class="text-body">
-            El 18% de las citas psicológicas tienen ausencia o cancelación tardía. Con una agenda de 30 sesiones mensuales, eso son 5-6 sesiones perdidas. Hasta 720€ al mes en ingresos no realizados.
+            Una ausencia o una cancelación tardía deja un hueco que casi nunca se puede volver a ocupar. Los recordatorios automáticos ayudan a evitar los olvidos.
           </p>
         </div>
 
         <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
           {[
-            { stat: '−70%', label: 'ausencias con recordatorio automático 48h+2h antes' },
+            { stat: '48h + 2h', label: 'recordatorio automático antes de cada sesión' },
             { stat: '0€', label: 'comisión por reserva, para siempre' },
             { stat: '2 min', label: 'setup inicial con preset "Psicología" preconfigurado' }
           ].map(({ stat, label }) => (
@@ -203,12 +202,6 @@ const schema = {
       </div>
     </section>
 
-    <Testimonials
-      title="Lo que dicen los psicólogos"
-      subtitle="Más de 80 profesionales de la salud mental usan Agenda de Reservas en España."
-      testimonials={testimonials}
-    />
-
     <FAQ
       title="Preguntas frecuentes para psicólogos"
       subtitle="Respondemos las dudas más habituales de los profesionales de la salud mental."
@@ -221,7 +214,7 @@ const schema = {
           Céntrate en tus pacientes.<br/>
           <span class="text-green-400">Nosotros gestionamos tu agenda.</span>
         </h2>
-        <p class="text-gray-400 mb-8"><span data-price-key="service_business.monthly">29</span>€/mes · Sin comisiones · Sin permanencia · Soporte en español</p>
+        <p class="text-gray-400 mb-8">%price:service_business.monthly%€/mes · Sin comisiones · Sin permanencia · Soporte en español</p>
         <a href="https://app.agendadereservas.com" class="inline-block bg-white text-gray-900 font-bold px-10 py-4 rounded-2xl hover:bg-gray-100 transition-colors">
           Prueba gratis 15 días — sin tarjeta
         </a>

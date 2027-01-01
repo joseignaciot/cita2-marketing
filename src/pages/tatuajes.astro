@@ -4,14 +4,13 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Hero from '../components/Hero.astro';
 import Features from '../components/Features.astro';
-import Testimonials from '../components/Testimonials.astro';
 import Pricing from '../components/Pricing.astro';
 import FAQ from '../components/FAQ.astro';
 import CTA from '../components/CTA.astro';
 
 import content from '../content/sectors/tatuajes.json';
 
-const { pageTitle, pageDescription, aiDescription, heroTitle, heroSubtitle, features, testimonials, faqs } = content;
+const { pageTitle, pageDescription, aiDescription, heroTitle, heroSubtitle, features, faqs } = content;
 
 const canonicalUrl = 'https://agendadereservas.com/tatuajes/';
 
@@ -25,7 +24,7 @@ const schema = {
       operatingSystem: 'Web',
       offers: {
         '@type': 'Offer',
-        price: '29',
+        price: '%price:service_business.monthly%',
         priceCurrency: 'EUR',
         priceValidUntil: '2027-12-31'
       },
@@ -61,12 +60,6 @@ const schema = {
       features={features}
     />
 
-    <Testimonials 
-      title="Lo que dicen los tatuadores"
-      subtitle="Más de 75 estudios de tatuajes confían en Agenda de Reservas."
-      testimonials={testimonials}
-    />
-
     <Pricing />
 
     <FAQ 
@@ -77,7 +70,7 @@ const schema = {
 
     <CTA 
       title="Profesionaliza la gestión de tu estudio"
-      subtitle="Únete a 75+ estudios de tatuajes que ya usan Agenda de Reservas."
+      subtitle="Prueba Agenda de Reservas 15 días gratis, sin tarjeta."
     />
   </main>
   

@@ -26,15 +26,6 @@ collections:
           - { label: "Hero — Título principal", name: "heroTitle", widget: "string" }
           - { label: "Hero — Subtítulo", name: "heroSubtitle", widget: "text" }
           - { label: "Hero — Texto del botón CTA", name: "heroCta", widget: "string", default: "Prueba gratis 15 días" }
-          - label: "Testimonios"
-            name: "testimonials"
-            widget: "list"
-            fields:
-              - { label: "Cita", name: "quote", widget: "text" }
-              - { label: "Nombre (o iniciales)", name: "author", widget: "string" }
-              - { label: "Cargo", name: "role", widget: "string" }
-              - { label: "Tipo de negocio y ciudad", name: "company", widget: "string" }
-              - { label: "Valoración (1-5)", name: "rating", widget: "number", default: 5, value_type: "int" }
           - label: "Preguntas frecuentes (FAQ)"
             name: "faqs"
             widget: "list"
@@ -56,7 +47,7 @@ collections:
       - { label: "Título", name: "title", widget: "string" }
       - { label: "Descripción (SEO)", name: "description", widget: "text" }
       - { label: "Fecha de publicación", name: "pubDate", widget: "datetime", format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false }
-      - { label: "Autor", name: "author", widget: "string", default: "Agenda de Reservas Team" }
+      - { label: "Autor", name: "author", widget: "string", default: "Equipo de Agenda de Reservas" }
       - label: "Categoría"
         name: "category"
         widget: "select"
@@ -97,14 +88,6 @@ collections:
               - { label: "Título", name: "title", widget: "string" }
               - { label: "Descripción", name: "description", widget: "text" }
               - { label: "Icono", name: "icon", widget: "select", options: ["calendar","bell","message","users","chart","zap","credit","smartphone"] }
-          - label: "Testimonios"
-            name: "testimonials"
-            widget: "list"
-            fields:
-              - { label: "Cita", name: "quote", widget: "text" }
-              - { label: "Nombre", name: "author", widget: "string" }
-              - { label: "Cargo", name: "role", widget: "string" }
-              - { label: "Empresa y ciudad", name: "company", widget: "string" }
           - label: "Preguntas frecuentes"
             name: "faqs"
             widget: "list"
@@ -132,14 +115,6 @@ collections:
               - { label: "Título", name: "title", widget: "string" }
               - { label: "Descripción", name: "description", widget: "text" }
               - { label: "Icono", name: "icon", widget: "select", options: ["calendar","bell","message","users","chart","zap","credit","smartphone"] }
-          - label: "Testimonios"
-            name: "testimonials"
-            widget: "list"
-            fields:
-              - { label: "Cita", name: "quote", widget: "text" }
-              - { label: "Nombre", name: "author", widget: "string" }
-              - { label: "Cargo", name: "role", widget: "string" }
-              - { label: "Empresa y ciudad", name: "company", widget: "string" }
           - label: "Preguntas frecuentes"
             name: "faqs"
             widget: "list"
@@ -167,14 +142,6 @@ collections:
               - { label: "Título", name: "title", widget: "string" }
               - { label: "Descripción", name: "description", widget: "text" }
               - { label: "Icono", name: "icon", widget: "select", options: ["calendar","bell","message","users","chart","zap","credit","smartphone"] }
-          - label: "Testimonios"
-            name: "testimonials"
-            widget: "list"
-            fields:
-              - { label: "Cita", name: "quote", widget: "text" }
-              - { label: "Nombre", name: "author", widget: "string" }
-              - { label: "Cargo", name: "role", widget: "string" }
-              - { label: "Empresa y ciudad", name: "company", widget: "string" }
           - label: "Preguntas frecuentes"
             name: "faqs"
             widget: "list"
@@ -202,14 +169,6 @@ collections:
               - { label: "Título", name: "title", widget: "string" }
               - { label: "Descripción", name: "description", widget: "text" }
               - { label: "Icono", name: "icon", widget: "select", options: ["calendar","bell","message","users","chart","zap","credit","smartphone"] }
-          - label: "Testimonios"
-            name: "testimonials"
-            widget: "list"
-            fields:
-              - { label: "Cita", name: "quote", widget: "text" }
-              - { label: "Nombre", name: "author", widget: "string" }
-              - { label: "Cargo", name: "role", widget: "string" }
-              - { label: "Empresa y ciudad", name: "company", widget: "string" }
           - label: "Preguntas frecuentes"
             name: "faqs"
             widget: "list"
@@ -237,14 +196,6 @@ collections:
               - { label: "Título", name: "title", widget: "string" }
               - { label: "Descripción", name: "description", widget: "text" }
               - { label: "Icono", name: "icon", widget: "select", options: ["calendar","bell","message","users","chart","zap","credit","smartphone"] }
-          - label: "Testimonios"
-            name: "testimonials"
-            widget: "list"
-            fields:
-              - { label: "Cita", name: "quote", widget: "text" }
-              - { label: "Nombre", name: "author", widget: "string" }
-              - { label: "Cargo", name: "role", widget: "string" }
-              - { label: "Empresa y ciudad", name: "company", widget: "string" }
           - label: "Preguntas frecuentes"
             name: "faqs"
             widget: "list"
@@ -272,14 +223,6 @@ collections:
               - { label: "Título", name: "title", widget: "string" }
               - { label: "Descripción", name: "description", widget: "text" }
               - { label: "Icono", name: "icon", widget: "select", options: ["calendar","bell","message","users","chart","zap","credit","smartphone"] }
-          - label: "Testimonios"
-            name: "testimonials"
-            widget: "list"
-            fields:
-              - { label: "Cita", name: "quote", widget: "text" }
-              - { label: "Nombre", name: "author", widget: "string" }
-              - { label: "Cargo", name: "role", widget: "string" }
-              - { label: "Empresa y ciudad", name: "company", widget: "string" }
           - label: "Preguntas frecuentes"
             name: "faqs"
             widget: "list"
@@ -307,14 +250,6 @@ collections:
               - { label: "Título", name: "title", widget: "string" }
               - { label: "Descripción", name: "description", widget: "text" }
               - { label: "Icono", name: "icon", widget: "select", options: ["calendar","bell","message","users","chart","zap","credit","smartphone"] }
-          - label: "Testimonios"
-            name: "testimonials"
-            widget: "list"
-            fields:
-              - { label: "Cita", name: "quote", widget: "text" }
-              - { label: "Nombre", name: "author", widget: "string" }
-              - { label: "Cargo", name: "role", widget: "string" }
-              - { label: "Empresa y ciudad", name: "company", widget: "string" }
           - label: "Preguntas frecuentes"
             name: "faqs"
             widget: "list"
@@ -342,14 +277,6 @@ collections:
               - { label: "Título", name: "title", widget: "string" }
               - { label: "Descripción", name: "description", widget: "text" }
               - { label: "Icono", name: "icon", widget: "select", options: ["calendar","bell","message","users","chart","zap","credit","smartphone"] }
-          - label: "Testimonios"
-            name: "testimonials"
-            widget: "list"
-            fields:
-              - { label: "Cita", name: "quote", widget: "text" }
-              - { label: "Nombre", name: "author", widget: "string" }
-              - { label: "Cargo", name: "role", widget: "string" }
-              - { label: "Empresa y ciudad", name: "company", widget: "string" }
           - label: "Preguntas frecuentes"
             name: "faqs"
             widget: "list"
@@ -377,14 +304,6 @@ collections:
               - { label: "Título", name: "title", widget: "string" }
               - { label: "Descripción", name: "description", widget: "text" }
               - { label: "Icono", name: "icon", widget: "select", options: ["calendar","bell","message","users","chart","zap","credit","smartphone"] }
-          - label: "Testimonios"
-            name: "testimonials"
-            widget: "list"
-            fields:
-              - { label: "Cita", name: "quote", widget: "text" }
-              - { label: "Nombre", name: "author", widget: "string" }
-              - { label: "Cargo", name: "role", widget: "string" }
-              - { label: "Empresa y ciudad", name: "company", widget: "string" }
           - label: "Preguntas frecuentes"
             name: "faqs"
             widget: "list"
@@ -412,14 +331,6 @@ collections:
               - { label: "Título", name: "title", widget: "string" }
               - { label: "Descripción", name: "description", widget: "text" }
               - { label: "Icono", name: "icon", widget: "select", options: ["calendar","bell","message","users","chart","zap","credit","smartphone"] }
-          - label: "Testimonios"
-            name: "testimonials"
-            widget: "list"
-            fields:
-              - { label: "Cita", name: "quote", widget: "text" }
-              - { label: "Nombre", name: "author", widget: "string" }
-              - { label: "Cargo", name: "role", widget: "string" }
-              - { label: "Empresa y ciudad", name: "company", widget: "string" }
           - label: "Preguntas frecuentes"
             name: "faqs"
             widget: "list"

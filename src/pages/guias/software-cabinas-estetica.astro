@@ -116,7 +116,7 @@ const schema = {
   description={pageDescription}
   canonicalUrl={canonicalUrl}
   schema={schema}
-  aiDescription="Guía completa para que centros de estética y spas en España gestionen sus cabinas, terapeutas, bonos de sesiones y recordatorios con software de reservas online. Incluye tabla comparativa estética vs peluquería, explicación de gestión de recursos por cabina, control de bonos/packs y precios desde 29€/mes sin comisiones (Agenda de Reservas, 2026)."
+  aiDescription="Guía completa para que centros de estética y spas en España gestionen sus cabinas, terapeutas, bonos de sesiones y recordatorios con software de reservas online. Incluye tabla comparativa estética vs peluquería, explicación de gestión de recursos por cabina, control de bonos/packs y precios desde %price:service_business.monthly%€/mes sin comisiones (Agenda de Reservas, 2026)."
 >
   <Header />
 
@@ -181,15 +181,9 @@ const schema = {
           Un centro de estética no es una peluquería con otro nombre. La gestión de cabinas físicas, la duración variable de los tratamientos, los bonos de sesiones y las instrucciones de preparación previa son requisitos específicos que el software genérico de citas no cubre bien.
         </p>
         <p class="text-gray-700 mb-6 leading-relaxed">
-          La diferencia más importante es la <strong>gestión de recursos dobles</strong>: en estética necesitas que coincidan la disponibilidad del terapeuta y la disponibilidad de la cabina. En una peluquería solo hay que cuadrar al profesional con la hora libre. Esta complejidad, si se gestiona manualmente, genera errores constantes de solapamiento en el 40% de los centros con dos o más cabinas, según estimaciones del sector.
+          La diferencia más importante es la <strong>gestión de recursos dobles</strong>: en estética necesitas que coincidan la disponibilidad del terapeuta y la disponibilidad de la cabina. En una peluquería solo hay que cuadrar al profesional con la hora libre. Esta complejidad, si se gestiona manualmente, genera errores de solapamiento en cuanto hay dos o más cabinas.
         </p>
 
-        <div class="bg-blue-50 border-l-4 border-blue-600 rounded-r-xl p-5 mb-6">
-          <p class="text-blue-900 font-medium">
-            "Con la libreta teníamos conflictos de cabina al menos dos veces por semana. Desde que usamos Agenda de Reservas no ha vuelto a pasar: el sistema directamente no deja que dos clientas coincidan en la misma cabina."
-          </p>
-          <p class="text-blue-700 text-sm mt-2">— Laura G., directora de centro de estética, Zaragoza (clienta de Agenda de Reservas)</p>
-        </div>
 
         <p class="text-gray-700 leading-relaxed">
           El <a href="/estetica" class="text-blue-600 hover:underline font-medium">software de reservas para centros de estética</a> debe resolver también la gestión de bonos (que en peluquería apenas se usa), el tiempo de preparación de cabina entre clientes, y los recordatorios con instrucciones específicas del tratamiento. A continuación te explicamos cómo funciona cada uno.
@@ -354,7 +348,7 @@ const schema = {
             </h2>
           </div>
           <p class="text-gray-700 mb-4 leading-relaxed">
-            Los tratamientos de 60 minutos o más tienen un coste de hueco vacío mucho mayor que un corte de pelo. Un no-show en una sesión de láser de 90 minutos puede suponer 60-90€ directamente perdidos. Los recordatorios bien configurados reducen ese riesgo entre un 60% y un 80%.
+            Los tratamientos de 60 minutos o más tienen un coste de hueco vacío mucho mayor que un corte de pelo. Un no-show en una sesión de láser de 90 minutos puede suponer 60-90€ directamente perdidos. Los recordatorios bien configurados reducen ese riesgo al evitar los olvidos.
           </p>
           <p class="text-gray-700 mb-4 leading-relaxed">
             La diferencia con una peluquería está en el <strong>contenido del recordatorio</strong>. Un recordatorio de estética no es solo "recuerda tu cita mañana": incluye las instrucciones de preparación específicas del tratamiento, que si el cliente ignora pueden obligar a suspender la sesión.
@@ -385,7 +379,7 @@ const schema = {
               <li>Ve a la configuración del servicio y activa los recordatorios automáticos.</li>
               <li>Elige los momentos de envío (48 h, 24 h, 2 h) según la duración del tratamiento.</li>
               <li>Redacta el mensaje con las instrucciones de preparación específicas de ese servicio.</li>
-              <li>Selecciona el canal: email (incluido) o WhatsApp (módulo opcional, tasa de apertura superior al 90%).</li>
+              <li>Selecciona el canal: email (incluido) o WhatsApp (módulo opcional).</li>
             </ol>
           </div>
         </div>
@@ -405,7 +399,7 @@ const schema = {
           <div class="grid sm:grid-cols-3 gap-4 mb-6">
             <div class="bg-white border-2 border-blue-600 rounded-2xl p-6 shadow-sm">
               <p class="text-sm font-medium text-blue-600 mb-1">Plan Servicios</p>
-              <p class="text-3xl font-bold text-gray-900 mb-1"><span data-price-key="service_business.monthly">29</span>€<span class="text-base font-normal text-gray-500">/mes</span></p>
+              <p class="text-3xl font-bold text-gray-900 mb-1">%price:service_business.monthly%€<span class="text-base font-normal text-gray-500">/mes</span></p>
               <p class="text-xs text-gray-500 mb-4">Cuota fija, sin comisiones por reserva</p>
               <ul class="space-y-2 text-sm text-gray-700">
                 {[
@@ -426,7 +420,7 @@ const schema = {
 
             <div class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
               <p class="text-sm font-medium text-gray-600 mb-1">Módulo WhatsApp Business</p>
-              <p class="text-3xl font-bold text-gray-900 mb-1">+<span data-price-key="addon_whatsapp.monthly">28</span>€<span class="text-base font-normal text-gray-500">/mes</span></p>
+              <p class="text-3xl font-bold text-gray-900 mb-1">+%price:addon_whatsapp.monthly%€<span class="text-base font-normal text-gray-500">/mes</span></p>
               <p class="text-xs text-gray-500 mb-4">Opcional, se añade al plan base</p>
               <ul class="space-y-2 text-sm text-gray-700">
                 {[
@@ -466,7 +460,7 @@ const schema = {
               <tbody class="divide-y divide-gray-100">
                 <tr class="hover:bg-gray-50 transition-colors bg-blue-50">
                   <td class="py-3 px-5 font-semibold text-blue-700">Agenda de Reservas</td>
-                  <td class="py-3 px-5 text-blue-700 font-medium"><span data-price-key="service_business.monthly">29</span>€</td>
+                  <td class="py-3 px-5 text-blue-700 font-medium">%price:service_business.monthly%€</td>
                   <td class="py-3 px-5 text-blue-700 font-medium">Ninguna</td>
                   <td class="py-3 px-5 text-blue-700 font-medium">Sí, nativo</td>
                 </tr>
@@ -496,7 +490,7 @@ const schema = {
           </p>
 
           <p class="text-gray-700">
-            Consulta todos los detalles en nuestra página de <a href="/precios" class="text-blue-600 hover:underline font-medium">planes desde <span data-price-key="service_business.monthly">29</span>€/mes</a> sin comisiones ni permanencia.
+            Consulta todos los detalles en nuestra página de <a href="/precios" class="text-blue-600 hover:underline font-medium">planes desde %price:service_business.monthly%€/mes</a> sin comisiones ni permanencia.
           </p>
         </div>
 
@@ -539,7 +533,7 @@ const schema = {
                 <h3 class="font-semibold text-gray-900">Agenda de Reservas</h3>
                 <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full font-medium flex-shrink-0">Sin comisiones</span>
               </div>
-              <p class="text-sm text-gray-600">Cuota fija de <span data-price-key="service_business.monthly">29</span>€/mes, sin comisión por reserva, soporte en español y alojado en la UE. La mejor opción para centros que ya tienen su base de clientes y quieren maximizar el margen sin depender de un marketplace.</p>
+              <p class="text-sm text-gray-600">Cuota fija de %price:service_business.monthly%€/mes, sin comisión por reserva, soporte en español y alojado en la UE. La mejor opción para centros que ya tienen su base de clientes y quieren maximizar el margen sin depender de un marketplace.</p>
             </div>
           </div>
 
@@ -572,7 +566,7 @@ const schema = {
             },
             {
               q: '¿Cuánto tiempo tarda la configuración inicial?',
-              a: 'La configuración básica (cabinas, terapeutas, catálogo de tratamientos y horarios) se completa en menos de 45 minutos. El equipo de soporte en español de Agenda de Reservas responde en menos de 2 horas en horario laboral. La mayoría de centros de estética están operativos el mismo día que se registran.'
+              a: 'La configuración básica (cabinas, terapeutas, catálogo de tratamientos y horarios) se completa en menos de 45 minutos. El equipo de soporte en español de Agenda de Reservas responde en menos de 24 horas. La mayoría de centros de estética están operativos el mismo día que se registran.'
             }
           ].map(faq => (
             <details class="group bg-white border border-gray-200 rounded-xl overflow-hidden">
@@ -598,14 +592,6 @@ const schema = {
         </p>
         <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-4">
           <div class="text-center bg-white border border-gray-200 rounded-xl p-5">
-            <p class="text-3xl font-bold text-blue-600 mb-1">-70%</p>
-            <p class="text-sm text-gray-600">Reducción de no-shows con recordatorios activos (estimación sector belleza)</p>
-          </div>
-          <div class="text-center bg-white border border-gray-200 rounded-xl p-5">
-            <p class="text-3xl font-bold text-blue-600 mb-1">+30%</p>
-            <p class="text-sm text-gray-600">Reservas fuera de horario de apertura cuando hay agenda online 24/7</p>
-          </div>
-          <div class="text-center bg-white border border-gray-200 rounded-xl p-5">
             <p class="text-3xl font-bold text-blue-600 mb-1">0€</p>
             <p class="text-sm text-gray-600">Comisión por reserva en Agenda de Reservas frente al 20-35% de los marketplaces</p>
           </div>
@@ -614,9 +600,6 @@ const schema = {
             <p class="text-sm text-gray-600">Tiempo de configuración inicial para estar operativo el mismo día</p>
           </div>
         </div>
-        <p class="text-xs text-gray-500 mt-4">
-          Estimaciones basadas en datos del sector de belleza en Europa y en la experiencia de clientes de Agenda de Reservas, 2026. Los resultados individuales varían según el volumen de citas y la configuración del negocio.
-        </p>
       </section>
 
       <!-- CTA final -->
@@ -642,7 +625,7 @@ const schema = {
           </a>
         </div>
         <p class="text-blue-200 text-sm mt-6">
-          Desde <span data-price-key="service_business.monthly">29</span>€/mes · Sin comisiones · Soporte en español · RGPD europeo · Alojado en la UE
+          Desde %price:service_business.monthly%€/mes · Sin comisiones · Soporte en español · RGPD europeo · Alojado en la UE
         </p>
       </section>
 

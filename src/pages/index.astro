@@ -6,7 +6,6 @@ import HeroV2 from '../components/HeroV2.astro';
 import ProblemSolution from '../components/ProblemSolution.astro';
 import FeatureShowcase from '../components/FeatureShowcase.astro';
 import PricingV2 from '../components/PricingV2.astro';
-import SocialProofV2 from '../components/SocialProofV2.astro';
 import FAQ from '../components/FAQ.astro';
 import AdvancedSEO from '../components/AdvancedSEO.astro';
 
@@ -28,7 +27,7 @@ const features = [
   {
     icon: 'bell',
     title: 'Recordatorios automáticos multicanal',
-    description: 'Envío programado de notificaciones por email para recordar citas programadas a los clientes, con SMS y WhatsApp Business disponibles como módulos adicionales. Reduce ausencias hasta un 80% sin que tú hagas nada.',
+    description: 'Envío programado de notificaciones por email para recordar citas programadas a los clientes, con SMS y WhatsApp Business disponibles como módulos adicionales. Ayuda a reducir las ausencias sin que tú hagas nada.',
   },
   {
     icon: 'users',
@@ -38,12 +37,12 @@ const features = [
   {
     icon: 'credit',
     title: 'Cobros online con Stripe y Redsys (módulo opcional)',
-    description: 'Procesa pagos, depósitos y bonos directamente desde la plataforma. Reduce no-shows y mejora el flujo de caja. Módulo adicional desde 18€/mes.',
+    description: 'Procesa pagos, depósitos y bonos directamente desde la plataforma. Reduce no-shows y mejora el flujo de caja. Módulo adicional desde %price:addon_payments.monthly%€/mes.',
   },
   {
     icon: 'message',
     title: 'WhatsApp Business API (módulo opcional)',
-    description: 'Conecta tu WhatsApp Business y envía confirmaciones, recordatorios y follow-ups automáticamente. Tasa de apertura del 90%. Módulo adicional desde 28€/mes.',
+    description: 'Conecta tu WhatsApp Business y envía confirmaciones, recordatorios y follow-ups automáticamente. Módulo adicional desde %price:addon_whatsapp.monthly%€/mes.',
   },
   {
     icon: 'chart',
@@ -52,12 +51,11 @@ const features = [
   },
 ];
 
-const testimonials = home.testimonials;
 
 const pricingPlans = [
   {
     name: 'Profesional',
-    price: '29€',
+    price: '%price:service_business.monthly%€',
     period: '/mes',
     description: 'Todo lo que necesitas para gestionar tu negocio sin complicaciones.',
     features: [
@@ -90,18 +88,11 @@ const schema = {
       softwareVersion: '2.0',
       offers: {
         '@type': 'Offer',
-        price: '29',
+        price: '%price:service_business.monthly%',
         priceCurrency: 'EUR',
         priceValidUntil: '2027-12-31',
         availability: 'https://schema.org/InStock'
       },
-      review: home.testimonials.map(t => ({
-        '@type': 'Review',
-        author: { '@type': 'Person', name: t.author },
-        reviewBody: t.quote,
-        reviewRating: { '@type': 'Rating', ratingValue: String(t.rating) },
-        datePublished: '2026-01-01'
-      })),
       description: home.aiDescription,
       featureList: 'Reservas online 24/7, Recordatorios automáticos por email, CRM de clientes, Encuestas de satisfacción, Estadísticas y dashboard, WhatsApp Business, Asistente con IA y Cobros online disponibles como módulos adicionales'
     },
@@ -170,8 +161,6 @@ const schema = {
     <!-- Feature Showcase: Storytelling -->
     <FeatureShowcase />
     
-    <!-- Social Proof V2: Stats & Testimonials -->
-    <SocialProofV2 />
     
     <!-- Pricing V2: Clean & Clear -->
     <PricingV2 />
@@ -190,7 +179,7 @@ const schema = {
           ¿Listo para transformar <span class="gradient-text">tu gestión diaria?</span>
         </h2>
         <p class="text-body text-xl max-w-2xl mx-auto mb-10">
-          Únete a 500+ negocios que ya ahorran tiempo, reducen ausencias y ganan más con Agenda de Reservas.
+          Ahorra tiempo de gestión y reduce los olvidos con recordatorios automáticos.
         </p>
         
         <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">

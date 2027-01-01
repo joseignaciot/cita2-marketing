@@ -3,7 +3,7 @@ title: 'Cómo reducir las ausencias en tu peluquería con recordatorios automát
 description: 'Los recordatorios automáticos por WhatsApp y email son la forma más efectiva de reducir citas perdidas en peluquerías. Cómo configurarlos y qué resultados esperar.'
 pubDate: 2025-03-15
 updatedDate: 2026-04-27
-author: 'María García'
+author: 'Equipo de Agenda de Reservas'
 category: 'productividad'
 tags: ['peluquería', 'ausencias', 'recordatorios', 'productividad']
 featured: true
@@ -46,7 +46,7 @@ Con Agenda de Reservas puedes configurar todos estos recordatorios en pocos minu
 
 1. Ve a Configuración > Notificaciones
 2. Activa "Recordatorio automático 24h"
-3. Activa "Recordatorio WhatsApp" (requiere el módulo de WhatsApp Business, +<span data-price-key="addon_whatsapp.monthly">28</span>€/mes)
+3. Activa "Recordatorio WhatsApp" (requiere el módulo de WhatsApp Business, +%price:addon_whatsapp.monthly%€/mes)
 4. Personaliza los mensajes con tu tono de marca
 
 **No necesitas tarjeta para probarlo.** 15 días gratis, setup en 2 minutos.

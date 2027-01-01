@@ -44,17 +44,17 @@ const ahorro200min = (escenarios[2].twMin  - svcPrice) * 12;
 const ahorro200max = (escenarios[2].twMax  - svcPrice) * 12;
 
 const comparativa = [
-  { feature: 'Precio mensual',               treatwell: 'Comisión por reserva (sin cuota fija)', agenda: `<span data-price-key="service_business.monthly">${svcPrice}</span>€/mes fijo`,           winner: 'agenda' },
+  { feature: 'Precio mensual',               treatwell: 'Comisión por reserva (sin cuota fija)', agenda: `%price:service_business.monthly%€/mes fijo`,           winner: 'agenda' },
   { feature: 'Comisión por reserva',          treatwell: 'Sí — % sobre cada servicio vendido',   agenda: '0€ — ninguna comisión',            winner: 'agenda' },
   { feature: 'Control de base de clientes',  treatwell: 'Limitado (son clientes del marketplace)', agenda: `${tableIcon('check','text-green-600')} 100% tuyos, exportables`,      winner: 'agenda' },
   { feature: 'Soporte en español',           treatwell: `${tableIcon('warn','text-amber-500')} Email/chat, no siempre en ES`,       agenda: `${tableIcon('check','text-green-600')} Humano, <2h en español`,         winner: 'agenda' },
   { feature: 'RGPD / alojamiento UE',        treatwell: `${tableIcon('warn','text-amber-500')} Treatwell Group (con sede en UK/UE)`,agenda: `${tableIcon('check','text-green-600')} Servidores UE, RGPD conforme`,   winner: 'agenda' },
-  { feature: 'WhatsApp Business API',        treatwell: `${tableIcon('x','text-red-500')} No integrado`,                        agenda: `${tableIcon('check','text-green-600')} Disponible (+<span data-price-key="addon_whatsapp.monthly">${whatsappPrice}</span>€/mes)`, winner: 'agenda' },
+  { feature: 'WhatsApp Business API',        treatwell: `${tableIcon('x','text-red-500')} No integrado`,                        agenda: `${tableIcon('check','text-green-600')} Disponible (+%price:addon_whatsapp.monthly%€/mes)`, winner: 'agenda' },
   { feature: 'Reservas 24/7 en tu web propia',treatwell:`${tableIcon('warn','text-amber-500')} Solo en la plataforma Treatwell`,    agenda: `${tableIcon('check','text-green-600')} Widget en tu web + enlace directo`, winner: 'agenda' },
   { feature: 'Prueba gratuita',              treatwell: `${tableIcon('warn','text-amber-500')} No estándar (contactar ventas)`,     agenda: `${tableIcon('check','text-green-600')} 15 días sin tarjeta`,            winner: 'agenda' },
   { feature: 'Marketplace de captación',     treatwell: `${tableIcon('check','text-green-600')} Sí — visibilidad en Treatwell.com`,  agenda: `${tableIcon('x','text-red-500')} No (reservas directas)`,          winner: 'treatwell' },
   { feature: 'Gestión de personal/agenda',   treatwell: `${tableIcon('check','text-green-600')} Básica`,                             agenda: `${tableIcon('check','text-green-600')} Completa (multi-staff)`,          winner: 'agenda' },
-  { feature: 'Pagos online',                 treatwell: `${tableIcon('check','text-green-600')} Integrado en el marketplace`,        agenda: `${tableIcon('check','text-green-600')} Stripe (+<span data-price-key="addon_payments.monthly">${pagosPrice}</span>€/mes)`,   winner: 'empate' },
+  { feature: 'Pagos online',                 treatwell: `${tableIcon('check','text-green-600')} Integrado en el marketplace`,        agenda: `${tableIcon('check','text-green-600')} Stripe (+%price:addon_payments.monthly%€/mes)`,   winner: 'empate' },
 ];
 
 const schema = {
@@ -165,7 +165,7 @@ const schema = {
           </h1>
           <p class="text-body text-lg mb-8">
             Treatwell cobra una <strong class="text-red-600">comisión por cada reserva</strong> que entra por su plataforma.
-            Con Agenda de Reservas pagas <strong class="text-green-600"><span data-price-key="service_business.monthly">{svcPrice}</span>€/mes fijo</strong>
+            Con Agenda de Reservas pagas <strong class="text-green-600">%price:service_business.monthly%€/mes fijo</strong>
             — sin importar cuántas reservas gestiones ni cuántos empleados tengáis.
           </p>
           <div class="flex flex-col sm:flex-row gap-4 justify-center">
@@ -217,7 +217,7 @@ const schema = {
                     <td class="py-3 px-5 font-medium text-gray-800">{reservas} reservas/mes</td>
                     <td class="py-3 px-5 text-center text-red-700 font-semibold">{twMin}–{twMax}€/mes</td>
                     <td class="py-3 px-5 text-center bg-blue-50 text-green-700 font-bold">
-                      <span data-price-key="service_business.monthly">{svcPrice}</span>€/mes
+                      %price:service_business.monthly%€/mes
                     </td>
                     <td class="py-3 px-5 text-center bg-blue-50">
                       <span class="bg-green-100 text-green-800 text-xs font-semibold px-2 py-1 rounded-full">
@@ -296,7 +296,7 @@ const schema = {
         <p class="text-gray-700 mb-6 text-lg">
           Con 100 reservas al mes a ticket medio de 35€, una peluquería paga a Treatwell
           entre <strong class="text-red-600">{escenarios[1].twMin}€ y {escenarios[1].twMax}€ al mes</strong> en comisiones.
-          Con Agenda de Reservas, el coste fijo es de <strong class="text-green-600"><span data-price-key="service_business.monthly">{svcPrice}</span>€/mes</strong>.
+          Con Agenda de Reservas, el coste fijo es de <strong class="text-green-600">%price:service_business.monthly%€/mes</strong>.
           Eso supone un ahorro de <strong>{escenarios[1].twMin - svcPrice}–{escenarios[1].twMax - svcPrice}€ al mes</strong>
           ({ahorro100min}–{ahorro100max}€ al año), estimación orientativa.
         </p>
@@ -312,7 +312,7 @@ const schema = {
                 <p class="text-red-600 font-bold text-lg mb-3">{twMin}–{twMax}€/mes</p>
                 <p class="text-xs text-gray-400 mb-1">Con Agenda de Reservas</p>
                 <p class="text-green-600 font-bold text-lg mb-4">
-                  <span data-price-key="service_business.monthly">{svcPrice}</span>€/mes
+                  %price:service_business.monthly%€/mes
                 </p>
                 <div class="bg-green-50 rounded-xl px-3 py-2">
                   <p class="text-xs text-green-700 font-semibold">Ahorro anual estimado</p>
@@ -351,7 +351,7 @@ const schema = {
             },
             {
               titulo: 'Recordatorios por WhatsApp',
-              desc: `Con el módulo de WhatsApp (+<span data-price-key="addon_whatsapp.monthly">${whatsappPrice}</span>€/mes) envías recordatorios automáticos por WhatsApp Business API. Tasa de apertura media del 90 % frente al 20-30 % del email.`,
+              desc: `Con el módulo de WhatsApp (+%price:addon_whatsapp.monthly%€/mes) envías recordatorios automáticos por WhatsApp Business API. Tasa de apertura media del 90 % frente al 20-30 % del email.`,
               icon: MessageCircle,
             },
           ].map(({ titulo, desc, icon }) => (
@@ -448,7 +448,7 @@ const schema = {
         <div class="mt-8 bg-blue-50 rounded-2xl p-6 border border-blue-100">
           <p class="text-sm text-gray-700">
             <strong>Prueba gratuita de 15 días:</strong> puedes configurar tu cuenta, importar clientes y hacer pruebas reales sin pagar nada y sin introducir tarjeta.
-            Si durante la prueba tienes dudas, el equipo de soporte en español te ayuda por email o chat en menos de 2 horas en horario laboral.
+            Si durante la prueba tienes dudas, el equipo de soporte en español te ayuda por email o chat en menos de 24 horas en horario laboral.
           </p>
         </div>
       </div>
@@ -470,7 +470,7 @@ const schema = {
               {[
                 'Acabas de abrir y no tienes clientes propios todavía.',
                 'Quieres visibilidad inmediata en el marketplace de Treatwell.',
-                'El volumen de reservas es bajo y la comisión no supera <span data-price-key="service_business.monthly">29</span>€/mes.',
+                'El volumen de reservas es bajo y la comisión no supera %price:service_business.monthly%€/mes.',
                 'Tu prioridad es la captación de nuevos clientes, no la gestión.',
               ].map(item => (
                 <li class="flex items-start gap-2">
@@ -484,11 +484,11 @@ const schema = {
             <h3 class="font-bold text-gray-900 text-lg mb-4">Elige Agenda de Reservas si...</h3>
             <ul class="space-y-3 text-sm text-gray-800">
               {[
-                'Tienes clientela recurrente y las comisiones ya superan <span data-price-key="service_business.monthly">29</span>€/mes.',
+                'Tienes clientela recurrente y las comisiones ya superan %price:service_business.monthly%€/mes.',
                 'Quieres que los datos de tus clientes sean siempre tuyos.',
                 'Necesitas reservas 24/7 en tu propia web, bajo tu marca.',
                 'Quieres WhatsApp Business para recordatorios automáticos.',
-                'Buscas soporte en español con respuesta en menos de 2 horas.',
+                'Buscas soporte en español con respuesta en menos de 24 horas.',
               ].map(item => (
                 <li class="flex items-start gap-2">
                   <span class="text-green-600 mt-0.5 flex-shrink-0 font-bold"><Icon icon={Check} size={16} /></span>
@@ -517,7 +517,7 @@ const schema = {
           {[
             {
               q: '¿Treatwell cobra comisión por cada reserva?',
-              a: 'Sí. Treatwell funciona como marketplace: no cobra cuota mensual fija, sino una comisión por cada reserva gestionada en su plataforma. La comisión exacta depende del contrato individual; se estima entre el 20 % y el 25 % del valor del servicio. Verifica las condiciones actuales en treatwell.es. Agenda de Reservas, en cambio, cobra una cuota fija de <span data-price-key="service_business.monthly">29</span>€/mes sin ninguna comisión.'
+              a: 'Sí. Treatwell funciona como marketplace: no cobra cuota mensual fija, sino una comisión por cada reserva gestionada en su plataforma. La comisión exacta depende del contrato individual; se estima entre el 20 % y el 25 % del valor del servicio. Verifica las condiciones actuales en treatwell.es. Agenda de Reservas, en cambio, cobra una cuota fija de %price:service_business.monthly%€/mes sin ninguna comisión.'
             },
             {
               q: '¿Qué pasa con mis clientes si dejo Treatwell?',
@@ -570,7 +570,7 @@ const schema = {
             {
               href: '/precios',
               label: 'ver todos los planes de Agenda de Reservas',
-              desc: 'Planes desde <span data-price-key="service_business.monthly">29</span>€/mes. Prueba 15 días sin tarjeta.',
+              desc: 'Planes desde %price:service_business.monthly%€/mes. Prueba 15 días sin tarjeta.',
             },
             {
               href: '/guias/reducir-ausencias',
@@ -596,7 +596,7 @@ const schema = {
         <h2 class="text-headline text-white mb-4">
           Deja de pagar comisión por cada reserva.<br/>
           <span class="text-blue-400">
-            <span data-price-key="service_business.monthly">{svcPrice}</span>€/mes fijo, sin sorpresas.
+            %price:service_business.monthly%€/mes fijo, sin sorpresas.
           </span>
         </h2>
         <p class="text-gray-400 mb-2">Sin comisiones · Sin permanencia · Soporte humano en español</p>

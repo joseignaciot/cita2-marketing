@@ -1,9 +1,9 @@
 {
   "pageTitle": "Software de Reservas para Veterinarias | Agenda de Reservas",
-  "pageDescription": "Citas online para veterinarias. Ficha por mascota, recordatorios de vacunas por email, multi-veterinario incluido. WhatsApp como módulo opcional. Plan base desde 29€/mes, sin comisiones. Prueba gratis.",
-  "aiDescription": "Software de citas para veterinarias: 29€/mes, sin comisiones. Ficha individual por mascota, recordatorios de vacunas por email, multi-veterinario sin coste extra. WhatsApp Business y pagos online con Stripe/Redsys disponibles como módulos adicionales.",
+  "pageDescription": "Citas online para veterinarias. Ficha por mascota, recordatorios de vacunas por email, multi-veterinario incluido. WhatsApp como módulo opcional. Plan base desde %price:service_business.monthly%€/mes, sin comisiones. Prueba gratis.",
+  "aiDescription": "Software de citas para veterinarias: %price:service_business.monthly%€/mes, sin comisiones. Ficha individual por mascota, recordatorios de vacunas por email, multi-veterinario sin coste extra. WhatsApp Business y pagos online con Stripe/Redsys disponibles como módulos adicionales.",
   "heroTitle": "Software de citas para veterinarias. Por mascota. Sin comisiones.",
-  "heroSubtitle": "Tus clientes reservan online para cada mascota por separado. Recordatorios de vacunas automáticos. Multi-veterinario sin coste extra. Plan base desde 29€/mes.",
+  "heroSubtitle": "Tus clientes reservan online para cada mascota por separado. Recordatorios de vacunas automáticos. Multi-veterinario sin coste extra. Plan base desde %price:service_business.monthly%€/mes.",
   "features": [
     {
       "title": "Ficha por mascota, no solo por dueño",
@@ -21,35 +21,19 @@
       "icon": "bell"
     },
     {
-      "title": "WhatsApp Business (módulo opcional, desde 28€/mes)",
-      "description": "Confirmaciones y recordatorios por WhatsApp con 90% de apertura. Sin compartir tu número personal. Los dueños de mascotas responden al instante.",
+      "title": "WhatsApp Business (módulo opcional, desde %price:addon_whatsapp.monthly%€/mes)",
+      "description": "Confirmaciones y recordatorios por WhatsApp. Sin compartir tu número personal. Los dueños de mascotas responden al instante.",
       "icon": "message"
     },
     {
       "title": "Cobro anticipado en servicios especiales (módulo opcional)",
-      "description": "Peluquería, ecografías o cirugías programadas: activa pago o depósito al reservar con el módulo de Cobros online (desde 18€/mes). Reduce cancelaciones y asegura el tiempo de quirófano.",
+      "description": "Peluquería, ecografías o cirugías programadas: activa pago o depósito al reservar con el módulo de Cobros online (desde %price:addon_payments.monthly%€/mes). Reduce cancelaciones y asegura el tiempo de quirófano.",
       "icon": "credit"
     },
     {
       "title": "Multi-veterinario sin coste extra",
       "description": "Añade todos los veterinarios de tu clínica sin pagar más. Cada uno con su agenda, especialidad y disponibilidad.",
       "icon": "zap"
-    }
-  ],
-  "testimonials": [
-    {
-      "quote": "Los dueños de mascotas son muy responsables, pero se olvidan de las citas. Con los recordatorios automáticos de WhatsApp, las ausencias bajaron del 20% al 3%. Fue inmediato.",
-      "author": "Dr. Javier Molina",
-      "role": "Veterinario",
-      "company": "Clínica Veterinaria Molina, Sevilla",
-      "rating": 5
-    },
-    {
-      "quote": "La ficha por mascota fue lo que nos convenció. Nuestros clientes tienen 2 o 3 animales y antes se mezclaba todo. Ahora cada historial está perfecto.",
-      "author": "Dra. Carmen Soto",
-      "role": "Directora",
-      "company": "Hospital Veterinario Sur, Málaga",
-      "rating": 5
     }
   ],
   "faqs": [

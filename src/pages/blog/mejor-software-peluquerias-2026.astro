@@ -1,4 +1,5 @@
 ---
+import { prices } from '../../lib/pricing.js';
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -8,26 +9,12 @@ import { tableIcon } from '../../lib/tableIcon';
 import Icon from '../../components/Icon.astro';
 import { Check, Coins, MessageCircle, Palette } from '@lucide/astro';
 
-const API_URL = 'https://api.agendadereservas.com';
-const FALLBACK_PRICING = {
-  service_business:     { monthly: 29, yearly: 290 },
-  addon_whatsapp:       { monthly: 28, yearly: 280 },
-};
-let pricing = FALLBACK_PRICING;
-try {
-  const res = await fetch(`${API_URL}/pricing`, { signal: AbortSignal.timeout(3000) });
-  if (res.ok) {
-    const data = await res.json();
-    if (data?.pricing) pricing = { ...FALLBACK_PRICING, ...data.pricing };
-  }
-} catch {
-  // fallback
-}
+const pricing = prices;
 
 const canonicalUrl = 'https://agendadereservas.com/blog/mejor-software-peluquerias-2026/';
 
 const pageTitle = 'Mejor Software para Peluquerías 2026: Comparativa de Precios';
-const pageDescription = 'Análisis completo del mejor software de gestión para peluquerías. Comparamos precios, funciones y valoraciones de Agenda de Reservas, AgendaPro, Phorest y más. Guía definitiva 2026.';
+const pageDescription = 'Análisis completo del mejor software de gestión para peluquerías. Comparamos precios y funciones de Agenda de Reservas, AgendaPro, Phorest y más. Guía definitiva 2026.';
 
 const breadcrumbItems = [
   { name: 'Inicio', url: 'https://agendadereservas.com/' },
@@ -41,8 +28,8 @@ const articleData = {
   slug: 'mejor-software-peluquerias-2026',
   pubDate: '2026-03-25',
   updatedDate: '2026-03-25',
-  author: 'María García',
-  authorType: 'Person',
+  author: 'Equipo de Agenda de Reservas',
+  authorType: 'Organization',
   category: 'Peluquerías',
   tags: ['software peluquería', 'agenda peluquería', 'gestión citas', 'comparativa', 'peluqueros'],
   wordCount: 3100,
@@ -52,7 +39,7 @@ const articleData = {
 const comparison = [
   {
     feature: 'Precio (3 peluqueros)',
-    agendadereservas: { value: `<span data-price-key="service_business.monthly">${pricing.service_business.monthly}</span>€/mes`, highlight: true },
+    agendadereservas: { value: `%price:service_business.monthly%€/mes`, highlight: true },
     agendapro: { value: '147€/mes', highlight: false },
     phorest: { value: '120€/mes', highlight: false },
     reservio: { value: '63€/mes', highlight: false }
@@ -66,7 +53,7 @@ const comparison = [
   },
   {
     feature: 'Recordatorios WhatsApp',
-    agendadereservas: { value: `+<span data-price-key="addon_whatsapp.monthly">${pricing.addon_whatsapp.monthly}</span>€/mes (módulo opcional)`, highlight: false },
+    agendadereservas: { value: `+%price:addon_whatsapp.monthly%€/mes (módulo opcional)`, highlight: false },
     agendapro: { value: '+15€/mes', highlight: false },
     phorest: { value: '+10€/mes', highlight: false },
     reservio: { value: `${tableIcon('x','text-red-500')}`, highlight: false }
@@ -110,11 +97,11 @@ const faqs = [
   },
   {
     question: '¿Cómo reducir ausencias en peluquería?',
-    answer: 'Implementa recordatorios automáticos por WhatsApp (90% tasa de apertura) 24h antes de la cita. Pide depósito del 20% para coloraciones complejas. Usa lista de espera para rellenar cancelaciones de última hora. Con estas 3 tácticas reduces ausencias un 70%.'
+    answer: 'Implementa recordatorios automáticos por WhatsApp 24h antes de la cita. Pide depósito del 20% para coloraciones complejas. Usa lista de espera para rellenar cancelaciones de última hora. Con estas 3 tácticas reduces las ausencias.'
   },
   {
     question: '¿Vale la pena pagar por software de peluquería?',
-    answer: 'Absolutamente. Con menos de 1€ al día, si ahorras 10h semanales de gestión (a 18€/hora son 180€), el ROI es inmediato. Además, reducir ausencias un 70% en una peluquería con 100 citas semanales significa recuperar ~700€/semana en ingresos.'
+    answer: 'Absolutamente. Con menos de 1€ al día, si ahorras 10h semanales de gestión (a 18€/hora son 180€), el ROI es inmediato. Además, reducir las ausencias en una peluquería con 100 citas semanales significa recuperar ~700€/semana en ingresos.'
   },
   {
     question: '¿Qué funciones necesita una peluquería?',
@@ -142,7 +129,7 @@ const faqs = [
             Mejor Software para Peluquerías 2026
           </h1>
           <p class="text-body text-xl max-w-3xl mx-auto">
-            Análisis completo de los mejores programas de gestión para peluquerías. Comparamos Agenda de Reservas, AgendaPro, Phorest y más. Precios reales, funciones y valoraciones.
+            Análisis completo de los mejores programas de gestión para peluquerías. Comparamos Agenda de Reservas, AgendaPro, Phorest y más. Precios y funciones.
           </p>
           <div class="mt-8 p-6 bg-green-50 rounded-2xl inline-block">
             <p class="text-4xl font-bold text-green-700">Ahorra <span data-price-saving-annual="service_business.monthly:147">1.416</span>€/año</p>
@@ -158,8 +145,8 @@ const faqs = [
           </p>
           <div class="grid md:grid-cols-2 gap-4">
             <ul class="space-y-2 text-blue-700 text-sm">
-              <li><Icon icon={Check} size={16} /> <span data-price-key="service_business.monthly">29</span>€/mes plan base (no por peluquero)</li>
-              <li><Icon icon={Check} size={16} /> WhatsApp Business disponible (+<span data-price-key="addon_whatsapp.monthly">28</span>€/mes, módulo opcional)</li>
+              <li><Icon icon={Check} size={16} /> %price:service_business.monthly%€/mes plan base (no por peluquero)</li>
+              <li><Icon icon={Check} size={16} /> WhatsApp Business disponible (+%price:addon_whatsapp.monthly%€/mes, módulo opcional)</li>
               <li><Icon icon={Check} size={16} /> Setup rápido, presets por sector</li>
               <li><Icon icon={Check} size={16} /> Historial de coloraciones</li>
             </ul>
@@ -167,7 +154,7 @@ const faqs = [
               <p class="text-sm text-gray-700 mb-2">Coste mensual (3 peluqueros)</p>
               <div class="flex items-center justify-center gap-4">
                 <div>
-                  <p class="text-2xl font-bold text-blue-600"><span data-price-key="service_business.monthly">29</span>€</p>
+                  <p class="text-2xl font-bold text-blue-600">%price:service_business.monthly%€</p>
                   <p class="text-xs text-blue-600">Agenda de Reservas</p>
                 </div>
                 <span class="text-gray-400">vs</span>
@@ -224,7 +211,7 @@ const faqs = [
               <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4">
                 <Icon icon={MessageCircle} size={24} class="text-blue-600" />
               </div>
-              <h3 class="font-semibold text-gray-900 mb-2">WhatsApp Business (módulo opcional +<span data-price-key="addon_whatsapp.monthly">28</span>€/mes)</h3>
+              <h3 class="font-semibold text-gray-900 mb-2">WhatsApp Business (módulo opcional +%price:addon_whatsapp.monthly%€/mes)</h3>
               <p class="text-gray-600 text-sm">WhatsApp tiene las mayores tasas de apertura. Con el módulo de WhatsApp Business envía recordatorios y confirmaciones automáticas.</p>
             </div>
             <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
@@ -232,7 +219,7 @@ const faqs = [
                 <span class="text-2xl"><Icon icon={Coins} size={16} /></span>
               </div>
               <h3 class="font-semibold text-gray-900 mb-2">Precio por peluquería, no por peluquero</h3>
-              <p class="text-gray-600 text-sm"><span data-price-key="service_business.monthly">29</span>€/mes ya sea que tengas 1 o 5 peluqueros. AgendaPro cobra 49€ por cada uno. Con 3 peluqueros ahorras 1.416€/año.</p>
+              <p class="text-gray-600 text-sm">%price:service_business.monthly%€/mes ya sea que tengas 1 o 5 peluqueros. AgendaPro cobra 49€ por cada uno. Con 3 peluqueros ahorras 1.416€/año.</p>
             </div>
             <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
               <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4">
@@ -366,7 +353,7 @@ const faqs = [
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
           </a>
-          <p class="text-sm text-pink-200 mt-4">Sin tarjeta · Setup en 2 minutos · Precio fijo <span data-price-key="service_business.monthly">29</span>€/mes</p>
+          <p class="text-sm text-pink-200 mt-4">Sin tarjeta · Setup en 2 minutos · Precio fijo %price:service_business.monthly%€/mes</p>
         </div>
       </article>
     </div>

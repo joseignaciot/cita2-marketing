@@ -12,7 +12,7 @@ Fix SEO problems and contradictions on agendadereservas.com (audit of the 49 sit
 - Prices (ex VAT), single data file src/content/pricing.json: Services 29, Restaurant 39, Tourism 29; 15-day trial without card; WhatsApp +28, AI Assistant +29 (100 conversations/month), Online payments +18, SMS +15, Voice +29, Invoicing +29, Certified invoicing +42, Email inbox +29.
 
 ## Tasks
-- [ ] F1 Credibility (points 1-8)
+- [x] F1 Credibility (points 1-8). Delegated writer. Build 49 pages, npm test 34/0, dist scan clean for counts, ratings, testimonials, guarantee, 2 h support.
 - [ ] F2 Comparisons (points 9-12)
 - [ ] F3 Structure and content (points 13-21)
 - [ ] F4 Technical (points 22-28)
@@ -20,4 +20,5 @@ Fix SEO problems and contradictions on agendadereservas.com (audit of the 49 sit
 - [ ] D Push, PR, 28-point table
 
 ## Notes
-- Open PR #2 (claude/marketing-verified-features) overlaps sector copy.
+- PR #2 (claude/marketing-verified-features): only the "80%" removals still applied; its sector copy was superseded on main.
+- Own prices: src/content/pricing.json, via src/lib/pricing.js and %price:plan.period% tokens resolved in src/middleware.js. Runtime and build-time overrides from api.agendadereservas.com/pricing removed.

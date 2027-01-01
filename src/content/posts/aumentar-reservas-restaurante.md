@@ -3,7 +3,7 @@ title: 'Cómo reducir la dependencia de TheFork y conseguir más reservas direct
 description: 'TheFork cobra entre 1 y 2€ por comensal en reservas. Te explicamos cómo complementarlo con un canal directo propio para reducir ese coste sin perder visibilidad.'
 pubDate: 2025-03-22
 updatedDate: 2026-04-27
-author: 'Carlos Martínez'
+author: 'Equipo de Agenda de Reservas'
 category: 'marketing'
 tags: ['restaurante', 'reservas directas', 'marketing', 'thefork']
 featured: true
@@ -85,7 +85,7 @@ Agenda de Reservas está pensado para ser tu canal de reservas directo, compleme
 - **Recordatorios automáticos**: reduce los no-shows sin llamar uno a uno
 - **Datos de tus clientes**: email y teléfono quedan en tu base de datos, no en la de la plataforma
 
-El coste del plan Restaurantes es de **<span data-price-key="restaurant.monthly">39</span>€/mes** (consulta la [página de precios](/precios) para la tarifa actualizada). Sin comisiones por reserva.
+El coste del plan Restaurantes es de **%price:restaurant.monthly%€/mes** (consulta la [página de precios](/precios) para la tarifa actualizada). Sin comisiones por reserva.
 
 ## Una transición razonable
 

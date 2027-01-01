@@ -84,10 +84,6 @@ const canonicalUrl = 'https://agendadereservas.com/precios/';
             <svg class="w-4 h-4 text-green-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
             Cancela cuando quieras
           </span>
-          <span class="flex items-center gap-2">
-            <svg class="w-4 h-4 text-green-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-            30 días garantía
-          </span>
         </div>
       </div>
     </section>
@@ -189,7 +185,7 @@ const canonicalUrl = 'https://agendadereservas.com/precios/';
         </div>
         <p class="text-sm text-gray-600 text-center max-w-3xl mx-auto mt-8">
           Las reservas online, la página pública de reservas y el widget para tu web están incluidos en todos los planes, sin coste adicional.
-          El chat con IA para tus clientes es un módulo opcional: Asistente con IA, +<span data-price-key="addon_ai_assistant.monthly">29</span>€/mes con 100 conversaciones al mes incluidas.
+          El chat con IA para tus clientes es un módulo opcional: Asistente con IA, +%price:addon_ai_assistant.monthly%€/mes con 100 conversaciones al mes incluidas.
           Precios sin IVA.
         </p>
       </div>
@@ -258,7 +254,7 @@ const canonicalUrl = 'https://agendadereservas.com/precios/';
           <div class="grid md:grid-cols-3 gap-6">
             <div class="bg-white/5 rounded-2xl p-5">
               <p class="text-sm text-gray-400 mb-1">Solo base</p>
-              <p class="text-3xl font-extrabold"><span data-price-key="service_business.monthly">29</span>€<span class="text-base font-normal text-gray-400">/mes</span></p>
+              <p class="text-3xl font-extrabold">%price:service_business.monthly%€<span class="text-base font-normal text-gray-400">/mes</span></p>
               <p class="text-sm text-gray-500 mt-1 flex items-center gap-1"><Icon icon={Scissors} size={14} /> Peluquería o servicio</p>
             </div>
             <div class="bg-white/5 rounded-2xl p-5">
@@ -274,22 +270,6 @@ const canonicalUrl = 'https://agendadereservas.com/precios/';
           </div>
           <p class="text-xs text-gray-500 mt-6 text-center">
             vs. 500€+/mes en comisiones de plataformas de turismo o ElTenedor.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Guarantee -->
-    <section class="py-16 bg-gray-50">
-      <div class="container mx-auto px-4 max-w-3xl text-center">
-        <div class="bg-green-50 border border-green-200 rounded-3xl p-10">
-          <div class="mb-4 flex justify-center text-green-600"><Icon icon={ShieldCheck} size={48} /></div>
-          <h2 class="text-2xl font-bold text-green-800 mb-4">Garantía de satisfacción 30 días</h2>
-          <p class="text-green-700 mb-4">
-            Si en los primeros 30 días decides que Agenda de Reservas no es para ti, te devolvemos el 100% del dinero. Sin preguntas.
-          </p>
-          <p class="text-sm text-green-600">
-            Además puedes probar 15 días gratis sin tarjeta antes de pagar nada.
           </p>
         </div>
       </div>
@@ -313,7 +293,7 @@ const canonicalUrl = 'https://agendadereservas.com/precios/';
             <tbody>
               <tr class="border-b border-gray-100">
                 <td class="p-5 text-sm text-gray-700">Precio mensual</td>
-                <td class="p-5 text-center text-sm font-bold text-green-700 bg-blue-50/30">desde <span data-price-key="service_business.monthly">29</span>€</td>
+                <td class="p-5 text-center text-sm font-bold text-green-700 bg-blue-50/30">desde %price:service_business.monthly%€</td>
                 <td class="p-5 text-center text-sm text-gray-600"><span data-competitor-key="agendapro.price_per_employee">49</span>€/empleado*</td>
                 <td class="p-5 text-center text-sm text-gray-600">desde <span data-competitor-key="reservio.base_price">31</span>€</td>
                 <td class="p-5 text-center text-sm text-gray-600">~<span data-competitor-total="thefork">525</span>€**</td>
@@ -327,14 +307,14 @@ const canonicalUrl = 'https://agendadereservas.com/precios/';
               </tr>
               <tr class="border-b border-gray-100">
                 <td class="p-5 text-sm text-gray-700">WhatsApp Business</td>
-                <td class="p-5 text-center text-sm font-semibold text-green-700 bg-blue-50/30"><Icon icon={Check} size={16} /> Add-on <span data-price-key="addon_whatsapp.monthly">28</span>€</td>
+                <td class="p-5 text-center text-sm font-semibold text-green-700 bg-blue-50/30"><Icon icon={Check} size={16} /> Add-on %price:addon_whatsapp.monthly%€</td>
                 <td class="p-5 text-center text-sm text-gray-600"><Icon icon={X} size={16} /> No</td>
                 <td class="p-5 text-center text-sm text-gray-600"><Icon icon={X} size={16} /> No</td>
                 <td class="p-5 text-center text-sm text-gray-600"><Icon icon={X} size={16} /> No</td>
               </tr>
               <tr class="border-b border-gray-100 bg-gray-50/30">
                 <td class="p-5 text-sm text-gray-700">Turismo / Actividades</td>
-                <td class="p-5 text-center text-sm font-semibold text-green-700 bg-blue-50/30"><Icon icon={Check} size={16} /> <span data-price-key="tourism_activities.monthly">29</span>€/mes</td>
+                <td class="p-5 text-center text-sm font-semibold text-green-700 bg-blue-50/30"><Icon icon={Check} size={16} /> %price:tourism_activities.monthly%€/mes</td>
                 <td class="p-5 text-center text-sm text-gray-600">△ Básico</td>
                 <td class="p-5 text-center text-sm text-gray-600">△ Básico</td>
                 <td class="p-5 text-center text-sm text-gray-600">Solo restaurantes</td>

@@ -1,9 +1,9 @@
 {
   "pageTitle": "Software de Reservas para Restaurantes sin Comisiones - Agenda de Reservas",
-  "pageDescription": "Sistema de reservas para restaurantes. Gestiona mesas, turnos y lista de espera sin comisiones por comensal. Solo 39€/mes vs 300-500€/mes en TheFork. Prueba gratis 15 días.",
-  "aiDescription": "Software de reservas para restaurantes: 39€/mes fijo, 0% de comisión por comensal. Alternativa a TheFork/ElTenedor. Incluye gestión de mesas, turnos, lista de espera y encuestas de satisfacción. WhatsApp Business y Asistente con IA (chat con IA en la web) disponibles como módulos adicionales.",
+  "pageDescription": "Sistema de reservas para restaurantes. Gestiona mesas, turnos y lista de espera sin comisiones por comensal. Solo %price:restaurant.monthly%€/mes vs 300-500€/mes en TheFork. Prueba gratis 15 días.",
+  "aiDescription": "Software de reservas para restaurantes: %price:restaurant.monthly%€/mes fijo, 0% de comisión por comensal. Alternativa a TheFork/ElTenedor. Incluye gestión de mesas, turnos, lista de espera y encuestas de satisfacción. WhatsApp Business y Asistente con IA (chat con IA en la web) disponibles como módulos adicionales.",
   "heroTitle": "Reservas para restaurantes. Sin comisiones.",
-  "heroSubtitle": "TheFork cobra 150-200€/mes en cuota más 1,5-2€ por cada comensal. Nosotros: 39€/mes fijo. Sin sorpresas.",
+  "heroSubtitle": "TheFork cobra 150-200€/mes en cuota más 1,5-2€ por cada comensal. Nosotros: %price:restaurant.monthly%€/mes fijo. Sin sorpresas.",
   "features": [
     {
       "icon": "credit",
@@ -36,26 +36,10 @@
       "description": "Una carta que actualizas al instante y que es tuya, sin comisión por ella. Elige entre seis diseños con vista previa."
     }
   ],
-  "testimonials": [
-    {
-      "quote": "Hemos ahorrado 2.800€ al mes en comisiones de ElTenedor. Ahora tenemos relación directa con nuestros clientes y una base de datos de más de 2.000 comensales.",
-      "author": "Carlos Martínez",
-      "role": "Gerente",
-      "company": "Restaurante La Trastienda, Madrid",
-      "rating": 5
-    },
-    {
-      "quote": "El mapa de mesas nos permite organizar la sala mucho mejor. Sabemos exactamente qué mesas tenemos libres y el sistema no permite overbooking.",
-      "author": "Laura Pérez",
-      "role": "Directora",
-      "company": "Bistró Central, Barcelona",
-      "rating": 5
-    }
-  ],
   "faqs": [
     {
       "question": "¿Realmente ahorro dinero vs ElTenedor?",
-      "answer": "Sí. ElTenedor cobra 12-15% por reserva. Si facturas 10.000€/mes en reservas online, pagas 1.200-1.500€ de comisión. Con Agenda de Reservas pagas <span data-price-key=\"restaurant.monthly\">39</span>€ fijos. Ahorro mensual: hasta 1.461€."
+      "answer": "Sí. ElTenedor cobra 12-15% por reserva. Si facturas 10.000€/mes en reservas online, pagas 1.200-1.500€ de comisión. Con Agenda de Reservas pagas %price:restaurant.monthly%€ fijos. Ahorro mensual: hasta 1.461€."
     },
     {
       "question": "¿Puedo gestionar turnos de comida y cena?",
@@ -67,7 +51,7 @@
     },
     {
       "question": "¿Se pueden pedir depósitos?",
-      "answer": "Sí, es opcional y configurable. Puedes pedir depósito para grupos grandes, fines de semana o días especiales. El pago se procesa mediante Stripe o Redsys, con el módulo de Cobros online (desde <span data-price-key=\"addon_payments.monthly\">18</span>€/mes)."
+      "answer": "Sí, es opcional y configurable. Puedes pedir depósito para grupos grandes, fines de semana o días especiales. El pago se procesa mediante Stripe o Redsys, con el módulo de Cobros online (desde %price:addon_payments.monthly%€/mes)."
     },
     {
       "question": "¿Funciona para restaurantes con terraza?",

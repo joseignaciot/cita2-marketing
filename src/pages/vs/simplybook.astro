@@ -26,7 +26,7 @@ const comparativa = [
   {
     feature: 'Precio mensual (plan entrada)',
     simplybook: 'Desde ~9,9€/mes plan básico (verifica en simplybook.me)',
-    agenda: `<span data-price-key="service_business.monthly">${svcPrice}</span>€/mes — sin comisiones`,
+    agenda: `%price:service_business.monthly%€/mes — sin comisiones`,
     winner: 'empate',
   },
   {
@@ -56,7 +56,7 @@ const comparativa = [
   {
     feature: 'WhatsApp Business API nativo',
     simplybook: `${tableIcon('x','text-red-500')} No integrado de forma nativa`,
-    agenda: `${tableIcon('check','text-green-600')} Disponible (+<span data-price-key="addon_whatsapp.monthly">${whatsappPrice}</span>€/mes)`,
+    agenda: `${tableIcon('check','text-green-600')} Disponible (+%price:addon_whatsapp.monthly%€/mes)`,
     winner: 'agenda',
   },
   {
@@ -130,7 +130,7 @@ const schema = {
           name: '¿Puedo usar SimplyBook para una peluquería en España?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Sí, SimplyBook.me funciona para peluquerías. Sin embargo, para negocios en España el principal inconveniente es la barrera del idioma en la interfaz de administración y el soporte en inglés, junto con la facturación en USD. Agenda de Reservas ofrece las mismas funcionalidades de gestión de citas para peluquerías con soporte humano en español en menos de 2 horas, precios fijos en euros y plena adaptación al mercado español.',
+            text: 'Sí, SimplyBook.me funciona para peluquerías. Sin embargo, para negocios en España el principal inconveniente es la barrera del idioma en la interfaz de administración y el soporte en inglés, junto con la facturación en USD. Agenda de Reservas ofrece las mismas funcionalidades de gestión de citas para peluquerías con soporte humano en español en menos de 24 horas, precios fijos en euros y plena adaptación al mercado español.',
           },
         },
         {
@@ -214,7 +214,7 @@ const schema = {
             y necesitas <strong>soporte real en español</strong>, <strong>precios fijos en euros</strong>,
             <strong>RGPD sin letra pequeña</strong> y <strong>WhatsApp integrado</strong>,
             Agenda de Reservas está construido exactamente para eso:
-            desde <strong class="text-blue-600"><span data-price-key="service_business.monthly">{svcPrice}</span>€/mes</strong>,
+            desde <strong class="text-blue-600">%price:service_business.monthly%€/mes</strong>,
             sin comisiones y con empresa española detrás.
           </p>
           <div class="flex flex-col sm:flex-row gap-4 justify-center">
@@ -323,7 +323,7 @@ const schema = {
               ))}
             </ul>
             <p class="text-sm text-blue-700 mt-4 font-semibold">
-              Desde <span data-price-key="service_business.monthly">{svcPrice}</span>€/mes al activar la suscripción.
+              Desde %price:service_business.monthly%€/mes al activar la suscripción.
             </p>
           </div>
         </div>
@@ -492,12 +492,7 @@ const schema = {
             Cuando falla una integración, no se procesa una reserva o tienes una duda de configuración,
             necesitas ayuda rápida en tu idioma. Con un software global, el proceso habitual es:
             abrir un ticket en inglés, esperar respuesta (a menudo más de 24h por diferencia horaria)
-            y traducir la solución. Con Agenda de Reservas, el equipo responde en español en menos
-            de 2 horas en horario laboral, sin intermediarios.
-          </p>
-          <p class="text-sm text-gray-500 italic">
-            "El soporte en español fue determinante para nosotros. Antes con una herramienta en inglés
-            perdíamos tiempo en cada incidencia." — Testimonio orientativo de cliente de Agenda de Reservas.
+            y traducir la solución. Con Agenda de Reservas, el equipo responde en español en menos de 24 horas en horario laboral, sin intermediarios.
           </p>
         </div>
       </div>
@@ -538,7 +533,7 @@ const schema = {
             <h3 class="font-bold text-gray-900 text-lg mb-4">Elige Agenda de Reservas si...</h3>
             <ul class="space-y-3 text-sm text-gray-800">
               {[
-                'Necesitas soporte en español con respuesta en menos de 2 horas.',
+                'Necesitas soporte en español con respuesta en menos de 24 horas.',
                 'Quieres un precio fijo en euros sin sorpresas por tipo de cambio.',
                 'El RGPD y el alojamiento en la UE son requisito para tu negocio.',
                 'Quieres WhatsApp Business integrado de forma nativa.',
@@ -583,7 +578,7 @@ const schema = {
             },
             {
               q: '¿Puedo usar SimplyBook para una peluquería en España?',
-              a: 'Sí, SimplyBook.me funciona para peluquerías. Sin embargo, para negocios en España el principal inconveniente es la barrera del idioma en la interfaz de administración y el soporte en inglés, junto con la facturación en USD. Agenda de Reservas ofrece las mismas funcionalidades de gestión de citas para peluquerías con soporte humano en español en menos de 2 horas, precios fijos en euros y plena adaptación al mercado español.',
+              a: 'Sí, SimplyBook.me funciona para peluquerías. Sin embargo, para negocios en España el principal inconveniente es la barrera del idioma en la interfaz de administración y el soporte en inglés, junto con la facturación en USD. Agenda de Reservas ofrece las mismas funcionalidades de gestión de citas para peluquerías con soporte humano en español en menos de 24 horas, precios fijos en euros y plena adaptación al mercado español.',
             },
             {
               q: '¿Agenda de Reservas tiene las mismas funciones que SimplyBook?',
@@ -633,7 +628,7 @@ const schema = {
             {
               href: '/precios',
               label: 'ver planes de Agenda de Reservas',
-              desc: 'Planes desde <span data-price-key="service_business.monthly">29</span>€/mes. Prueba 15 días completa sin tarjeta de crédito.',
+              desc: 'Planes desde %price:service_business.monthly%€/mes. Prueba 15 días completa sin tarjeta de crédito.',
             },
           ].map(({ href, label, desc }) => (
             <a
@@ -659,7 +654,7 @@ const schema = {
         </h2>
         <p class="text-gray-400 mb-2">Sin comisiones · Sin permanencia · Empresa española</p>
         <p class="text-gray-500 text-sm mb-8">
-          Prueba gratis 15 días completos — sin tarjeta de crédito · desde <span data-price-key="service_business.monthly">{svcPrice}</span>€/mes
+          Prueba gratis 15 días completos — sin tarjeta de crédito · desde %price:service_business.monthly%€/mes
         </p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
           <a

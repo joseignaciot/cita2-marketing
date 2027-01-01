@@ -1,7 +1,7 @@
 {
   "pageTitle": "Software de Gestión para Estudios de Tatuajes - Agenda de Reservas",
-  "pageDescription": "Gestión integral para estudios de tatuajes y piercing. Gestión de citas, diseños, consentimientos y aftercare. 29€/mes, sin comisiones.",
-  "aiDescription": "Software para estudios de tatuajes y piercing: 29€/mes fijo. Sesiones múltiples, aftercare automático y ficha de diseños por cliente. Cobro de señal al reservar disponible con el módulo de Cobros online. Sin comisiones.",
+  "pageDescription": "Gestión integral para estudios de tatuajes y piercing. Gestión de citas, diseños, consentimientos y aftercare. %price:service_business.monthly%€/mes, sin comisiones.",
+  "aiDescription": "Software para estudios de tatuajes y piercing: %price:service_business.monthly%€/mes fijo. Sesiones múltiples, aftercare automático y ficha de diseños por cliente. Cobro de señal al reservar disponible con el módulo de Cobros online. Sin comisiones.",
   "heroTitle": "Software de gestión para estudios de tatuajes",
   "heroSubtitle": "Gestiona citas, diseños, sesiones múltiples y pagos. Envía aftercare automático y reduce no-shows con depósitos online (módulo de Cobros online).",
   "features": [
@@ -36,26 +36,10 @@
       "icon": "message"
     }
   ],
-  "testimonials": [
-    {
-      "quote": "Los depósitos han eliminado las ausencias. Antes perdía 2-3 citas por semana. Ahora todo el mundo respeta la cita o avisa con tiempo.",
-      "author": "Marc Sánchez",
-      "role": "Tatuador",
-      "company": "Ink Masters, Barcelona",
-      "rating": 5
-    },
-    {
-      "quote": "El sistema de sesiones múltiples es perfecto para mangas y piernas completas. Sé exactamente cuándo toca la siguiente sesión y cuánto tiempo dejar para curación.",
-      "author": "Laura Vega",
-      "role": "Tatuadora",
-      "company": "Arte en Piel, Madrid",
-      "rating": 5
-    }
-  ],
   "faqs": [
     {
       "question": "¿Puedo cobrar señal al reservar?",
-      "answer": "Sí, puedes configurar depósitos obligatorios para reservar cita. Reduce no-shows drásticamente. El pago se procesa online mediante Stripe o Redsys, con el módulo de Cobros online (desde <span data-price-key=\"addon_payments.monthly\">18</span>€/mes)."
+      "answer": "Sí, puedes configurar depósitos obligatorios para reservar cita. Reduce no-shows drásticamente. El pago se procesa online mediante Stripe o Redsys, con el módulo de Cobros online (desde %price:addon_payments.monthly%€/mes)."
     },
     {
       "question": "¿Funciona para tatuajes que necesitan varias sesiones?",

@@ -1,4 +1,5 @@
 ---
+import { prices } from '../../lib/pricing.js';
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -7,27 +8,16 @@ import Breadcrumb from '../../components/Breadcrumb.astro';
 import Icon from '../../components/Icon.astro';
 import { Check, DoorOpen, ClipboardList, Ticket, MessageCircle, ChartColumn } from '@lucide/astro';
 
-const API_URL = 'https://api.agendadereservas.com';
-const FALLBACK_PRICING = { service_business: { monthly: 29, yearly: 290 } };
-const FALLBACK_COMPETITORS = {
+const apiPricing = prices;
+const apiCompetitors = {
   agendapro: { price_per_employee: 49 },
   reservio:  { base_price: 31, price_per_staff: 26.25 }
 };
-let apiPricing     = FALLBACK_PRICING;
-let apiCompetitors = FALLBACK_COMPETITORS;
-try {
-  const res = await fetch(`${API_URL}/pricing`, { signal: AbortSignal.timeout(3000) });
-  if (res.ok) {
-    const data = await res.json();
-    if (data?.pricing)     apiPricing     = { ...FALLBACK_PRICING, ...data.pricing };
-    if (data?.competitors) apiCompetitors = { ...FALLBACK_COMPETITORS, ...data.competitors };
-  }
-} catch { /* fallback */ }
 
 const canonicalUrl = 'https://agendadereservas.com/blog/software-agenda-estetica-comparativa/';
 
 const pageTitle = 'Software de Agenda para Estética: Comparativa 2026 + Precios';
-const pageDescription = 'Análisis completo de los mejores software de agenda para centros de estética. Comparamos funciones, precios y valoraciones. Agenda de Reservas, AgendaPro, Treatwell y más.';
+const pageDescription = 'Análisis completo de los mejores software de agenda para centros de estética. Comparamos funciones y precios. Agenda de Reservas, AgendaPro, Treatwell y más.';
 
 const breadcrumbItems = [
   { name: 'Inicio', url: 'https://agendadereservas.com/' },
@@ -41,8 +31,8 @@ const articleData = {
   slug: 'software-agenda-estetica-comparativa',
   pubDate: '2026-03-23',
   updatedDate: '2026-03-23',
-  author: 'Laura Gómez',
-  authorType: 'Person',
+  author: 'Equipo de Agenda de Reservas',
+  authorType: 'Organization',
   category: 'Estética',
   tags: ['software estética', 'agenda digital', 'centro estética', 'comparativa', 'precios'],
   wordCount: 2900,
@@ -53,13 +43,13 @@ const features = [
   { name: 'Gestión cabinas', agendadereservas: true, agendapro: true, treatwell: true, reservio: true },
   { name: 'Bonos sesiones', agendadereservas: true, agendapro: true, treatwell: true, reservio: false },
   { name: 'Ficha cliente completa', agendadereservas: true, agendapro: true, treatwell: true, reservio: true },
-  { name: 'Recordatorios WhatsApp', agendadereservas: '+<span data-price-key="addon_whatsapp.monthly">28</span>€/mes (módulo opcional)', agendapro: false, treatwell: false, reservio: false },
+  { name: 'Recordatorios WhatsApp', agendadereservas: '+%price:addon_whatsapp.monthly%€/mes (módulo opcional)', agendapro: false, treatwell: false, reservio: false },
   { name: 'Marketing integrado', agendadereservas: true, agendapro: true, treatwell: true, reservio: false },
   { name: 'App nativa móvil', agendadereservas: false, agendapro: true, treatwell: true, reservio: true },
-  { name: 'Precio fijo', agendadereservas: `<span data-price-key="service_business.monthly">${apiPricing.service_business.monthly}</span>€/mes`, agendapro: '49-147€', treatwell: 'Comisión', reservio: '31-84€' }
+  { name: 'Precio fijo', agendadereservas: `%price:service_business.monthly%€/mes`, agendapro: '49-147€', treatwell: 'Comisión', reservio: '31-84€' }
 ];
 
-// Precios obtenidos de la BD → calculados dinámicamente
+// Precios propios: src/content/pricing.json
 const p   = apiPricing.service_business.monthly;
 const ppe = (apiCompetitors.agendapro as any)?.price_per_employee ?? 49;   // AgendaPro: € por empleado
 const rb  = (apiCompetitors.reservio  as any)?.base_price         ?? 31;   // Reservio: base
@@ -72,14 +62,6 @@ const pricing = [1, 3, 5].map(n => ({
   reservio:         Math.round(rb + (n - 1) * rps),
   treatwell:        '20% comisión'
 }));
-
-const testimonial = {
-  quote: "Teníamos 3 cabinas y era un caos organizar quién usa cada una. Con Agenda de Reservas cada esteticista ve su agenda, las cabinas se asignan automáticamente y los conflictos desaparecieron.",
-  author: "Laura Gómez",
-  role: "Directora",
-  center: "Centro de Estética Luna, Valencia",
-  improvement: "0 conflictos cabinas"
-};
 
 const faqs = [
   {
@@ -129,16 +111,16 @@ const faqs = [
                 Para la mayoría de centros de estética con 1-5 cabinas, <strong>Agenda de Reservas</strong> ofrece la mejor relación calidad-precio.
               </p>
               <ul class="space-y-2 text-blue-700 text-sm">
-                <li><Icon icon={Check} size={16} /> Precio fijo <span data-price-key="service_business.monthly">29</span>€/mes (no por empleado)</li>
+                <li><Icon icon={Check} size={16} /> Precio fijo %price:service_business.monthly%€/mes (no por empleado)</li>
                 <li><Icon icon={Check} size={16} /> Gestión de cabinas incluida</li>
-                <li><Icon icon={Check} size={16} /> WhatsApp Business disponible (módulo opcional +<span data-price-key="addon_whatsapp.monthly">28</span>€/mes)</li>
+                <li><Icon icon={Check} size={16} /> WhatsApp Business disponible (módulo opcional +%price:addon_whatsapp.monthly%€/mes)</li>
                 <li><Icon icon={Check} size={16} /> Bonos de sesiones</li>
               </ul>
             </div>
             <div class="bg-white rounded-xl p-6">
               <p class="text-sm text-gray-700 mb-2">Ahorro vs AgendaPro (3 esteticistas)</p>
               <p class="text-4xl font-bold text-green-600">1.416€/año</p>
-              <p class="text-sm text-gray-700">Agenda de Reservas <span data-price-key="service_business.monthly">29</span>€/mes vs AgendaPro 147€/mes</p>
+              <p class="text-sm text-gray-700">Agenda de Reservas %price:service_business.monthly%€/mes vs AgendaPro 147€/mes</p>
             </div>
           </div>
         </div>
@@ -241,7 +223,7 @@ const faqs = [
                   <tr>
                     <td class="px-6 py-4 font-medium text-gray-900">{row.esteticistas} esteticista{row.esteticistas > 1 ? 's' : ''}</td>
                     <td class="px-6 py-4 text-center">
-                      <span class="text-xl font-bold text-blue-600"><span data-price-key="service_business.monthly">{row.agendadereservas}</span>€</span>
+                      <span class="text-xl font-bold text-blue-600">%price:service_business.monthly%€</span>
                       <span class="text-xs text-gray-700">/mes</span>
                     </td>
                     <td class="px-6 py-4 text-center text-gray-600">{row.agendapro}€/mes</td>
@@ -257,27 +239,6 @@ const faqs = [
               * Treatwell no incluido: cobra 20% comisión por cada reserva. Para 50 tratamientos/mes de 80€ = 800€/mes en comisiones.
             </div>
           </div>
-        </div>
-
-        {/* Testimonial */}
-        <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 mb-16">
-          <div class="flex items-start gap-4 mb-4">
-            <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center text-white text-xl font-bold">
-              L
-            </div>
-            <div>
-              <p class="font-semibold text-gray-900">{testimonial.author}</p>
-              <p class="text-sm text-gray-700">{testimonial.role}, {testimonial.center}</p>
-            </div>
-            <div class="ml-auto text-right">
-              <span class="inline-block px-3 py-1 bg-green-100 text-green-700 text-sm font-medium rounded-full">
-                {testimonial.improvement}
-              </span>
-            </div>
-          </div>
-          <blockquote class="text-lg text-gray-700 italic">
-            "{testimonial.quote}"
-          </blockquote>
         </div>
 
         {/* Must-have features */}
@@ -310,7 +271,7 @@ const faqs = [
                 <Icon icon={MessageCircle} size={20} class="text-purple-600" />
               </div>
               <h3 class="font-semibold text-gray-900 mb-2">Recordatorios WhatsApp</h3>
-              <p class="text-gray-600 text-sm">Reduce ausencias un 70% con recordatorios automáticos por WhatsApp (donde están tus clientes).</p>
+              <p class="text-gray-600 text-sm">Reduce olvidos con recordatorios automáticos por WhatsApp (donde están tus clientes).</p>
             </div>
             <div class="bg-white rounded-xl p-6 shadow-sm md:col-span-2">
               <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mb-4">
@@ -356,7 +317,7 @@ const faqs = [
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
           </a>
-          <p class="text-sm text-purple-200 mt-4">Sin tarjeta · Setup en 2 min · Precio fijo <span data-price-key="service_business.monthly">29</span>€/mes</p>
+          <p class="text-sm text-purple-200 mt-4">Sin tarjeta · Setup en 2 min · Precio fijo %price:service_business.monthly%€/mes</p>
         </div>
       </article>
     </div>

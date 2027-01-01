@@ -1,7 +1,7 @@
 {
   "pageTitle": "Software de Gestión para Spas y Balnearios - Agenda de Reservas",
-  "pageDescription": "Gestión integral para spas, balnearios y centros de bienestar. Circuitos, bonos, gestión de vestuarios y recordatorios. 29€/mes, sin comisiones.",
-  "aiDescription": "Software para spas y balnearios: 29€/mes fijo. Gestión de aforo, bonos de entradas, venta de gift cards y circuitos. Reservas grupales y recordatorios automáticos. Sin comisiones.",
+  "pageDescription": "Gestión integral para spas, balnearios y centros de bienestar. Circuitos, bonos, gestión de vestuarios y recordatorios. %price:service_business.monthly%€/mes, sin comisiones.",
+  "aiDescription": "Software para spas y balnearios: %price:service_business.monthly%€/mes fijo. Gestión de aforo, bonos de entradas, venta de gift cards y circuitos. Reservas grupales y recordatorios automáticos. Sin comisiones.",
   "heroTitle": "Software de gestión para spas y balnearios",
   "heroSubtitle": "Controla aforo, vende bonos y gift cards, gestiona circuitos y tratamientos. La solución completa para centros de bienestar.",
   "features": [
@@ -34,22 +34,6 @@
       "title": "Reservas grupales",
       "description": "Permite reservas para grupos (despedidas, eventos corporativos) con gestión de pagos divididos.",
       "icon": "users"
-    }
-  ],
-  "testimonials": [
-    {
-      "quote": "La gestión de vestuarios nos ha ayudado a controlar la afluencia. Antes teníamos colapsos los fines de semana. Ahora sabemos exactamente cuántos clientes tenemos en cada momento.",
-      "author": "Isabel Moreno",
-      "role": "Directora",
-      "company": "Spa Natural, Toledo",
-      "rating": 5
-    },
-    {
-      "quote": "Vendemos un 40% más de bonos desde que usamos Agenda de Reservas. Los clientes lo ven fácil y nosotros tenemos ingresos anticipados.",
-      "author": "Roberto Castro",
-      "role": "Gerente",
-      "company": "Balneario El Manantial, Burgos",
-      "rating": 5
     }
   ],
   "faqs": [

@@ -1,4 +1,5 @@
 ---
+import { prices } from '../../lib/pricing.js';
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -8,16 +9,7 @@ import { tableIcon } from '../../lib/tableIcon';
 import { Check } from '@lucide/astro';
 import Icon from '../../components/Icon.astro';
 
-const API_URL = 'https://api.agendadereservas.com';
-const FALLBACK_PRICING = { restaurant: { monthly: 39, yearly: 390 } };
-let apiPricing = FALLBACK_PRICING;
-try {
-  const res = await fetch(`${API_URL}/pricing`, { signal: AbortSignal.timeout(3000) });
-  if (res.ok) {
-    const data = await res.json();
-    if (data?.pricing) apiPricing = { ...FALLBACK_PRICING, ...data.pricing };
-  }
-} catch { /* fallback */ }
+const apiPricing = prices;
 
 const canonicalUrl = 'https://agendadereservas.com/blog/alternativa-eltenedor-sin-comisiones/';
 
@@ -36,8 +28,8 @@ const articleData = {
   slug: 'alternativa-eltenedor-sin-comisiones',
   pubDate: '2026-03-22',
   updatedDate: '2026-03-22',
-  author: 'Carlos Martínez',
-  authorType: 'Person',
+  author: 'Equipo de Agenda de Reservas',
+  authorType: 'Organization',
   category: 'Restaurantes',
   tags: ['ElTenedor', 'TheFork', 'comisiones', 'alternativa', 'restaurantes'],
   wordCount: 2800,
@@ -45,7 +37,7 @@ const articleData = {
 };
 
 const comparisonTable = [
-  { metric: 'Coste mensual (100 reservas, 4 pax)', eltenedor: '~400€ (1€/comensal)*', agendadereservas: `<span data-price-key="restaurant.monthly">${apiPricing.restaurant.monthly}</span>€ (plan fijo)` },
+  { metric: 'Coste mensual (100 reservas, 4 pax)', eltenedor: '~400€ (1€/comensal)*', agendadereservas: `%price:restaurant.monthly%€ (plan fijo)` },
   { metric: 'Propiedad de datos clientes', eltenedor: `${tableIcon('x','text-red-500')} No son tuyos`, agendadereservas: `${tableIcon('check','text-green-600')} Tuyos 100%` },
   { metric: 'Reservas directas', eltenedor: 'Dependencia de plataforma', agendadereservas: 'Canal propio' },
   { metric: 'Visibilidad a clientes nuevos', eltenedor: `${tableIcon('check','text-green-600')} Marketplace activo`, agendadereservas: '— (SEO + Google Business)' },
@@ -55,7 +47,7 @@ const comparisonTable = [
 const hypotheticalExample = {
   description: "Ejemplo orientativo (restaurante con 120 reservas/mes, 4 pax de media):",
   theforkCost: "~480€/mes en fees de TheFork",
-  agendaCost: `<span data-price-key="restaurant.monthly">${apiPricing.restaurant.monthly}</span>€/mes con Agenda de Reservas`,
+  agendaCost: `%price:restaurant.monthly%€/mes con Agenda de Reservas`,
   saving: "~441€/mes · ~5.300€/año",
   note: "* Basado en tarifa estándar ~1€/comensal. Tu coste real depende de tu contrato y plan con TheFork."
 };
@@ -63,7 +55,7 @@ const hypotheticalExample = {
 const faqs = [
   {
     question: '¿Es legal dejar ElTenedor y usar mi propio sistema?',
-    answer: 'Absolutamente. Es tu negocio y decides cómo gestionarlo. Miles de restaurantes están haciendo esta transición para reducir dependencia y costes. El contrato con ElTenedor suele tener cláusulas de permanencia, pero una vez finalizado puedes operar 100% independiente.'
+    answer: 'Absolutamente. Es tu negocio y decides cómo gestionarlo. Es una forma de reducir dependencia y costes. El contrato con ElTenedor suele tener cláusulas de permanencia, pero una vez finalizado puedes operar 100% independiente.'
   },
   {
     question: '¿Cómo migrar mis reservas de ElTenedor a Agenda de Reservas?',
@@ -219,7 +211,7 @@ const faqs = [
               </div>
               <div>
                 <h3 class="font-semibold text-gray-900">Recordatorios automáticos</h3>
-                <p class="text-gray-600 text-sm">Reduce no-shows con recordatorios automáticos por email (WhatsApp disponible como módulo opcional, 90% tasa de apertura).</p>
+                <p class="text-gray-600 text-sm">Reduce no-shows con recordatorios automáticos por email (WhatsApp disponible como módulo opcional).</p>
               </div>
             </div>
             <div class="flex items-start gap-3">

@@ -7,12 +7,12 @@ import { MessageCircle, Bot, Coins, Rocket, RefreshCw } from '@lucide/astro';
 const chatConfig = {
   welcomeMessage: '¡Hola! 👋 ¿En qué puedo ayudarte sobre Agenda de Reservas?',
   placeholder: 'Escribe tu pregunta...',
-  offlineMessage: 'Nuestro equipo te responderá en menos de 2 horas',
+  offlineMessage: 'Nuestro equipo te responderá en menos de 24 horas',
   workHours: 'Lunes a Viernes 9:00 - 18:00',
 };
 ---
 
-<div id="livechat-widget" class="fixed bottom-24 right-6 z-50">
+<div id="livechat-widget" data-price-service="%price:service_business.monthly%" data-price-restaurant="%price:restaurant.monthly%" data-price-ai="%price:addon_ai_assistant.monthly%" class="fixed bottom-24 right-6 z-50">
   <!-- Chat Button -->
   <button 
     id="chat-toggle"
@@ -44,7 +44,7 @@ const chatConfig = {
           </div>
           <div>
             <h3 class="font-semibold">Soporte Agenda de Reservas</h3>
-            <p class="text-xs text-blue-200">Respondemos en &lt; 2 horas</p>
+            <p class="text-xs text-blue-200">Respondemos en &lt; 24 horas</p>
           </div>
         </div>
         <div class="flex items-center gap-2">
@@ -150,11 +150,12 @@ const chatConfig = {
         setTimeout(() => {
           let response = '';
           if (text.includes('cuesta')) {
-            response = 'El plan base cuesta 29€/mes para servicios y turismo, y 39€/mes para restaurantes. Incluye reservas online ilimitadas y hub de comunicación, sin comisiones ni límite de reservas. WhatsApp, el Asistente con IA (+29€/mes) y otros módulos son opcionales. ¿Te gustaría probarlo gratis 15 días?';
+            const price = document.getElementById('livechat-widget')!.dataset;
+            response = `El plan base cuesta ${price.priceService}€/mes para servicios y turismo, y ${price.priceRestaurant}€/mes para restaurantes. Incluye reservas online ilimitadas y hub de comunicación, sin comisiones ni límite de reservas. WhatsApp, el Asistente con IA (+${price.priceAi}€/mes) y otros módulos son opcionales. ¿Te gustaría probarlo gratis 15 días?`;
           } else if (text.includes('empiezo')) {
             response = 'Es súper fácil: 1) Creas cuenta en 2 minutos, 2) Configuras tus servicios y horarios, 3) Compartes tu enlace de reservas. ¿Quieres que te guíe paso a paso?';
           } else if (text.includes('ElTenedor')) {
-            response = '¡Claro! Puedes migrar fácilmente. Exportas tus clientes de ElTenedor, los importas a Agenda de Reservas, y empezas a recibir reservas directas. Ahorrarás miles en comisiones. ¿Te cuento cómo?';
+            response = '¡Claro! Puedes migrar fácilmente. Exportas tus clientes de ElTenedor, los importas a Agenda de Reservas, y empezas a recibir reservas directas. ¿Te cuento cómo?';
           }
           
           if (response) {
@@ -181,7 +182,7 @@ const chatConfig = {
         // Simulate bot typing and response
         setTimeout(() => {
           const responses = [
-            '¡Gracias por tu mensaje! Un agente te responderá en menos de 2 horas. Mientras tanto, ¿puedo ayudarte con algo más?',
+            '¡Gracias por tu mensaje! Un agente te responderá en menos de 24 horas. Mientras tanto, ¿puedo ayudarte con algo más?',
             'Entiendo. Déjame conectarte con nuestro equipo de soporte. Te responderán pronto con una solución personalizada.',
             'Perfecto, he registrado tu consulta. ¿Hay algo más en lo que pueda ayudarte mientras esperas?' 
           ];

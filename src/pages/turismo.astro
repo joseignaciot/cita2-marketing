@@ -4,7 +4,6 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import HeroV2 from '../components/HeroV2.astro';
 import Features from '../components/Features.astro';
-import Testimonials from '../components/Testimonials.astro';
 import PricingV2 from '../components/PricingV2.astro';
 import FAQ from '../components/FAQ.astro';
 import DashboardMockup from '../components/DashboardMockup.astro';
@@ -14,7 +13,7 @@ import { Check, X, Anchor, Globe, Compass, Frown, Phone, Mail, MessageCircle, Bo
 
 // Contenido editable desde el CMS → public/admin → Páginas de Sector → Turismo
 import content from '../content/sectors/turismo.json';
-const { pageTitle, pageDescription, aiDescription, heroTitle, heroSubtitle, features: tourismFeatures, testimonials: tourismTestimonials, faqs: tourismFAQs } = content;
+const { pageTitle, pageDescription, aiDescription, heroTitle, heroSubtitle, features: tourismFeatures, faqs: tourismFAQs } = content;
 
 const canonicalUrl = 'https://agendadereservas.com/turismo/';
 
@@ -28,7 +27,7 @@ const schema = {
       operatingSystem: 'Web',
       offers: {
         '@type': 'Offer',
-        price: '29',
+        price: '%price:tourism_activities.monthly%',
         priceCurrency: 'EUR',
         priceValidUntil: '2027-12-31'
       },
@@ -187,7 +186,7 @@ const schema = {
             <div class="space-y-3 text-sm mb-4 mt-4">
               <div class="flex justify-between">
                 <span class="text-gray-500">Cuota mensual</span>
-                <span class="font-semibold text-green-600"><span data-price-key="tourism_activities.monthly">29</span>€/mes</span>
+                <span class="font-semibold text-green-600">%price:tourism_activities.monthly%€/mes</span>
               </div>
               <div class="flex justify-between">
                 <span class="text-gray-500">Comisión por reserva</span>
@@ -195,7 +194,7 @@ const schema = {
               </div>
               <div class="flex justify-between">
                 <span class="text-gray-500">WhatsApp Business (opcional)</span>
-                <span class="font-semibold">+<span data-price-key="addon_whatsapp.monthly">28</span>€/mes</span>
+                <span class="font-semibold">+%price:addon_whatsapp.monthly%€/mes</span>
               </div>
               <div class="border-t pt-3 flex justify-between">
                 <span class="font-bold">Total con WhatsApp</span>
@@ -221,12 +220,6 @@ const schema = {
         </div>
       </div>
     </section>
-
-    <Testimonials 
-      title="Lo que dicen las empresas de turismo"
-      subtitle="Más de 80 agencias de viajes y empresas de turismo activo ya usan Agenda de Reservas."
-      testimonials={tourismTestimonials}
-    />
 
     <!-- IA Chat Widget: diferenciador exclusivo -->
     <section class="section-apple bg-white" id="chat-ia">
@@ -329,8 +322,8 @@ const schema = {
             {
               icon: Moon,
               title: "Reservas mientras duermes",
-              stat: "60% de reservas fuera de horario",
-              desc: "El 60% de las búsquedas de actividades turísticas son fuera del horario de oficina. Tu IA atiende 24/7."
+              stat: "Reservas a cualquier hora",
+              desc: "Muchas búsquedas de actividades llegan fuera del horario de oficina. Tu IA atiende 24/7."
             },
             {
               icon: Brain,
@@ -370,7 +363,7 @@ const schema = {
           >
             Empezar prueba gratis →
           </a>
-          <p class="text-gray-500 text-xs mt-3">Módulo opcional Asistente con IA · +<span data-price-key="addon_ai_assistant.monthly">29</span>€/mes · 100 conversaciones al mes incluidas</p>
+          <p class="text-gray-500 text-xs mt-3">Módulo opcional Asistente con IA · +%price:addon_ai_assistant.monthly%€/mes · 100 conversaciones al mes incluidas</p>
         </div>
 
       </div>
@@ -392,7 +385,7 @@ const schema = {
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
           {[
             { href: '/guias/gestionar-aforos-actividades', tipo: 'Guía', titulo: 'Gestionar aforos y actividades turísticas', desc: 'Cupos por salida, guías asignados, idiomas y canales externos sin comisión.' },
-            { href: '/guias/reducir-ausencias', tipo: 'Guía', titulo: 'Cómo reducir ausencias hasta un 70%', desc: 'Estrategias con recordatorios automáticos para actividades con cupo limitado.' },
+            { href: '/guias/reducir-ausencias', tipo: 'Guía', titulo: 'Cómo reducir ausencias', desc: 'Estrategias con recordatorios automáticos para actividades con cupo limitado.' },
             { href: '/vs/bokun', tipo: 'Comparativa', titulo: 'Bokun vs Agenda de Reservas', desc: 'Sin comisión del 1,5% por reserva y sin fluctuación USD/EUR.' },
           ].map(({ href, tipo, titulo, desc }) => (
             <a href={href} class="group block bg-white border border-gray-200 rounded-xl p-5 hover:border-blue-300 hover:shadow-md transition-all">
@@ -407,8 +400,8 @@ const schema = {
 
     <section class="section-apple bg-gray-900">
       <div class="container-apple text-center">
-        <h2 class="text-headline text-white mb-4">Gestiona tus actividades profesionalmente.<br/><span class="text-green-400">Por <span data-price-key="tourism_activities.monthly">29</span>€/mes.</span></h2>
-        <p class="text-gray-400 mb-8">Únete a 80+ empresas de turismo que ya ahorran tiempo y dinero con Agenda de Reservas.</p>
+        <h2 class="text-headline text-white mb-4">Gestiona tus actividades profesionalmente.<br/><span class="text-green-400">Por %price:tourism_activities.monthly%€/mes.</span></h2>
+        <p class="text-gray-400 mb-8">Prueba Agenda de Reservas 15 días gratis, sin tarjeta.</p>
         <a href="https://app.agendadereservas.com" class="inline-block bg-white text-gray-900 font-bold px-10 py-4 rounded-2xl hover:bg-gray-100 transition-colors">
           Prueba gratis 15 días — sin tarjeta
         </a>

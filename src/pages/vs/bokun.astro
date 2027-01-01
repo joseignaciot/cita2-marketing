@@ -22,9 +22,9 @@ const schema = {
 
 const features = [
   { category: 'Precios', rows: [
-    { name: 'Precio base mensual',          ours: '<span data-price-key="tourism_activities.monthly">29</span>€/mes fijo',               theirs: '49 USD/mes (~46€)',     winner: 'ours'   },
+    { name: 'Precio base mensual',          ours: '%price:tourism_activities.monthly%€/mes fijo',               theirs: '49 USD/mes (~46€)',     winner: 'ours'   },
     { name: 'Comisión por reserva online',  ours: '0%',                         theirs: '1,5% por reserva',     winner: 'ours'   },
-    { name: 'Coste real (100 res × 50€)',   ours: '<span data-price-key="tourism_activities.monthly">29</span>€',                        theirs: '~121 USD',             winner: 'ours'   },
+    { name: 'Coste real (100 res × 50€)',   ours: '%price:tourism_activities.monthly%€',                        theirs: '~121 USD',             winner: 'ours'   },
     { name: 'Moneda',                       ours: '€ — sin fluctuación',        theirs: 'USD — riesgo cambio',  winner: 'ours'   },
     { name: 'Contrato',                     ours: 'Mensual, cancela libre',      theirs: 'Anual recomendado',    winner: 'ours'   },
   ]},
@@ -41,11 +41,11 @@ const features = [
     { name: 'Viator / GetYourGuide',        ours: `${tableIcon('x','text-red-500')} No integrado`,            theirs: `${tableIcon('check','text-green-600')} Channel manager`,    winner: 'theirs' },
     { name: 'API para agencias',            ours: `${tableIcon('x','text-red-500')} No`,                      theirs: `${tableIcon('check','text-green-600')} API pública`,        winner: 'theirs' },
     { name: 'Google Things to Do',          ours: `${tableIcon('warn','text-amber-500')} Vía widget`,             theirs: `${tableIcon('check','text-green-600')} Integración directa`,winner: 'theirs' },
-    { name: 'Pago al reservar (Stripe)',    ours: `${tableIcon('check','text-green-600')} Módulo Cobros online (+<span data-price-key="addon_payments.monthly">18</span>€/mes)`, theirs: `${tableIcon('check','text-green-600')} Incluido`,           winner: 'theirs' },
+    { name: 'Pago al reservar (Stripe)',    ours: `${tableIcon('check','text-green-600')} Módulo Cobros online (+%price:addon_payments.monthly%€/mes)`, theirs: `${tableIcon('check','text-green-600')} Incluido`,           winner: 'theirs' },
   ]},
   { category: 'Comunicación con clientes', rows: [
     { name: 'Email de confirmación',        ours: `${tableIcon('check','text-green-600')} Personalizable`,           theirs: `${tableIcon('check','text-green-600')} Estándar`,           winner: 'tie'    },
-    { name: 'WhatsApp recordatorio',        ours: `${tableIcon('check','text-green-600')} Nativo (+<span data-price-key="addon_whatsapp.monthly">28</span>€/mes)`,         theirs: `${tableIcon('x','text-red-500')} No`,                 winner: 'ours'   },
+    { name: 'WhatsApp recordatorio',        ours: `${tableIcon('check','text-green-600')} Nativo (+%price:addon_whatsapp.monthly%€/mes)`,         theirs: `${tableIcon('x','text-red-500')} No`,                 winner: 'ours'   },
     { name: 'Soporte en español',           ours: `${tableIcon('check','text-green-600')} Chat + email`,             theirs: `${tableIcon('warn','text-amber-500')} Inglés principalmente`, winner: 'ours'},
     { name: 'Base de conocimiento ES',      ours: `${tableIcon('check','text-green-600')} Español`,                  theirs: `${tableIcon('warn','text-amber-500')} Solo inglés`,       winner: 'ours'   },
   ]},
@@ -75,7 +75,7 @@ features.forEach(c => c.rows.forEach(r => wins[r.winner as keyof typeof wins]++)
           <span class="text-green-400">Agenda de Reservas</span>
         </h1>
         <p class="text-xl text-gray-300 max-w-2xl mx-auto mb-10">
-          ¿Por qué pagar en dólares y asumir comisiones cuando puedes pagar una cuota fija en euros, <strong class="text-white">desde <span data-price-key="tourism_activities.monthly">29</span>€ al mes</strong>?
+          ¿Por qué pagar en dólares y asumir comisiones cuando puedes pagar una cuota fija en euros, <strong class="text-white">desde %price:tourism_activities.monthly%€ al mes</strong>?
         </p>
         <div class="flex flex-wrap justify-center gap-4 mb-12">
           <span class="px-4 py-2 bg-green-500/20 border border-green-500/30 text-green-300 rounded-full text-sm"><Icon icon={Trophy} size={16} /> {wins.ours} ventajas Agenda</span>
@@ -90,7 +90,7 @@ features.forEach(c => c.rows.forEach(r => wins[r.winner as keyof typeof wins]++)
           </div>
           <div class="bg-green-900/30 border border-green-500/30 rounded-2xl p-6">
             <p class="text-green-300 text-xs font-semibold uppercase mb-2">Agenda de Reservas</p>
-            <p class="text-4xl font-black text-green-400"><span data-price-key="tourism_activities.monthly">29</span>€</p>
+            <p class="text-4xl font-black text-green-400">%price:tourism_activities.monthly%€</p>
             <p class="text-xs text-green-400 mt-1">Precio fijo. Sin comisiones. En euros.</p>
           </div>
         </div>
@@ -149,11 +149,11 @@ features.forEach(c => c.rows.forEach(r => wins[r.winner as keyof typeof wins]++)
           </div>
           <div class="bg-white rounded-2xl p-6 border border-green-100">
             <h3 class="font-bold text-green-700 mb-3"><Icon icon={Trophy} size={16} /> Nosotros: precio fijo en euros</h3>
-            <p class="text-gray-600 text-sm">Bókun cobra en USD con fluctuación de cambio. Nosotros: <span data-price-key="tourism_activities.monthly">29</span>€ fijos. Con tipo de cambio EUR/USD actual, la diferencia mensual real puede ser importante.</p>
+            <p class="text-gray-600 text-sm">Bókun cobra en USD con fluctuación de cambio. Nosotros: %price:tourism_activities.monthly%€ fijos. Con tipo de cambio EUR/USD actual, la diferencia mensual real puede ser importante.</p>
           </div>
           <div class="bg-white rounded-2xl p-6 border border-green-100">
             <h3 class="font-bold text-green-700 mb-3"><Icon icon={Trophy} size={16} /> Nosotros: WhatsApp + español nativo</h3>
-            <p class="text-gray-600 text-sm">Bókun no tiene WhatsApp Business. El 85% de los clientes de turismo en España prefieren comunicarse por WhatsApp. Nosotros lo integramos nativamente.</p>
+            <p class="text-gray-600 text-sm">Bókun no tiene WhatsApp Business. Muchos clientes prefieren comunicarse por WhatsApp. Nosotros lo integramos nativamente.</p>
           </div>
         </div>
       </div>

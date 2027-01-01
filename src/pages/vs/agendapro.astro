@@ -45,9 +45,9 @@ const comparisonData = [
   {
     category: 'Precios',
     features: [
-      { name: 'Coste mensual base', cita2: `<span data-price-key="service_business.monthly">${svcPrice}</span>€ plan base`, agendapro: `Desde ${agendaProPerSeat}€/puesto`, winner: 'cita2' },
-      { name: 'Coste 3 empleados', cita2: `<span data-price-key="service_business.monthly">${svcPrice}</span>€`, agendapro: `${agendaProPerSeat * 3}€`, winner: 'cita2' },
-      { name: 'Coste 5 empleados', cita2: `<span data-price-key="service_business.monthly">${svcPrice}</span>€`, agendapro: `${agendaProPerSeat * 5}€`, winner: 'cita2' },
+      { name: 'Coste mensual base', cita2: `%price:service_business.monthly%€ plan base`, agendapro: `Desde ${agendaProPerSeat}€/puesto`, winner: 'cita2' },
+      { name: 'Coste 3 empleados', cita2: `%price:service_business.monthly%€`, agendapro: `${agendaProPerSeat * 3}€`, winner: 'cita2' },
+      { name: 'Coste 5 empleados', cita2: `%price:service_business.monthly%€`, agendapro: `${agendaProPerSeat * 5}€`, winner: 'cita2' },
       { name: 'Comisiones por reserva', cita2: '0%', agendapro: '0%', winner: 'tie' },
       { name: 'Setup inicial', cita2: 'Gratis', agendapro: 'Gratis', winner: 'tie' },
     ]
@@ -58,8 +58,8 @@ const comparisonData = [
       { name: 'Calendario y agenda', cita2: `${tableIcon('check','text-green-600')} Avanzado`, agendapro: `${tableIcon('check','text-green-600')} Avanzado`, winner: 'tie' },
       { name: 'Reservas online', cita2: `${tableIcon('check','text-green-600')} Incluido`, agendapro: `${tableIcon('check','text-green-600')} Incluido`, winner: 'tie' },
       { name: 'Recordatorios email', cita2: `${tableIcon('check','text-green-600')} Incluido`, agendapro: `${tableIcon('check','text-green-600')} Incluido`, winner: 'tie' },
-      { name: 'Recordatorios SMS', cita2: `${tableIcon('check','text-green-600')} Disponible (+<span data-price-key="addon_sms.monthly">15</span>€/mes)`, agendapro: `${tableIcon('warn','text-amber-500')} Pago aparte`, winner: 'cita2' },
-      { name: 'WhatsApp Business', cita2: `${tableIcon('check','text-green-600')} Disponible (+<span data-price-key="addon_whatsapp.monthly">28</span>€/mes)`, agendapro: `${tableIcon('x','text-red-500')} No`, winner: 'cita2' },
+      { name: 'Recordatorios SMS', cita2: `${tableIcon('check','text-green-600')} Disponible (+%price:addon_sms.monthly%€/mes)`, agendapro: `${tableIcon('warn','text-amber-500')} Pago aparte`, winner: 'cita2' },
+      { name: 'WhatsApp Business', cita2: `${tableIcon('check','text-green-600')} Disponible (+%price:addon_whatsapp.monthly%€/mes)`, agendapro: `${tableIcon('x','text-red-500')} No`, winner: 'cita2' },
       { name: 'Ficha de clientes', cita2: `${tableIcon('check','text-green-600')} Completa`, agendapro: `${tableIcon('check','text-green-600')} Completa`, winner: 'tie' },
       { name: 'Historial de servicios', cita2: `${tableIcon('check','text-green-600')} Detallado`, agendapro: `${tableIcon('check','text-green-600')} Básico`, winner: 'cita2' },
       { name: 'Estadísticas y KPIs', cita2: `${tableIcon('check','text-green-600')} Dashboard`, agendapro: `${tableIcon('check','text-green-600')} Reportes`, winner: 'tie' },
@@ -144,7 +144,7 @@ comparisonData.forEach(cat => {
             <div>
               <h3 class="font-semibold text-gray-900 mb-2">Elige Agenda de Reservas si:</h3>
               <ul class="space-y-1 text-sm text-gray-700">
-                <li>• Quieres ahorrar 1.500€+/año</li>
+                <li>• Quieres una cuota fija para todo el equipo</li>
                 <li>• Valoras WhatsApp Business</li>
                 <li>• Quieres empezar en 2 minutos</li>
                 <li>• Tienes varios empleados</li>
@@ -214,7 +214,7 @@ comparisonData.forEach(cat => {
           <div class="bg-white p-6 rounded-xl text-center">
             <h3 class="font-semibold text-gray-600 mb-2">1 empleado</h3>
             <div class="space-y-2">
-              <p class="text-sm">Agenda de Reservas: <span class="font-bold text-blue-600"><span data-price-key="service_business.monthly">{svcPrice}</span>€</span></p>
+              <p class="text-sm">Agenda de Reservas: <span class="font-bold text-blue-600">%price:service_business.monthly%€</span></p>
               <p class="text-sm">AgendaPro: <span class="font-bold">{agendaProPerSeat}€</span></p>
               <p class="text-sm text-green-600">Ahorro: <span data-price-vs={`service_business.monthly:${agendaProPerSeat}`}>{saving1}</span>€/mes</p>
             </div>
@@ -222,7 +222,7 @@ comparisonData.forEach(cat => {
           <div class="bg-white p-6 rounded-xl text-center border-2 border-blue-500">
             <h3 class="font-semibold text-gray-600 mb-2">3 empleados</h3>
             <div class="space-y-2">
-              <p class="text-sm">Agenda de Reservas: <span class="font-bold text-blue-600"><span data-price-key="service_business.monthly">{svcPrice}</span>€</span></p>
+              <p class="text-sm">Agenda de Reservas: <span class="font-bold text-blue-600">%price:service_business.monthly%€</span></p>
               <p class="text-sm">AgendaPro: <span class="font-bold">{agendaProPerSeat * 3}€</span></p>
               <p class="text-sm text-green-600 font-semibold">Ahorro: <span data-price-vs={`service_business.monthly:${agendaProPerSeat * 3}`}>{saving3}</span>€/mes</p>
             </div>
@@ -230,7 +230,7 @@ comparisonData.forEach(cat => {
           <div class="bg-white p-6 rounded-xl text-center">
             <h3 class="font-semibold text-gray-600 mb-2">5 empleados</h3>
             <div class="space-y-2">
-              <p class="text-sm">Agenda de Reservas: <span class="font-bold text-blue-600"><span data-price-key="service_business.monthly">{svcPrice}</span>€</span></p>
+              <p class="text-sm">Agenda de Reservas: <span class="font-bold text-blue-600">%price:service_business.monthly%€</span></p>
               <p class="text-sm">AgendaPro: <span class="font-bold">{agendaProPerSeat * 5}€</span></p>
               <p class="text-sm text-green-600">Ahorro: <span data-price-vs={`service_business.monthly:${agendaProPerSeat * 5}`}>{saving5}</span>€/mes</p>
             </div>

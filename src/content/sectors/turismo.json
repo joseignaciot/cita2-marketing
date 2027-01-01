@@ -1,9 +1,9 @@
 {
   "pageTitle": "Software de Reservas para Actividades Turísticas - Agenda de Reservas",
-  "pageDescription": "Software de reservas para tours y actividades en España. 29€/mes fijo, sin comisiones. Manifest de participantes, WhatsApp y pagos online como módulos opcionales. Alternativa a Bókun.",
-  "aiDescription": "Software de reservas para tours y actividades turísticas: 29€/mes fijo, 0% de comisión. Alternativa a Bokun y FareHarbor. Incluye aforos, precios por persona y manifest de participantes. WhatsApp Business y pagos online en euros (Stripe/Redsys) disponibles como módulos adicionales.",
+  "pageDescription": "Software de reservas para tours y actividades en España. %price:tourism_activities.monthly%€/mes fijo, sin comisiones. Manifest de participantes, WhatsApp y pagos online como módulos opcionales. Alternativa a Bókun.",
+  "aiDescription": "Software de reservas para tours y actividades turísticas: %price:tourism_activities.monthly%€/mes fijo, 0% de comisión. Alternativa a Bokun y FareHarbor. Incluye aforos, precios por persona y manifest de participantes. WhatsApp Business y pagos online en euros (Stripe/Redsys) disponibles como módulos adicionales.",
   "heroTitle": "Reservas para tours y actividades. Sin comisiones.",
-  "heroSubtitle": "Bókun cobra 49$/mes + 1,5% por reserva. FareHarbor, hasta el 6%. Nosotros: 29€/mes fijo. Sin comisiones, sin letra pequeña.",
+  "heroSubtitle": "Bókun cobra 49$/mes + 1,5% por reserva. FareHarbor, hasta el 6%. Nosotros: %price:tourism_activities.monthly%€/mes fijo. Sin comisiones, sin letra pequeña.",
   "features": [
     {
       "icon": "credit",
@@ -17,7 +17,7 @@
     },
     {
       "icon": "credit",
-      "title": "Pagos online y reembolsos automáticos (módulo opcional, desde 18€/mes)",
+      "title": "Pagos online y reembolsos automáticos (módulo opcional, desde %price:addon_payments.monthly%€/mes)",
       "description": "Cobra al reservar con depósito o pago completo. Si el cliente cancela desde su enlace, el reembolso se hace según tu política de cancelación (Stripe; WebPay en CLP; Redsys en EUR)."
     },
     {
@@ -36,26 +36,10 @@
       "description": "Un widget de reservas por actividad que puedes insertar en tu propia web y vender desde ella. Sube la foto de cada actividad desde el panel, con encuadre 16:9."
     }
   ],
-  "testimonials": [
-    {
-      "quote": "Hemos duplicado reservas directas y ahorrado 15h semanales. Todo está en un sitio, sabemos exactamente cuántos somos cada día y quién ha pagado qué.",
-      "author": "Santiago Torres",
-      "role": "Director",
-      "company": "Santiago Tours, Santiago de Compostela",
-      "rating": 5
-    },
-    {
-      "quote": "La gestión de extras es genial. Vendemos un 30% más de recogidas en hotel y almuerzos gracias a que se ofrecen durante la reserva online.",
-      "author": "Elena Vázquez",
-      "role": "Propietaria",
-      "company": "Aventuras Norte, Lugo",
-      "rating": 5
-    }
-  ],
   "faqs": [
     {
       "question": "¿Cuánto ahorro vs Bókun o FareHarbor?",
-      "answer": "Con 100 reservas mensuales de 80€ de media: Bókun cobra 49$/mes + 120€ en comisiones = ~165€/mes. FareHarbor: 6% × 8.000€ = 480€/mes. Nosotros: <span data-price-key=\"tourism_activities.monthly\">29</span>€/mes fijo. Ahorro anual: hasta <span data-price-saving-annual=\"tourism_activities.monthly:480\">5.412</span>€."
+      "answer": "Con 100 reservas mensuales de 80€ de media: Bókun cobra 49$/mes + 120€ en comisiones = ~165€/mes. FareHarbor: 6% × 8.000€ = 480€/mes. Nosotros: %price:tourism_activities.monthly%€/mes fijo. Ahorro anual: hasta <span data-price-saving-annual=\"tourism_activities.monthly:480\">5.412</span>€."
     },
     {
       "question": "¿Puedo gestionar varias actividades con horarios distintos?",
@@ -63,7 +47,7 @@
     },
     {
       "question": "¿Funciona el pago online en euros desde España?",
-      "answer": "Sí, con el módulo de Cobros online (desde <span data-price-key=\"addon_payments.monthly\">18</span>€/mes). Stripe y Redsys en euros, sin conversión de divisa. A diferencia de Bókun (en USD), tus precios y pagos son siempre en euros."
+      "answer": "Sí, con el módulo de Cobros online (desde %price:addon_payments.monthly%€/mes). Stripe y Redsys en euros, sin conversión de divisa. A diferencia de Bókun (en USD), tus precios y pagos son siempre en euros."
     },
     {
       "question": "¿Puedo imprimir el manifest del día?",

@@ -1,52 +1,11 @@
 ---
+import { prices } from '../lib/pricing.js';
 // PricingV2 - Modular pricing section
-// Prices loaded from API at build time, with static fallback
+// Own prices come from src/content/pricing.json
 import Icon from './Icon.astro';
 import { Scissors, UtensilsCrossed, Mountain, MessageCircle, CreditCard, Smartphone, Lock, X, Infinity as InfinityIcon, Check, Phone, FileText, ShieldCheck, Inbox, Bot } from '@lucide/astro';
 
-const API_URL = 'https://api.agendadereservas.com';
-
-interface PlanPrice { monthly: number; yearly: number; }
-interface PricingConfig {
-  service_business:     PlanPrice;
-  restaurant:           PlanPrice;
-  tourism_activities:   PlanPrice;
-  addon_whatsapp:       PlanPrice;
-  addon_ai_assistant:   PlanPrice;
-  addon_sms:            PlanPrice;
-  addon_payments:       PlanPrice;
-  addon_voice_assistant:     PlanPrice;
-  addon_booking_engine:      PlanPrice;
-  addon_invoicing:           PlanPrice;
-  addon_invoicing_certified: PlanPrice;
-  addon_email_inbox:         PlanPrice;
-}
-
-const FALLBACK: PricingConfig = {
-  service_business:     { monthly: 29, yearly: 290 },
-  restaurant:           { monthly: 39, yearly: 390 },
-  tourism_activities:   { monthly: 29, yearly: 290 },
-  addon_whatsapp:       { monthly: 28, yearly: 280 },
-  addon_ai_assistant:   { monthly: 29, yearly: 290 },
-  addon_sms:            { monthly: 15, yearly: 150 },
-  addon_payments:       { monthly: 18, yearly: 180 },
-  addon_voice_assistant:     { monthly: 29, yearly: 290 },
-  addon_booking_engine:      { monthly: 0,  yearly: 0   },
-  addon_invoicing:           { monthly: 29, yearly: 290 },
-  addon_invoicing_certified: { monthly: 42, yearly: 420 },
-  addon_email_inbox:         { monthly: 29, yearly: 290 },
-};
-
-let pricing: PricingConfig = FALLBACK;
-try {
-  const res = await fetch(`${API_URL}/pricing`, { signal: AbortSignal.timeout(3000) });
-  if (res.ok) {
-    const data = await res.json();
-    if (data?.pricing) pricing = { ...FALLBACK, ...data.pricing };
-  }
-} catch {
-  // Build-time fetch failed — use fallback values
-}
+const pricing = prices;
 
 const colorMap: Record<string, { border: string; badge: string; price: string; btn: string }> = {
   blue:   { border: 'border-blue-200',   badge: 'bg-blue-100 text-blue-700',   price: 'text-blue-700',   btn: 'bg-blue-600 hover:bg-blue-700' },
@@ -213,7 +172,7 @@ const baseFeatures = [
     </div>
     <p class="text-sm text-gray-500 text-center max-w-3xl mx-auto -mt-8 mb-16">
       Las reservas online, la página pública de reservas y el widget para tu web están incluidos en todos los planes, sin coste adicional.
-      El chat con IA para tus clientes es un módulo opcional: Asistente con IA, +<span data-price-key="addon_ai_assistant.monthly">29</span>€/mes con 100 conversaciones al mes incluidas.
+      El chat con IA para tus clientes es un módulo opcional: Asistente con IA, +%price:addon_ai_assistant.monthly%€/mes con 100 conversaciones al mes incluidas.
       Precios sin IVA.
     </p>
 
@@ -257,15 +216,15 @@ const baseFeatures = [
       <div class="space-y-2 text-sm">
         <div class="flex justify-between text-gray-300">
           <span>Plan Servicios</span>
-          <span><span data-price-key="service_business.monthly">{pricing.service_business.monthly}</span>€/mes</span>
+          <span>%price:service_business.monthly%€/mes</span>
         </div>
         <div class="flex justify-between text-gray-300">
           <span>+ WhatsApp (bandeja de conversaciones)</span>
-          <span>+<span data-price-key="addon_whatsapp.monthly">{pricing.addon_whatsapp.monthly}</span>€/mes</span>
+          <span>+%price:addon_whatsapp.monthly%€/mes</span>
         </div>
         <div class="flex justify-between text-gray-300">
           <span>+ Cobros Online (Stripe y Redsys)</span>
-          <span>+<span data-price-key="addon_payments.monthly">{pricing.addon_payments.monthly}</span>€/mes</span>
+          <span>+%price:addon_payments.monthly%€/mes</span>
         </div>
         <div class="border-t border-gray-700 pt-2 mt-2 flex justify-between font-bold text-lg">
           <span>Total mensual</span>

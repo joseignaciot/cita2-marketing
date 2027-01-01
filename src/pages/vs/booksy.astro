@@ -46,7 +46,7 @@ const schema = {
           name: '¿Booksy tiene WhatsApp Business integrado?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'No. Booksy no integra WhatsApp Business API. Solo envía recordatorios por email y notificaciones push de su app. Agenda de Reservas integra WhatsApp Business API oficial con mensajes que llegan con un 90% de tasa de apertura.'
+            text: 'No. Booksy no integra WhatsApp Business API. Solo envía recordatorios por email y notificaciones push de su app. Agenda de Reservas integra WhatsApp Business API oficial.'
           }
         },
         {
@@ -85,14 +85,14 @@ const pagosAddon = pricingData.addons.find(a => a.id === 'pagos');
 const pagosPrice = pagosAddon?.price ?? 18;
 
 const comparativa = [
-  { feature: 'Precio base', booksy: `${fmt(booksyBase)}€ + IVA/mes (1 usuario), +${booksyExtra}€ por usuario extra`, agenda: `<span data-price-key="service_business.monthly">${svcPrice}</span>€/mes fijo total`, winner: 'agenda' },
-  { feature: '3 empleados', booksy: `${fmt(booksyCost(3))}€/mes + IVA`, agenda: `<span data-price-key="service_business.monthly">${svcPrice}</span>€/mes`, winner: 'agenda' },
-  { feature: '5 empleados', booksy: `${fmt(booksyCost(5))}€/mes + IVA`, agenda: `<span data-price-key="service_business.monthly">${svcPrice}</span>€/mes`, winner: 'agenda' },
+  { feature: 'Precio base', booksy: `${fmt(booksyBase)}€ + IVA/mes (1 usuario), +${booksyExtra}€ por usuario extra`, agenda: `%price:service_business.monthly%€/mes fijo total`, winner: 'agenda' },
+  { feature: '3 empleados', booksy: `${fmt(booksyCost(3))}€/mes + IVA`, agenda: `%price:service_business.monthly%€/mes`, winner: 'agenda' },
+  { feature: '5 empleados', booksy: `${fmt(booksyCost(5))}€/mes + IVA`, agenda: `%price:service_business.monthly%€/mes`, winner: 'agenda' },
   { feature: 'Clientes nuevos (Boost)', booksy: 'Opcional: 30% de la 1.ª visita (máx. 50€ + IVA)', agenda: 'Sin comisiones por reserva', winner: 'agenda' },
-  { feature: 'WhatsApp Business API', booksy: `${tableIcon('x','text-red-500')} No`, agenda: `${tableIcon('check','text-green-600')} Disponible (+<span data-price-key="addon_whatsapp.monthly">${whatsappPrice}</span>€/mes)`, winner: 'agenda' },
+  { feature: 'WhatsApp Business API', booksy: `${tableIcon('x','text-red-500')} No`, agenda: `${tableIcon('check','text-green-600')} Disponible (+%price:addon_whatsapp.monthly%€/mes)`, winner: 'agenda' },
   { feature: 'Soporte en español', booksy: `${tableIcon('warn','text-amber-500')} Limitado`, agenda: `${tableIcon('check','text-green-600')} Humano, <2h`, winner: 'agenda' },
   { feature: 'RGPD / datos en Europa', booksy: `${tableIcon('warn','text-amber-500')} USA (Booksy Inc.)`, agenda: `${tableIcon('check','text-green-600')} Servidores EU`, winner: 'agenda' },
-  { feature: 'Pagos online con Stripe', booksy: `${tableIcon('check','text-green-600')} Sí`, agenda: `${tableIcon('check','text-green-600')} Sí (+<span data-price-key="addon_payments.monthly">${pagosPrice}</span>€/mes)`, winner: 'empate' },
+  { feature: 'Pagos online con Stripe', booksy: `${tableIcon('check','text-green-600')} Sí`, agenda: `${tableIcon('check','text-green-600')} Sí (+%price:addon_payments.monthly%€/mes)`, winner: 'empate' },
   { feature: 'App para clientes', booksy: `${tableIcon('check','text-green-600')} App propia (Booksy)`, agenda: `${tableIcon('check','text-green-600')} Página web responsive`, winner: 'empate' },
   { feature: 'Marketplace de clientes', booksy: `${tableIcon('check','text-green-600')} Sí (Booksy App)`, agenda: `${tableIcon('x','text-red-500')} No`, winner: 'booksy' },
   { feature: 'Multi-sector', booksy: `${tableIcon('warn','text-amber-500')} Solo belleza`, agenda: `${tableIcon('check','text-green-600')} Servicios, restaurantes, turismo`, winner: 'agenda' },
@@ -121,7 +121,7 @@ const savings = [1, 2, 3, 5].map((employees) => ({
             <span class="text-blue-600">La comparativa que Booksy no quiere que veas</span>
           </h1>
           <p class="text-body text-lg mb-8">
-            Booksy cuesta {fmt(booksyBase)}€ + IVA al mes y suma {booksyExtra}€ por cada empleado extra. Con 3 peluqueros en plantilla, pagas <strong class="text-red-600">unos {fmt(booksyCost(3))}€/mes + IVA</strong>. Agenda de Reservas: <strong class="text-green-600"><span data-price-key="service_business.monthly">{svcPrice}</span>€/mes para todo tu equipo</strong>, sin límites.
+            Booksy cuesta {fmt(booksyBase)}€ + IVA al mes y suma {booksyExtra}€ por cada empleado extra. Con 3 peluqueros en plantilla, pagas <strong class="text-red-600">unos {fmt(booksyCost(3))}€/mes + IVA</strong>. Agenda de Reservas: <strong class="text-green-600">%price:service_business.monthly%€/mes para todo tu equipo</strong>, sin límites.
           </p>
           <div class="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="https://app.agendadereservas.com" class="btn-apple-primary px-8 py-4">
@@ -149,7 +149,7 @@ const savings = [1, 2, 3, 5].map((employees) => ({
                 <p class="text-sm text-gray-500 mb-1">Booksy:</p>
                 <p class="text-red-600 font-bold mb-2">{booksyRange}</p>
                 <p class="text-sm text-gray-500 mb-1">Agenda de Reservas:</p>
-                <p class="text-green-600 font-bold mb-3"><span data-price-key="service_business.monthly">{svcPrice}</span>€/mes</p>
+                <p class="text-green-600 font-bold mb-3">%price:service_business.monthly%€/mes</p>
                 <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full font-semibold">{saving}</span>
               </div>
             ))}
@@ -216,7 +216,7 @@ const savings = [1, 2, 3, 5].map((employees) => ({
             <ul class="space-y-3 text-sm text-gray-800">
               {[
                 'Tienes 2 o más empleados y no quieres pagar por usuario',
-                'Quieres WhatsApp Business API con 90% de apertura de mensajes',
+                'Quieres WhatsApp Business API para tus recordatorios',
                 'Gestionas también restaurante o actividades turísticas',
                 'Necesitas soporte humano en español con respuesta rápida',
                 'Quieres tus datos en servidores europeos (RGPD)'
@@ -240,15 +240,15 @@ const savings = [1, 2, 3, 5].map((employees) => ({
           {[
             {
               q: '¿Booksy cobra por empleado?',
-              a: `Sí, a partir del primer usuario. Booksy cuesta ${fmt(booksyBase)}€ + IVA al mes con un usuario y suma ${booksyExtra}€ + IVA al mes por cada empleado adicional. Una peluquería con 3 empleados paga unos ${fmt(booksyCost(3))}€/mes más IVA, y con 5 empleados unos ${fmt(booksyCost(5))}€. Agenda de Reservas cobra <span data-price-key="service_business.monthly">29</span>€/mes para todo tu equipo sin importar cuántos sois.`
+              a: `Sí, a partir del primer usuario. Booksy cuesta ${fmt(booksyBase)}€ + IVA al mes con un usuario y suma ${booksyExtra}€ + IVA al mes por cada empleado adicional. Una peluquería con 3 empleados paga unos ${fmt(booksyCost(3))}€/mes más IVA, y con 5 empleados unos ${fmt(booksyCost(5))}€. Agenda de Reservas cobra %price:service_business.monthly%€/mes para todo tu equipo sin importar cuántos sois.`
             },
             {
               q: '¿Booksy tiene WhatsApp Business integrado?',
-              a: 'No. Booksy solo envía notificaciones push de su app y emails. No integra WhatsApp Business API. Agenda de Reservas tiene WhatsApp Business API oficial disponible como módulo por +<span data-price-key="addon_whatsapp.monthly">28</span>€/mes, con mensajes de 90% de tasa de apertura.'
+              a: 'No. Booksy solo envía notificaciones push de su app y emails. No integra WhatsApp Business API. Agenda de Reservas tiene WhatsApp Business API oficial disponible como módulo por +%price:addon_whatsapp.monthly%€/mes, con mensajes de 90% de tasa de apertura.'
             },
             {
               q: '¿Cuál es más barato para una peluquería con 3 empleados?',
-              a: `Agenda de Reservas: <span data-price-key="service_business.monthly">29</span>€/mes fijo. Booksy: ${fmt(booksyCost(3))}€/mes + IVA (${fmt(booksyBase)}€ + 2 × ${booksyExtra}€). El ahorro anual con 3 empleados es de unos ${annualSaving3}€, sin contar las comisiones de Boost (30% de la primera visita de cada cliente nuevo de Booksy, máx. 50€) ni las tarifas de pago (2% + 0,15€ por pago móvil).`
+              a: `Agenda de Reservas: %price:service_business.monthly%€/mes fijo. Booksy: ${fmt(booksyCost(3))}€/mes + IVA (${fmt(booksyBase)}€ + 2 × ${booksyExtra}€). El ahorro anual con 3 empleados es de unos ${annualSaving3}€, sin contar las comisiones de Boost (30% de la primera visita de cada cliente nuevo de Booksy, máx. 50€) ni las tarifas de pago (2% + 0,15€ por pago móvil).`
             },
             {
               q: '¿Puedo migrar de Booksy a Agenda de Reservas sin perder datos?',
@@ -278,7 +278,7 @@ const savings = [1, 2, 3, 5].map((employees) => ({
       <div class="container-apple text-center">
         <h2 class="text-headline text-white mb-4">
           ¿Cansado de pagar por cada empleado?<br/>
-          <span class="text-blue-400"><span data-price-key="service_business.monthly">{svcPrice}</span>€/mes para todo tu equipo.</span>
+          <span class="text-blue-400">%price:service_business.monthly%€/mes para todo tu equipo.</span>
         </h2>
         <p class="text-gray-400 mb-2">Sin comisiones · Sin permanencia · Soporte humano en español</p>
         <p class="text-gray-500 text-sm mb-8">Migración gratuita desde Booksy</p>

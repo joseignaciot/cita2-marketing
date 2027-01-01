@@ -29,15 +29,15 @@ const schema = {
 };
 
 const comparisonRows = [
-  { feature: 'Precio plan básico', agendadereservas: `<span data-price-key="service_business.monthly">${svcPrice}</span>€/mes (comunicaciones e informes incluidos)`, reservio: '0€ (limitado) / 31€ (pro)', winner: 'agendadereservas' },
-  { feature: 'Precio plan premium', agendadereservas: `<span data-price-key="service_business.monthly">${svcPrice}</span>€ (plan base)`, reservio: `${reservioProPrice}€/mes (max 5 staff)`, winner: 'agendadereservas' },
+  { feature: 'Precio plan básico', agendadereservas: `%price:service_business.monthly%€/mes (comunicaciones e informes incluidos)`, reservio: '0€ (limitado) / 31€ (pro)', winner: 'agendadereservas' },
+  { feature: 'Precio plan premium', agendadereservas: `%price:service_business.monthly%€ (plan base)`, reservio: `${reservioProPrice}€/mes (max 5 staff)`, winner: 'agendadereservas' },
   { feature: 'Usuarios/staff', agendadereservas: 'Ilimitados', reservio: 'Limitado por plan', winner: 'agendadereservas' },
   { feature: 'Reservas mensuales', agendadereservas: 'Ilimitadas', reservio: 'Limitadas en plan gratis', winner: 'agendadereservas' },
   { feature: 'Soporte en español', agendadereservas: `${tableIcon('check','text-green-600')} Nativo (chat/email)`, reservio: `${tableIcon('warn','text-amber-500')} Inglés/Alemán principal`, winner: 'agendadereservas' },
-  { feature: 'WhatsApp Business', agendadereservas: `${tableIcon('check','text-green-600')} Disponible (+<span data-price-key="addon_whatsapp.monthly">28</span>€/mes)`, reservio: `${tableIcon('x','text-red-500')} No disponible`, winner: 'agendadereservas' },
-  { feature: 'Recordatorios SMS', agendadereservas: `${tableIcon('check','text-green-600')} Disponible (+<span data-price-key="addon_sms.monthly">15</span>€/mes)`, reservio: `${tableIcon('warn','text-amber-500')} Pago aparte`, winner: 'agendadereservas' },
+  { feature: 'WhatsApp Business', agendadereservas: `${tableIcon('check','text-green-600')} Disponible (+%price:addon_whatsapp.monthly%€/mes)`, reservio: `${tableIcon('x','text-red-500')} No disponible`, winner: 'agendadereservas' },
+  { feature: 'Recordatorios SMS', agendadereservas: `${tableIcon('check','text-green-600')} Disponible (+%price:addon_sms.monthly%€/mes)`, reservio: `${tableIcon('warn','text-amber-500')} Pago aparte`, winner: 'agendadereservas' },
   { feature: 'Presets por sector', agendadereservas: `${tableIcon('check','text-green-600')} Peluquería, estética, turismo`, reservio: `${tableIcon('warn','text-amber-500')} Genérico`, winner: 'agendadereservas' },
-  { feature: 'Pagos online', agendadereservas: `${tableIcon('check','text-green-600')} Stripe (+<span data-price-key="addon_payments.monthly">18</span>€/mes)`, reservio: `${tableIcon('check','text-green-600')} Stripe/PayPal`, winner: 'tie' },
+  { feature: 'Pagos online', agendadereservas: `${tableIcon('check','text-green-600')} Stripe (+%price:addon_payments.monthly%€/mes)`, reservio: `${tableIcon('check','text-green-600')} Stripe/PayPal`, winner: 'tie' },
   { feature: 'Calendario Google', agendadereservas: `${tableIcon('check','text-green-600')} Sync bidireccional`, reservio: `${tableIcon('check','text-green-600')} Sync bidireccional`, winner: 'tie' },
   { feature: 'Interfaz en español', agendadereservas: `${tableIcon('check','text-green-600')} 100% traducida`, reservio: `${tableIcon('warn','text-amber-500')} Algunas partes en inglés`, winner: 'agendadereservas' },
   { feature: 'App móvil nativa', agendadereservas: `${tableIcon('x','text-red-500')} Web app responsive`, reservio: `${tableIcon('check','text-green-600')} App nativa`, winner: 'reservio' },
@@ -122,7 +122,7 @@ const comparisonRows = [
         <div class="flex justify-center gap-8 mb-8">
           <div class="text-center">
             <p class="text-sm text-gray-600">Agenda de Reservas</p>
-            <p class="text-3xl font-bold text-blue-600"><span data-price-key="service_business.monthly">{svcPrice}</span>€/mes</p>
+            <p class="text-3xl font-bold text-blue-600">%price:service_business.monthly%€/mes</p>
           </div>
           <div class="text-center">
             <p class="text-sm text-gray-600">Reservio Pro</p>

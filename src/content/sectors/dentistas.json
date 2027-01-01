@@ -1,7 +1,7 @@
 {
   "pageTitle": "Software de Gestión para Clínicas Dentales - Agenda de Reservas",
-  "pageDescription": "Gestión integral para clínicas dentales. Historial clínico, recordatorios automáticos, gestión de tratamientos y seguimiento de pacientes. 29€/mes, sin comisiones.",
-  "aiDescription": "Software para clínicas dentales: 29€/mes fijo. Historial clínico digital, planificación de tratamientos multisesión, gestión de gabinetes y recordatorios automáticos. Sin comisiones.",
+  "pageDescription": "Gestión integral para clínicas dentales. Historial clínico, recordatorios automáticos, gestión de tratamientos y seguimiento de pacientes. %price:service_business.monthly%€/mes, sin comisiones.",
+  "aiDescription": "Software para clínicas dentales: %price:service_business.monthly%€/mes fijo. Historial clínico digital, planificación de tratamientos multisesión, gestión de gabinetes y recordatorios automáticos. Sin comisiones.",
   "heroTitle": "Software de gestión diseñado para clínicas dentales",
   "heroSubtitle": "Digitaliza tu clínica dental. Historial clínico completo, planificación de tratamientos multisesión, recordatorios automáticos y gestión de gabinetes. Todo en una plataforma.",
   "features": [
@@ -17,7 +17,7 @@
     },
     {
       "title": "Recordatorios automáticos",
-      "description": "Emails (y WhatsApp con el módulo adicional) que reducen las ausencias hasta un 70%. Confirmaciones automáticas 24h antes.",
+      "description": "Emails (y WhatsApp con el módulo adicional) que reducen las ausencias por olvido. Confirmaciones automáticas 24h antes.",
       "icon": "bell"
     },
     {
@@ -34,22 +34,6 @@
       "title": "Recordatorios de revisiones",
       "description": "El sistema avisa automáticamente cuando un paciente debe volver para revisión o limpieza.",
       "icon": "message"
-    }
-  ],
-  "testimonials": [
-    {
-      "quote": "Antes tenía papeles por todos lados. Ahora tengo todo digitalizado, sé exactamente qué tratamiento estaba haciendo cada paciente y las revisiones se programan solas.",
-      "author": "Dr. Javier Martínez",
-      "role": "Director",
-      "company": "Clínica Dental Martínez, Barcelona",
-      "rating": 5
-    },
-    {
-      "quote": "Los recordatorios automáticos han reducido nuestras ausencias un 60%. Además, la gestión de presupuestos nos ha ayudado a aumentar la tasa de aceptación de tratamientos.",
-      "author": "Dra. Ana López",
-      "role": "Odontóloga",
-      "company": "Dental Smiles, Madrid",
-      "rating": 5
     }
   ],
   "faqs": [

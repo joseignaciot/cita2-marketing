@@ -1,7 +1,7 @@
 {
   "pageTitle": "Software de Gestión para Centros de Estética - Agenda de Reservas",
-  "pageDescription": "Gestión integral para centros de estética, spas y bienestar. Reservas online, recordatorios, ficha de clientes con historial de tratamientos. Plan base desde 29€/mes, sin comisiones.",
-  "aiDescription": "Software para centros de estética y spas: 29€/mes fijo. Ficha de tratamientos con historial, gestión de cabinas y bonos de sesiones. WhatsApp Business disponible como módulo adicional. Sin comisiones.",
+  "pageDescription": "Gestión integral para centros de estética, spas y bienestar. Reservas online, recordatorios, ficha de clientes con historial de tratamientos. Plan base desde %price:service_business.monthly%€/mes, sin comisiones.",
+  "aiDescription": "Software para centros de estética y spas: %price:service_business.monthly%€/mes fijo. Ficha de tratamientos con historial, gestión de cabinas y bonos de sesiones. WhatsApp Business disponible como módulo adicional. Sin comisiones.",
   "heroTitle": "Software de gestión diseñado para centros de estética y spas",
   "heroSubtitle": "Gestiona reservas, tratamientos, cabinas y clientes desde una sola plataforma. Recordatorios automáticos, bonos de sesiones y ficha completa de cada cliente.",
   "features": [
@@ -17,7 +17,7 @@
     },
     {
       "title": "Recordatorios automáticos",
-      "description": "Emails (y WhatsApp con el módulo adicional) que reducen las ausencias hasta un 80%. Sin que tú hagas nada.",
+      "description": "Emails (y WhatsApp con el módulo adicional) que reducen las ausencias. Sin que tú hagas nada.",
       "icon": "bell"
     },
     {
@@ -31,25 +31,9 @@
       "icon": "credit"
     },
     {
-      "title": "WhatsApp Business (módulo opcional, desde 28€/mes)",
+      "title": "WhatsApp Business (módulo opcional, desde %price:addon_whatsapp.monthly%€/mes)",
       "description": "Envía confirmaciones, recordatorios y post-tratamiento automáticamente. Tus clientes responden al instante.",
       "icon": "message"
-    }
-  ],
-  "testimonials": [
-    {
-      "quote": "Antes tenía un caos de agendas en papel. Ahora todo está digitalizado, sé exactamente qué tratamiento hizo cada cliente y cuándo le toca su siguiente sesión.",
-      "author": "Ana Rodríguez",
-      "role": "Directora",
-      "company": "Spa Relax, Valencia",
-      "rating": 5
-    },
-    {
-      "quote": "Los recordatorios automáticos han reducido nuestras ausencias un 75%. Además, vendemos muchos más bonos de 5 sesiones gracias al sistema de paquetes.",
-      "author": "Carmen López",
-      "role": "Propietaria",
-      "company": "Centro de Estética Belleza",
-      "rating": 5
     }
   ],
   "faqs": [

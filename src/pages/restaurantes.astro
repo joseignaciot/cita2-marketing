@@ -4,7 +4,6 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import HeroV2 from '../components/HeroV2.astro';
 import Features from '../components/Features.astro';
-import Testimonials from '../components/Testimonials.astro';
 import PricingV2 from '../components/PricingV2.astro';
 import FAQ from '../components/FAQ.astro';
 import DashboardMockup from '../components/DashboardMockup.astro';
@@ -14,7 +13,7 @@ import '../styles/apple-design.css';
 import content from '../content/sectors/restaurantes.json';
 import Icon from '../components/Icon.astro';
 import { Check, X, UtensilsCrossed, ClipboardList, CalendarDays } from '@lucide/astro';
-const { pageTitle, pageDescription, aiDescription, heroTitle, heroSubtitle, features: restaurantFeatures, testimonials: restaurantTestimonials, faqs: restaurantFAQs } = content;
+const { pageTitle, pageDescription, aiDescription, heroTitle, heroSubtitle, features: restaurantFeatures, faqs: restaurantFAQs } = content;
 
 const canonicalUrl = 'https://agendadereservas.com/restaurantes/';
 
@@ -28,7 +27,7 @@ const schema = {
       operatingSystem: 'Web',
       offers: {
         '@type': 'Offer',
-        price: '39',
+        price: '%price:restaurant.monthly%',
         priceCurrency: 'EUR',
         priceValidUntil: '2027-12-31'
       },
@@ -41,7 +40,7 @@ const schema = {
           name: '¿Realmente ahorro dinero vs ElTenedor?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Sí. ElTenedor cobra 12-15% por reserva. Si facturas 10.000€/mes en reservas online, pagas 1.200-1.500€ de comisión. Con Agenda de Reservas pagas 39€ fijos. Ahorro mensual: hasta 1.461€.'
+            text: 'Sí. ElTenedor cobra 12-15% por reserva. Si facturas 10.000€/mes en reservas online, pagas 1.200-1.500€ de comisión. Con Agenda de Reservas pagas %price:restaurant.monthly%€ fijos. Ahorro mensual: hasta 1.461€.'
           }
         },
         {
@@ -209,7 +208,7 @@ const schema = {
             <div class="space-y-3 text-sm mb-4">
               <div class="flex justify-between">
                 <span class="text-gray-500">Cuota mensual</span>
-                <span class="font-semibold text-green-600"><span data-price-key="restaurant.monthly">39</span>€/mes</span>
+                <span class="font-semibold text-green-600">%price:restaurant.monthly%€/mes</span>
               </div>
               <div class="flex justify-between">
                 <span class="text-gray-500">Comisión por comensal</span>
@@ -217,7 +216,7 @@ const schema = {
               </div>
               <div class="flex justify-between">
                 <span class="text-gray-500">WhatsApp Business (opcional)</span>
-                <span class="font-semibold">+<span data-price-key="addon_whatsapp.monthly">28</span>€/mes</span>
+                <span class="font-semibold">+%price:addon_whatsapp.monthly%€/mes</span>
               </div>
               <div class="border-t pt-3 flex justify-between">
                 <span class="font-bold">Total con WhatsApp</span>
@@ -241,12 +240,6 @@ const schema = {
       </div>
     </section>
 
-    <Testimonials 
-      title="Lo que dicen los restaurantes"
-      subtitle="Más de 200 restaurantes ya gestionan sus reservas con Agenda de Reservas."
-      testimonials={restaurantTestimonials}
-    />
-
     <PricingV2 />
 
     <FAQ 
@@ -264,7 +257,7 @@ const schema = {
           {[
             { href: '/guias/gestionar-turnos-restaurante', tipo: 'Guía', titulo: 'Gestionar turnos en tu restaurante', desc: 'Turnos de comida y cena, lista de espera digital y depósito para grupos.' },
             { href: '/guias/depositos-reservas-restaurante', tipo: 'Guía', titulo: 'Cobrar depósito en reservas de restaurante', desc: 'Cuándo, cuánto y cómo comunicar el anticipo para eliminar no-shows.' },
-            { href: '/guias/reducir-ausencias', tipo: 'Guía', titulo: 'Cómo reducir ausencias hasta un 70%', desc: 'Estrategias probadas para minimizar los no-shows en hostelería.' },
+            { href: '/guias/reducir-ausencias', tipo: 'Guía', titulo: 'Cómo reducir ausencias', desc: 'Estrategias probadas para minimizar los no-shows en hostelería.' },
             { href: '/vs/thefork', tipo: 'Comparativa', titulo: 'TheFork vs Agenda de Reservas', desc: 'Sin comisión por comensal: cuota fija y reservas directas desde tu web.' },
             { href: '/vs/restoo', tipo: 'Comparativa', titulo: 'Restoo vs Agenda de Reservas', desc: 'Dos sistemas especializados en hostelería, comparados función a función.' },
           ].map(({ href, tipo, titulo, desc }) => (
@@ -280,8 +273,8 @@ const schema = {
 
     <section class="section-apple bg-gray-900">
       <div class="container-apple text-center">
-        <h2 class="text-headline text-white mb-4">Deja de pagar comisiones.<br/><span class="text-green-400">Empieza hoy por <span data-price-key="restaurant.monthly">39</span>€/mes.</span></h2>
-        <p class="text-gray-400 mb-8">Únete a 200+ restaurantes que ya gestionan sus reservas sin TheFork.</p>
+        <h2 class="text-headline text-white mb-4">Deja de pagar comisiones.<br/><span class="text-green-400">Empieza hoy por %price:restaurant.monthly%€/mes.</span></h2>
+        <p class="text-gray-400 mb-8">Prueba Agenda de Reservas 15 días gratis, sin tarjeta.</p>
         <a href="https://app.agendadereservas.com" class="inline-block bg-white text-gray-900 font-bold px-10 py-4 rounded-2xl hover:bg-gray-100 transition-colors">
           Prueba gratis 15 días — sin tarjeta
         </a>

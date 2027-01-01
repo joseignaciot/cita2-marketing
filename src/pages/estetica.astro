@@ -4,7 +4,6 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Hero from '../components/Hero.astro';
 import Features from '../components/Features.astro';
-import Testimonials from '../components/Testimonials.astro';
 import Pricing from '../components/Pricing.astro';
 import FAQ from '../components/FAQ.astro';
 import CTA from '../components/CTA.astro';
@@ -14,7 +13,7 @@ import DashboardMockup from '../components/DashboardMockup.astro';
 import Icon from '../components/Icon.astro';
 import { Check, TriangleAlert, X } from '@lucide/astro';
 
-const { pageTitle, pageDescription, aiDescription, heroTitle, heroSubtitle, features, testimonials, faqs } = content;
+const { pageTitle, pageDescription, aiDescription, heroTitle, heroSubtitle, features, faqs } = content;
 
 const canonicalUrl = 'https://agendadereservas.com/estetica/';
 
@@ -28,7 +27,7 @@ const schema = {
       operatingSystem: 'Web',
       offers: {
         '@type': 'Offer',
-        price: '29',
+        price: '%price:service_business.monthly%',
         priceCurrency: 'EUR',
         priceValidUntil: '2027-12-31'
       },
@@ -94,7 +93,7 @@ const schema = {
             <tbody>
               <tr class="border-t">
                 <td class="p-4">Precio mensual</td>
-                <td class="p-4 text-center font-medium text-blue-600"><span data-price-key="service_business.monthly">29</span>€ plan base</td>
+                <td class="p-4 text-center font-medium text-blue-600">%price:service_business.monthly%€ plan base</td>
                 <td class="p-4 text-center">Desde 49€</td>
                 <td class="p-4 text-center">Desde 31€</td>
               </tr>
@@ -118,7 +117,7 @@ const schema = {
               </tr>
               <tr class="border-t">
                 <td class="p-4">WhatsApp Business</td>
-                <td class="p-4 text-center text-green-600"><Icon icon={Check} size={16} /> Módulo opcional (+<span data-price-key="addon_whatsapp.monthly">28</span>€/mes)</td>
+                <td class="p-4 text-center text-green-600"><Icon icon={Check} size={16} /> Módulo opcional (+%price:addon_whatsapp.monthly%€/mes)</td>
                 <td class="p-4 text-center text-red-500"><Icon icon={X} size={16} /> No</td>
                 <td class="p-4 text-center text-red-500"><Icon icon={X} size={16} /> No</td>
               </tr>
@@ -137,12 +136,6 @@ const schema = {
       </div>
     </section>
 
-    <Testimonials 
-      title="Lo que dicen los centros de estética"
-      subtitle="Más de 150 centros de estética y spas ya gestionan sus citas con Agenda de Reservas."
-      testimonials={testimonials}
-    />
-
     <Pricing />
 
     <FAQ 
@@ -160,7 +153,7 @@ const schema = {
           {[
             { href: '/guias/software-cabinas-estetica', tipo: 'Guía', titulo: 'Software para gestionar cabinas de estética', desc: 'Calendario de cabinas, bonos de sesiones y recordatorios para tratamientos.' },
             { href: '/guias/cobrar-anticipo-peluqueria', tipo: 'Guía', titulo: 'Cobrar anticipo para tratamientos', desc: 'Cómo pedir anticipo en sesiones largas para eliminar no-shows.' },
-            { href: '/guias/reducir-ausencias', tipo: 'Guía', titulo: 'Cómo reducir ausencias hasta un 70%', desc: '7 estrategias probadas para negocios de belleza y bienestar.' },
+            { href: '/guias/reducir-ausencias', tipo: 'Guía', titulo: 'Cómo reducir ausencias', desc: '7 estrategias probadas para negocios de belleza y bienestar.' },
             { href: '/vs/treatwell', tipo: 'Comparativa', titulo: 'Treatwell vs Agenda de Reservas', desc: 'Sin comisión del 20-35%: tus clientes y tus datos, siempre tuyos.' },
             { href: '/vs/fresha', tipo: 'Comparativa', titulo: 'Fresha vs Agenda de Reservas', desc: '"Gratis" con comisión vs cuota fija: qué sale mejor para tu centro.' },
             { href: '/vs/booksy', tipo: 'Comparativa', titulo: 'Booksy vs Agenda de Reservas', desc: 'Sin pago por profesional: precio fijo sin sorpresas al mes.' },
@@ -177,7 +170,7 @@ const schema = {
 
     <CTA
       title="Empieza a gestionar tu centro de estética como un profesional"
-      subtitle="Únete a 150+ centros de estética que ya ahorran tiempo y ganan más con Agenda de Reservas."
+      subtitle="Prueba Agenda de Reservas 15 días gratis, sin tarjeta."
     />
   </main>
   

@@ -24,10 +24,6 @@ const landings = defineCollection({
     featuresTitle: z.string().default('¿Qué conseguirás con Agenda de Reservas?'),
     featuresSubtitle: z.string().default('Funcionalidades diseñadas específicamente para tu sector.'),
     
-    // Testimonials
-    testimonialsTitle: z.string().default('Lo que dicen nuestros clientes'),
-    testimonialsSubtitle: z.string().optional(),
-    
     // Pricing
     showPricing: z.boolean().default(true),
     
@@ -37,7 +33,7 @@ const landings = defineCollection({
     
     // CTA Final
     ctaTitle: z.string().default('¿Listo para simplificar tu gestión de citas?'),
-    ctaSubtitle: z.string().default('Únete a 500+ negocios que ya ahorran tiempo con Agenda de Reservas.'),
+    ctaSubtitle: z.string().default('Prueba Agenda de Reservas 15 días gratis, sin tarjeta.'),
     
     // Comparison table
     showComparison: z.boolean().default(true),
@@ -61,20 +57,6 @@ const faqs = defineCollection({
   }),
 });
 
-const testimonials = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/testimonials' }),
-  schema: z.object({
-    quote: z.string(),
-    author: z.string(),
-    role: z.string(),
-    company: z.string(),
-    rating: z.number().min(1).max(5).default(5),
-    sector: z.string().optional(),
-    order: z.number().default(0),
-    featured: z.boolean().default(false),
-  }),
-});
-
 const features = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/features' }),
   schema: z.object({
@@ -93,7 +75,7 @@ const posts = defineCollection({
     description: z.string(),
     pubDate: z.date(),
     updatedDate: z.date().optional(),
-    author: z.string().default('Agenda de Reservas Team'),
+    author: z.string().default('Equipo de Agenda de Reservas'),
     category: z.enum(['productividad', 'marketing', 'tecnologia', 'sectores', 'tutoriales', 'noticias']),
     tags: z.array(z.string()).default([]),
     image: z.string().optional(),
@@ -103,4 +85,4 @@ const posts = defineCollection({
   }),
 });
 
-export const collections = { landings, faqs, testimonials, features, posts };
+export const collections = { landings, faqs, features, posts };
