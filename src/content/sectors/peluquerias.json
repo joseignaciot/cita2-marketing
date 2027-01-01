@@ -59,7 +59,7 @@
     },
     {
       "question": "¿Tiene aplicación para móvil?",
-      "answer": "Agenda de Reservas es web responsive, funciona perfectamente en móvil. Puedes añadirla a tu pantalla de inicio y funciona como una app. También estamos desarrollando app nativa."
+      "answer": "Sí. Es una aplicación web que puedes instalar en la pantalla de inicio del móvil, con notificaciones (en iPhone, iOS 16.4 o superior). No es una app nativa de App Store ni de Google Play."
     }
   ]
 }

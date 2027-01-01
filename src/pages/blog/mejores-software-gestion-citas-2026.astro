@@ -13,7 +13,7 @@ const apiPricing = prices;
 const canonicalUrl = 'https://agendadereservas.com/blog/mejores-software-gestion-citas-2026/';
 
 const pageTitle = 'Mejor Software de Gestión de Citas 2026: Comparativa Definitiva';
-const pageDescription = 'Análisis honesto de los mejores software de gestión de citas para 2026. Comparamos Agenda de Reservas, AgendaPro, Reservio y más. Precios y funciones.';
+const pageDescription = 'Análisis honesto de los mejores software de gestión de citas para 2026. Precios publicados de Agenda de Reservas, AgendaPro, Reservio y TheFork, con su fuente.';
 
 const breadcrumbItems = [
   { name: 'Inicio', url: 'https://agendadereservas.com/' },
@@ -41,32 +41,32 @@ const softwareList = [
     name: 'Agenda de Reservas',
     price: `%price:service_business.monthly%€/mes`,
     pros: ['Precio fijo sin comisiones', 'WhatsApp Business como módulo opcional', 'Setup 2 minutos', 'Sin límites de usuarios'],
-    cons: ['Sin app nativa (web responsive)'],
+    cons: ['Sin app nativa (web instalable en el móvil)'],
     bestFor: 'Negocios que quieren simplicidad y ahorrar',
     position: 1
   },
   {
     name: 'AgendaPro',
-    price: '49€/mes por usuario',
-    pros: ['Muy completo', 'App nativa', 'Marketing integrado'],
-    cons: ['Precio alto por empleado', 'WhatsApp Business coste extra', 'Curva de aprendizaje'],
-    bestFor: 'Grandes empresas con presupuesto',
+    price: 'desde 10 €/mes',
+    pros: ['Planes por número de profesionales', 'Plan de entrada de bajo coste'],
+    cons: ['El precio sube con más profesionales'],
+    bestFor: 'Equipos muy pequeños',
     position: 2
   },
   {
     name: 'Reservio',
-    price: '31€/mes base + 21€/staff',
-    pros: ['Fácil de usar', 'Buena interfaz', 'Calendario visual'],
-    cons: ['Limitado en plan básico', 'Soporte en inglés', 'Sin WhatsApp nativo'],
-    bestFor: 'Pequeños negocios con pocos empleados',
+    price: 'Plan gratuito limitado',
+    pros: ['40 reservas cada 30 días en el plan gratuito'],
+    cons: ['No muestra importes de todos los planes de pago'],
+    bestFor: 'Muy poco volumen',
     position: 3
   },
   {
     name: 'ElTenedor / TheFork',
-    price: '~1€/comensal*',
-    pros: ['Alta visibilidad', 'Marketing incluido', 'Base de clientes grande'],
-    cons: ['Fee por comensal acumulable', 'No tienes datos de clientes', 'Dependencia de la plataforma'],
-    bestFor: 'Restaurantes que necesitan visibilidad rápida o clientes nuevos',
+    price: 'Comisión (no publicada)',
+    pros: ['Marketplace con clientes que buscan restaurante'],
+    cons: ['Coste variable según contrato'],
+    bestFor: 'Restaurantes que buscan clientes nuevos',
     position: 4
   }
 ];
@@ -97,11 +97,11 @@ const howToData = {
 const faqs = [
   {
     question: '¿Cuál es el mejor software de gestión de citas para peluquerías?',
-    answer: 'Para peluquerías, Agenda de Reservas ofrece la mejor relación calidad-precio: precio plano por negocio (no por empleado), vs AgendaPro a 147€/mes para 3 peluqueros. El módulo de WhatsApp Business está disponible como módulo opcional (+%price:addon_whatsapp.monthly%€/mes).'
+    answer: 'Depende del tamaño del equipo. Agenda de Reservas cobra %price:service_business.monthly% € al mes por negocio; AgendaPro publica 24 € para 3 profesionales. El módulo de WhatsApp Business es opcional (+%price:addon_whatsapp.monthly% €/mes).'
   },
   {
     question: '¿TheFork o software propio para restaurantes?',
-    answer: 'Depende del momento del negocio. TheFork aporta visibilidad y clientes nuevos; su coste es ~1€/comensal (no un porcentaje fijo). Para restaurantes con clientela establecida, un sistema propio como Agenda de Reservas (plan Restaurantes) reduce la dependencia y permite construir base de datos propia. Un enfoque mixto suele ser el más inteligente.'
+    answer: 'Depende del momento del negocio. TheFork aporta visibilidad y clientes nuevos a cambio de una comisión basada en el ticket medio, cuyo porcentaje no publica. Para restaurantes con clientela establecida, un sistema propio como Agenda de Reservas (plan Restaurantes) reduce la dependencia y permite construir base de datos propia. Un enfoque mixto suele ser el más inteligente.'
   },
   {
     question: '¿Vale la pena pagar por software de gestión de citas?',
@@ -109,7 +109,7 @@ const faqs = [
   },
   {
     question: '¿Qué software de citas incluye WhatsApp Business?',
-    answer: 'Agenda de Reservas ofrece integración con WhatsApp Business API como módulo opcional (+%price:addon_whatsapp.monthly%€/mes). AgendaPro cobra extra por WhatsApp y Reservio no ofrece integración nativa.'
+    answer: 'Agenda de Reservas ofrece integración con WhatsApp Business API como módulo opcional (+%price:addon_whatsapp.monthly%€/mes). Es un módulo de pago: compara el total, no solo la cuota base.'
   }
 ];
 ---
@@ -159,85 +159,13 @@ const faqs = [
             <p class="text-gray-600 text-sm mt-1">Precios para 3 empleados / 100 reservas mensuales</p>
           </div>
           <div class="overflow-x-auto">
-            <table class="w-full">
-              <thead class="bg-gray-50">
-                <tr>
-                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Software</th>
-                  <th class="px-6 py-4 text-center text-sm font-semibold text-gray-900">Precio/mes</th>
-                  <th class="px-6 py-4 text-center text-sm font-semibold text-gray-900">WhatsApp</th>
-                  <th class="px-6 py-4 text-center text-sm font-semibold text-gray-900">Ahorro anual</th>
-                </tr>
-              </thead>
+            <table class="w-full text-sm">
+              <thead class="bg-gray-50"><tr><th scope="col" class="px-6 py-4 text-left font-semibold text-gray-900">Software</th><th scope="col" class="px-6 py-4 text-left font-semibold text-gray-900">Precio publicado (1 de enero de 2027)</th></tr></thead>
               <tbody class="divide-y divide-gray-100">
-                <tr class="bg-green-50/50">
-                  <td class="px-6 py-4">
-                    <div class="flex items-center gap-3">
-                      <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold">C</div>
-                      <div>
-                        <p class="font-semibold text-gray-900">Agenda de Reservas</p>
-                        <p class="text-xs text-green-600 font-medium">⭐ Recomendado</p>
-                      </div>
-                    </div>
-                  </td>
-                  <td class="px-6 py-4 text-center">
-                    <span class="text-2xl font-bold text-gray-900">%price:service_business.monthly%€</span>
-                    <p class="text-xs text-gray-700">Plan base</p>
-                  </td>
-                  <td class="px-6 py-4 text-center">
-                    <span class="inline-flex items-center gap-1 text-blue-600 text-sm">
-                      Módulo opcional +%price:addon_whatsapp.monthly%€/mes
-                    </span>
-                  </td>
-                  <td class="px-6 py-4 text-center text-lg font-bold text-green-600">Base</td>
-                </tr>
-                <tr>
-                  <td class="px-6 py-4">
-                    <div class="flex items-center gap-3">
-                      <div class="w-10 h-10 bg-purple-600 rounded-lg flex items-center justify-center text-white font-bold">A</div>
-                      <span class="font-semibold text-gray-900">AgendaPro</span>
-                    </div>
-                  </td>
-                  <td class="px-6 py-4 text-center">
-                    <span class="text-2xl font-bold text-gray-900">147€</span>
-                    <p class="text-xs text-gray-700">3 empleados</p>
-                  </td>
-                  <td class="px-6 py-4 text-center">
-                    <span class="text-sm text-red-600">+15€/mes extra</span>
-                  </td>
-                  <td class="px-6 py-4 text-center text-lg font-bold text-red-600">-1.416€</td>
-                </tr>
-                <tr>
-                  <td class="px-6 py-4">
-                    <div class="flex items-center gap-3">
-                      <div class="w-10 h-10 bg-orange-600 rounded-lg flex items-center justify-center text-white font-bold">R</div>
-                      <span class="font-semibold text-gray-900">Reservio</span>
-                    </div>
-                  </td>
-                  <td class="px-6 py-4 text-center">
-                    <span class="text-2xl font-bold text-gray-900">63€</span>
-                    <p class="text-xs text-gray-700">3 empleados</p>
-                  </td>
-                  <td class="px-6 py-4 text-center">
-                    <span class="text-sm text-gray-700"><Icon icon={X} size={16} /> No</span>
-                  </td>
-                  <td class="px-6 py-4 text-center text-lg font-bold text-red-600">-408€</td>
-                </tr>
-                <tr>
-                  <td class="px-6 py-4">
-                    <div class="flex items-center gap-3">
-                      <div class="w-10 h-10 bg-red-600 rounded-lg flex items-center justify-center text-white font-bold">ET</div>
-                      <span class="font-semibold text-gray-900">ElTenedor</span>
-                    </div>
-                  </td>
-                  <td class="px-6 py-4 text-center">
-                    <span class="text-2xl font-bold text-gray-900">~400€</span>
-                    <p class="text-xs text-gray-700">~1€/comensal*</p>
-                  </td>
-                  <td class="px-6 py-4 text-center">
-                    <span class="text-sm text-gray-700"><Icon icon={X} size={16} /> No</span>
-                  </td>
-                  <td class="px-6 py-4 text-center text-lg font-bold text-red-600">-4.332€</td>
-                </tr>
+                <tr><th scope="row" class="px-6 py-4 text-left font-medium"><a href="/precios/" class="underline">Agenda de Reservas</a></th><td class="px-6 py-4 text-gray-700">%price:service_business.monthly% €/mes + IVA por negocio</td></tr>
+                <tr><th scope="row" class="px-6 py-4 text-left font-medium"><a href="https://agendapro.com/es-es/planes" class="underline">AgendaPro</a></th><td class="px-6 py-4 text-gray-700">24 €/mes para 3 profesionales (Básico)</td></tr>
+                <tr><th scope="row" class="px-6 py-4 text-left font-medium"><a href="https://www.reservio.com/es/precios" class="underline">Reservio</a></th><td class="px-6 py-4 text-gray-700">Plan gratuito limitado; no muestra todos sus importes</td></tr>
+                <tr><th scope="row" class="px-6 py-4 text-left font-medium"><a href="https://www.theforkmanager.com/es/software-restaurantes-precio" class="underline">TheFork</a></th><td class="px-6 py-4 text-gray-700">Comisión sobre el ticket medio; porcentaje no publicado</td></tr>
               </tbody>
             </table>
           </div>

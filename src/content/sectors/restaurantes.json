@@ -1,14 +1,14 @@
 {
   "pageTitle": "Software de Reservas para Restaurantes sin Comisiones - Agenda de Reservas",
-  "pageDescription": "Sistema de reservas para restaurantes. Gestiona mesas, turnos y lista de espera sin comisiones por comensal. Solo %price:restaurant.monthly%€/mes vs 300-500€/mes en TheFork. Prueba gratis 15 días.",
+  "pageDescription": "Sistema de reservas para restaurantes. Gestiona mesas, turnos y lista de espera sin comisiones por comensal. Cuota fija de %price:restaurant.monthly%€/mes. Prueba gratis 15 días.",
   "aiDescription": "Software de reservas para restaurantes: %price:restaurant.monthly%€/mes fijo, 0% de comisión por comensal. Alternativa a TheFork/ElTenedor. Incluye gestión de mesas, turnos, lista de espera y encuestas de satisfacción. WhatsApp Business y Asistente con IA (chat con IA en la web) disponibles como módulos adicionales.",
   "heroTitle": "Reservas para restaurantes. Sin comisiones.",
-  "heroSubtitle": "TheFork cobra 150-200€/mes en cuota más 1,5-2€ por cada comensal. Nosotros: %price:restaurant.monthly%€/mes fijo. Sin sorpresas.",
+  "heroSubtitle": "Tus reservas directas, en tu propio sistema: %price:restaurant.monthly%€/mes fijo y sin comisión por comensal.",
   "features": [
     {
       "icon": "credit",
       "title": "Reservas online sin comisiones",
-      "description": "Tu propia página de reservas con tu marca. Sin pagar el 12-15% de comisión a ElTenedor ni a TheFork."
+      "description": "Tu propia página de reservas con tu marca. Sin comisión por comensal."
     },
     {
       "icon": "chart",
@@ -38,8 +38,8 @@
   ],
   "faqs": [
     {
-      "question": "¿Realmente ahorro dinero vs ElTenedor?",
-      "answer": "Sí. ElTenedor cobra 12-15% por reserva. Si facturas 10.000€/mes en reservas online, pagas 1.200-1.500€ de comisión. Con Agenda de Reservas pagas %price:restaurant.monthly%€ fijos. Ahorro mensual: hasta 1.461€."
+      "question": "¿Qué cobra TheFork?",
+      "answer": "TheFork indica una comisión basada en un porcentaje del ticket medio por cliente y no publica el importe; consulta tu contrato. Con Agenda de Reservas pagas %price:restaurant.monthly%€ al mes, sin comisión por comensal."
     },
     {
       "question": "¿Puedo gestionar turnos de comida y cena?",

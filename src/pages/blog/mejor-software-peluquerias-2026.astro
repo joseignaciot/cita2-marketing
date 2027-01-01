@@ -14,7 +14,7 @@ const pricing = prices;
 const canonicalUrl = 'https://agendadereservas.com/blog/mejor-software-peluquerias-2026/';
 
 const pageTitle = 'Mejor Software para Peluquerías 2026: Comparativa de Precios';
-const pageDescription = 'Análisis completo del mejor software de gestión para peluquerías. Comparamos precios y funciones de Agenda de Reservas, AgendaPro, Phorest y más. Guía definitiva 2026.';
+const pageDescription = 'Análisis completo del mejor software de gestión para peluquerías. Precios publicados de Agenda de Reservas, AgendaPro y Koibox y qué mirar antes de elegir.';
 
 const breadcrumbItems = [
   { name: 'Inicio', url: 'https://agendadereservas.com/' },
@@ -36,72 +36,40 @@ const articleData = {
   sector: 'Peluquería'
 };
 
+// Published prices, checked 2027-01-01 on each vendor's own site.
 const comparison = [
   {
-    feature: 'Precio (3 peluqueros)',
-    agendadereservas: { value: `%price:service_business.monthly%€/mes`, highlight: true },
-    agendapro: { value: '147€/mes', highlight: false },
-    phorest: { value: '120€/mes', highlight: false },
-    reservio: { value: '63€/mes', highlight: false }
+    feature: 'Cuota para 3 peluqueros',
+    agendadereservas: { value: `%price:service_business.monthly%€/mes + IVA`, highlight: true },
+    agendapro: { value: '24 €/mes (Básico)', highlight: false },
+    koibox: { value: '30 €/mes + impuestos (Basic)', highlight: false }
   },
   {
-    feature: 'Reservas online',
-    agendadereservas: { value: `${tableIcon('check','text-green-600')}`, highlight: true },
-    agendapro: { value: `${tableIcon('check','text-green-600')}`, highlight: false },
-    phorest: { value: `${tableIcon('check','text-green-600')}`, highlight: false },
-    reservio: { value: `${tableIcon('check','text-green-600')}`, highlight: false }
+    feature: 'Cómo crece el precio',
+    agendadereservas: { value: 'Cuota por negocio, usuarios ilimitados', highlight: true },
+    agendapro: { value: 'Por plan y profesionales', highlight: false },
+    koibox: { value: 'Por plan y usuarios', highlight: false }
   },
   {
-    feature: 'Recordatorios WhatsApp',
-    agendadereservas: { value: `+%price:addon_whatsapp.monthly%€/mes (módulo opcional)`, highlight: false },
-    agendapro: { value: '+15€/mes', highlight: false },
-    phorest: { value: '+10€/mes', highlight: false },
-    reservio: { value: `${tableIcon('x','text-red-500')}`, highlight: false }
-  },
-  {
-    feature: 'Gestión técnicos',
-    agendadereservas: { value: `${tableIcon('check','text-green-600')}`, highlight: true },
-    agendapro: { value: `${tableIcon('check','text-green-600')}`, highlight: false },
-    phorest: { value: `${tableIcon('check','text-green-600')}`, highlight: false },
-    reservio: { value: `${tableIcon('check','text-green-600')}`, highlight: false }
-  },
-  {
-    feature: 'Historial coloración',
-    agendadereservas: { value: `${tableIcon('check','text-green-600')}`, highlight: true },
-    agendapro: { value: `${tableIcon('check','text-green-600')}`, highlight: false },
-    phorest: { value: `${tableIcon('check','text-green-600')}`, highlight: false },
-    reservio: { value: '△', highlight: false }
-  },
-  {
-    feature: 'Comisiones automáticas',
-    agendadereservas: { value: `${tableIcon('check','text-green-600')}`, highlight: true },
-    agendapro: { value: `${tableIcon('check','text-green-600')}`, highlight: false },
-    phorest: { value: `${tableIcon('check','text-green-600')}`, highlight: false },
-    reservio: { value: `${tableIcon('x','text-red-500')}`, highlight: false }
-  },
-  {
-    feature: 'App móvil',
-    agendadereservas: { value: 'Web responsive', highlight: false },
-    agendapro: { value: `${tableIcon('check','text-green-600')} Nativa`, highlight: true },
-    phorest: { value: `${tableIcon('check','text-green-600')} Nativa`, highlight: true },
-    reservio: { value: 'Web responsive', highlight: false }
+    feature: 'Fuente del precio',
+    agendadereservas: { value: '<a href="/precios/" class="underline">Nuestros precios</a>', highlight: false },
+    agendapro: { value: '<a href="https://agendapro.com/es-es/planes" rel="nofollow noopener" target="_blank" class="underline">agendapro.com</a>', highlight: false },
+    koibox: { value: '<a href="https://koibox.cloud/en/pricing/" rel="nofollow noopener" target="_blank" class="underline">koibox.cloud</a>', highlight: false }
   }
 ];
-
-
 
 const faqs = [
   {
     question: '¿Cuál es el mejor software para peluquería pequeña?',
-    answer: 'Para peluquerías con 1-3 peluqueros, Agenda de Reservas es la mejor opción: precio plano por negocio (no por peluquero), con WhatsApp Business disponible como módulo opcional. AgendaPro cuesta 49€ por cada peluquero, así que para 3 son 147€/mes. Agenda de Reservas incluye todas las funciones esenciales: reservas online, recordatorios por email, historial de coloraciones y gestión de técnicos.'
+    answer: 'Depende del equipo. Para 1 a 3 profesionales, AgendaPro publica cuotas más bajas que la nuestra; Agenda de Reservas cobra %price:service_business.monthly% € al mes por negocio y no sube cuando el equipo crece.'
   },
   {
     question: '¿Cómo reducir ausencias en peluquería?',
-    answer: 'Implementa recordatorios automáticos por WhatsApp 24h antes de la cita. Pide depósito del 20% para coloraciones complejas. Usa lista de espera para rellenar cancelaciones de última hora. Con estas 3 tácticas reduces las ausencias.'
+    answer: 'Implementa recordatorios automáticos por WhatsApp 24h antes de la cita. Pide depósito del 20% para coloraciones complejas. Usa lista de espera para rellenar cancelaciones de última hora. Son medidas que ayudan a reducir los olvidos.'
   },
   {
     question: '¿Vale la pena pagar por software de peluquería?',
-    answer: 'Absolutamente. Con menos de 1€ al día, si ahorras 10h semanales de gestión (a 18€/hora son 180€), el ROI es inmediato. Además, reducir las ausencias en una peluquería con 100 citas semanales significa recuperar ~700€/semana en ingresos.'
+    answer: 'Depende del tiempo que dediques hoy a coger citas por teléfono y mensajes. Pruébalo 15 días sin tarjeta y mide cuántas reservas entran solas.'
   },
   {
     question: '¿Qué funciones necesita una peluquería?',
@@ -109,7 +77,7 @@ const faqs = [
   },
   {
     question: '¿Agenda de Reservas o AgendaPro para peluquería?',
-    answer: 'Para la mayoría de peluquerías, Agenda de Reservas ofrece mejor relación calidad-precio: precio plano por negocio vs 147€/mes de AgendaPro para 3 peluqueros. Agenda de Reservas ofrece WhatsApp Business como módulo opcional, tiene setup más rápido (2 min vs horas), y soporte igual de bueno. AgendaPro solo tiene sentido para grandes franquicias con presupuesto alto.'
+    answer: 'Para 3 profesionales, AgendaPro publica 24 € al mes (plan Básico) y Agenda de Reservas cobra %price:service_business.monthly% €. La diferencia aparece al crecer: nuestra cuota no cambia con el tamaño del equipo.'
   }
 ];
 ---
@@ -129,12 +97,9 @@ const faqs = [
             Mejor Software para Peluquerías 2026
           </h1>
           <p class="text-body text-xl max-w-3xl mx-auto">
-            Análisis completo de los mejores programas de gestión para peluquerías. Comparamos Agenda de Reservas, AgendaPro, Phorest y más. Precios y funciones.
+            Análisis completo de los mejores programas de gestión para peluquerías. Comparamos Agenda de Reservas, AgendaPro y Koibox. Precios y funciones.
           </p>
-          <div class="mt-8 p-6 bg-green-50 rounded-2xl inline-block">
-            <p class="text-4xl font-bold text-green-700">Ahorra <span data-price-saving-annual="service_business.monthly:147">1.416</span>€/año</p>
-            <p class="text-green-600">Agenda de Reservas vs AgendaPro (3 peluqueros)</p>
-          </div>
+          
         </header>
 
         {/* Quick Answer */}
@@ -159,7 +124,7 @@ const faqs = [
                 </div>
                 <span class="text-gray-400">vs</span>
                 <div>
-                  <p class="text-2xl font-bold text-gray-700">147€</p>
+                  <p class="text-2xl font-bold text-gray-700">24€</p>
                   <p class="text-xs text-gray-700">AgendaPro</p>
                 </div>
               </div>
@@ -180,8 +145,8 @@ const faqs = [
                   <th class="px-4 py-4 text-left text-sm font-semibold text-gray-900">Función</th>
                   <th class="px-4 py-4 text-center text-sm font-bold text-blue-600 bg-blue-50/50">Agenda de Reservas</th>
                   <th class="px-4 py-4 text-center text-sm font-semibold text-gray-700">AgendaPro</th>
-                  <th class="px-4 py-4 text-center text-sm font-semibold text-gray-700">Phorest</th>
-                  <th class="px-4 py-4 text-center text-sm font-semibold text-gray-700">Reservio</th>
+                  <th class="px-4 py-4 text-center text-sm font-semibold text-gray-700">Koibox</th>
+                  
                 </tr>
               </thead>
               <tbody class="divide-y divide-gray-100">
@@ -194,8 +159,7 @@ const faqs = [
                       </span>
                     </td>
                     <td class="px-4 py-4 text-center text-gray-600" set:html={row.agendapro.value}></td>
-                    <td class="px-4 py-4 text-center text-gray-600" set:html={row.phorest.value}></td>
-                    <td class="px-4 py-4 text-center text-gray-600" set:html={row.reservio.value}></td>
+                    <td class="px-4 py-4 text-center text-gray-600" set:html={row.koibox.value}></td>
                   </tr>
                 ))}
               </tbody>
@@ -219,7 +183,7 @@ const faqs = [
                 <span class="text-2xl"><Icon icon={Coins} size={16} /></span>
               </div>
               <h3 class="font-semibold text-gray-900 mb-2">Precio por peluquería, no por peluquero</h3>
-              <p class="text-gray-600 text-sm">%price:service_business.monthly%€/mes ya sea que tengas 1 o 5 peluqueros. AgendaPro cobra 49€ por cada uno. Con 3 peluqueros ahorras 1.416€/año.</p>
+              <p class="text-gray-600 text-sm">%price:service_business.monthly%€/mes ya sea que tengas 1 o 5 peluqueros. Los usuarios son ilimitados.</p>
             </div>
             <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
               <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4">
@@ -289,28 +253,7 @@ const faqs = [
         <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 mb-16">
           <h2 class="text-xl font-bold text-gray-900 mb-6 text-center">ROI del software de peluquería</h2>
           <div class="grid md:grid-cols-2 gap-8">
-            <div>
-              <h3 class="font-semibold text-gray-900 mb-4">Costes vs ahorro (ejemplo orientativo, 3 peluqueros)</h3>
-              <ul class="space-y-3 text-sm">
-                <li class="flex justify-between">
-                  <span class="text-gray-600">Coste Agenda de Reservas</span>
-                  <span class="font-medium">348€/año</span>
-                </li>
-                <li class="flex justify-between">
-                  <span class="text-gray-600">Ahorro vs AgendaPro (3 empleados)</span>
-                  <span class="font-medium text-green-600">+<span data-price-saving-annual="service_business.monthly:147">1.416</span>€/año</span>
-                </li>
-                <li class="flex justify-between">
-                  <span class="text-gray-600">Ahorro en gestión (estimado)</span>
-                  <span class="font-medium text-green-600">Depende del negocio</span>
-                </li>
-                <li class="border-t pt-2 flex justify-between font-bold">
-                  <span class="text-gray-900">Ahorro directo mínimo</span>
-                  <span class="text-green-700 text-lg">+1.068€/año</span>
-                </li>
-              </ul>
-              <p class="text-xs text-gray-400 mt-3">El ahorro real en tiempo y ausencias depende del volumen y situación de partida de cada peluquería.</p>
-            </div>
+            
             <div class="bg-blue-50 rounded-xl p-6 flex flex-col justify-center">
               <p class="text-sm text-blue-600 mb-2">Tiempo de recuperación</p>
               <p class="text-4xl font-bold text-blue-700">2 días</p>

@@ -14,7 +14,7 @@ const apiPricing = prices;
 const canonicalUrl = 'https://agendadereservas.com/blog/alternativa-eltenedor-sin-comisiones/';
 
 const pageTitle = 'Alternativa a TheFork/ElTenedor: Reservas sin comisiones (2026)';
-const pageDescription = 'TheFork cobra ~1€ por comensal en cada reserva. Con un sistema propio pagas una cuota fija mensual y los datos de tus clientes son tuyos. Cómo hacer la transición.';
+const pageDescription = 'TheFork cobra una comisión sobre las reservas de su plataforma. Con un sistema propio pagas una cuota fija mensual y los datos de tus clientes son tuyos. Cómo hacer la transición.';
 
 const breadcrumbItems = [
   { name: 'Inicio', url: 'https://agendadereservas.com/' },
@@ -37,37 +37,30 @@ const articleData = {
 };
 
 const comparisonTable = [
-  { metric: 'Coste mensual (100 reservas, 4 pax)', eltenedor: '~400€ (1€/comensal)*', agendadereservas: `%price:restaurant.monthly%€ (plan fijo)` },
+  { metric: 'Cómo se cobra', eltenedor: 'Comisión sobre el ticket medio (no publica el %)', agendadereservas: `%price:restaurant.monthly%€/mes (plan fijo)` },
   { metric: 'Propiedad de datos clientes', eltenedor: `${tableIcon('x','text-red-500')} No son tuyos`, agendadereservas: `${tableIcon('check','text-green-600')} Tuyos 100%` },
   { metric: 'Reservas directas', eltenedor: 'Dependencia de plataforma', agendadereservas: 'Canal propio' },
   { metric: 'Visibilidad a clientes nuevos', eltenedor: `${tableIcon('check','text-green-600')} Marketplace activo`, agendadereservas: '— (SEO + Google Business)' },
   { metric: 'Soporte', eltenedor: 'Genérico', agendadereservas: 'Especializado restaurantes' }
 ];
 
-const hypotheticalExample = {
-  description: "Ejemplo orientativo (restaurante con 120 reservas/mes, 4 pax de media):",
-  theforkCost: "~480€/mes en fees de TheFork",
-  agendaCost: `%price:restaurant.monthly%€/mes con Agenda de Reservas`,
-  saving: "~441€/mes · ~5.300€/año",
-  note: "* Basado en tarifa estándar ~1€/comensal. Tu coste real depende de tu contrato y plan con TheFork."
-};
 
 const faqs = [
   {
     question: '¿Es legal dejar ElTenedor y usar mi propio sistema?',
-    answer: 'Absolutamente. Es tu negocio y decides cómo gestionarlo. Es una forma de reducir dependencia y costes. El contrato con ElTenedor suele tener cláusulas de permanencia, pero una vez finalizado puedes operar 100% independiente.'
+    answer: 'Absolutamente. Es tu negocio y decides cómo gestionarlo. Es una forma de reducir dependencia y costes. Revisa antes las condiciones de tu contrato.'
   },
   {
     question: '¿Cómo migrar mis reservas de ElTenedor a Agenda de Reservas?',
-    answer: 'El proceso es sencillo: exportas tu base de clientes de ElTenedor (tienes derecho a tus datos), la importas a Agenda de Reservas, y configuras tu nuevo sistema de reservas. Ofrecemos asistencia gratuita para la migración. En 48 horas estás operativo.'
+    answer: 'Pide a TheFork una exportación de tus datos de clientes, revisa qué permite tu contrato y configura tu página de reservas con tus turnos y mesas. Puedes mantener ambos canales mientras haces el cambio.'
   },
   {
     question: '¿Perderé visibilidad si dejo ElTenedor?',
-    answer: 'A corto plazo puede haber una pequeña reducción, pero a medio plazo ganas mucho más. Con Agenda de Reservas optimizas tu Google Business, mejoras tu web, y tus clientes te encuentran directamente. Además, ElTenedor a menudo "intercepta" búsquedas de tu propio nombre.'
+    answer: 'Puede que recibas menos comensales nuevos desde el marketplace. Por eso conviene mantener tu ficha de Google y decidir con tus propios datos cuánto aporta la plataforma.'
   },
   {
     question: '¿Cuánto tiempo tarda en recuperar la inversión?',
-    answer: 'Depende de tu volumen. Si pagas cientos de euros al mes en fees de TheFork y pasas a una cuota mensual fija con sistema propio, el ahorro puede ser muy significativo desde el primer mes. A mayor volumen de reservas, mayor diferencia. Recuerda que TheFork también aporta visibilidad, por lo que una estrategia mixta puede tener sentido al principio. Consulta nuestros precios para calcular tu ahorro exacto.'
+    answer: 'Depende de cuánto pagues hoy. Compara tus facturas de TheFork con la cuota fija y ten en cuenta que la plataforma también aporta visibilidad.'
   }
 ];
 ---
@@ -87,12 +80,8 @@ const faqs = [
             Alternativa a ElTenedor Sin Comisiones
           </h1>
           <p class="text-body text-xl max-w-3xl mx-auto">
-            TheFork cobra aproximadamente <strong>1€ por comensal</strong>. Para muchos restaurantes eso supone entre 200 y 600€ al mes. Cómo reducir esa dependencia con un canal de reservas directo.
-          </p>
-          <div class="mt-8 p-6 bg-green-50 rounded-2xl inline-block">
-            <p class="text-4xl font-bold text-green-700">Hasta 5.300€/año de ahorro</p>
-            <p class="text-green-600">Dependiendo del volumen de tu restaurante</p>
-          </div>
+            TheFork cobra comisión sobre las reservas que llegan por su plataforma y no publica el porcentaje. Cómo reducir esa dependencia con un canal de reservas directo.</p>
+          
         </header>
 
         <!-- The Problem -->
@@ -100,25 +89,16 @@ const faqs = [
           <h2 class="text-2xl font-bold text-red-900 mb-4">El coste real de TheFork</h2>
           <div class="prose prose-lg text-red-800">
             <p>
-              TheFork no cobra un porcentaje del ticket. Cobra <strong>~1€ por comensal</strong> en cada reserva completada (la tarifa exacta depende de tu contrato y plan). Para muchos restaurantes, el impacto mensual es significativo:
-            </p>
+              TheFork no publica su tarifa: indica una comisión basada en un porcentaje del ticket medio por cliente (consultado el 1 de enero de 2027 en <a href="https://www.theforkmanager.com/es/software-restaurantes-precio" rel="nofollow noopener" target="_blank" class="text-blue-700 underline">theforkmanager.com</a>). El importe depende de tu contrato.</p>
             <ul>
-              <li><strong>No recibes los datos de tus clientes</strong> — TheFork retiene los emails y teléfonos</li>
+              <li><strong>Los datos dependen de la plataforma</strong> — La relación con el comensal pasa por la plataforma</li>
               <li><strong>Dependencia de plataforma</strong> — Si cambian su modelo de precios, tu coste cambia</li>
               <li><strong>Compites en su marketplace</strong> — Otros restaurantes aparecen junto al tuyo</li>
               <li><strong>No construyes tu propia base de clientes</strong> — No puedes hacer campañas directas</li>
             </ul>
           </div>
           
-          <div class="mt-6 p-4 bg-white rounded-xl">
-            <p class="font-semibold text-gray-900">{hypotheticalExample.description}</p>
-            <p class="text-gray-600 mt-2">
-              TheFork: <span class="text-red-600 font-bold">{hypotheticalExample.theforkCost}</span>.&nbsp;
-              Agenda de Reservas: <span class="text-green-600 font-bold" set:html={hypotheticalExample.agendaCost} />.&nbsp;
-              <span class="text-green-700 font-bold">Ahorro estimado: {hypotheticalExample.saving}</span>.
-            </p>
-            <p class="text-xs text-gray-500 mt-2">{hypotheticalExample.note}</p>
-          </div>
+          
         </div>
 
         <!-- Comparison Table -->
@@ -171,7 +151,7 @@ const faqs = [
                 <span class="text-xl font-bold text-blue-600">2</span>
               </div>
               <h3 class="font-semibold text-gray-900 mb-2">Exporta tus clientes</h3>
-              <p class="text-gray-600 text-sm">Solicita a ElTenedor tus datos (tienes derecho). Importa tu base de clientes a Agenda de Reservas. Te ayudamos gratis.</p>
+              <p class="text-gray-600 text-sm">Pide a TheFork los datos que tu contrato permita exportar. Importa tu base de clientes a Agenda de Reservas.</p>
             </div>
             <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
               <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4">
@@ -202,7 +182,7 @@ const faqs = [
               </div>
               <div>
                 <h3 class="font-semibold text-gray-900">Sin competencia en tu página</h3>
-                <p class="text-gray-600 text-sm">En ElTenedor, tras reservar en tu restaurante, sugieren "también te puede gustar" con la competencia.</p>
+                <p class="text-gray-600 text-sm">Tu página de reservas solo muestra tu restaurante.</p>
               </div>
             </div>
             <div class="flex items-start gap-3">

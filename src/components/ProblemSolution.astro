@@ -1,6 +1,6 @@
 ---
 // ProblemSolution — Sección Antes/Después con datos verificados por vertical
-// Datos reales: TheFork 150-200€/mes + 1,5-2€/comensal | Booksy 34,99€+IVA, +8€/empleado extra (biz.booksy.com/es-es/precios, 2026-11-03) | Bókun 49$/mes+1,5%
+// Competitor figures: vendor pricing pages, checked 2027-01-01.
 import Icon from './Icon.astro';
 import {
   Scissors, UtensilsCrossed, Mountain,
@@ -21,7 +21,7 @@ const verticals = [
       { icon: Smartphone, title: "Llamadas sin parar", stat: "A cualquier hora", desc: "Reservas, cancelaciones y cambios de cita a cualquier hora interrumpen tu trabajo." },
       { icon: X, title: "No-shows que duelen", stat: "Citas perdidas", desc: "Sin recordatorio automático, parte de tus clientes se olvida y no aparece." },
       { icon: Users, title: "Precio por empleado", stat: "8€ extra/empleado", desc: "Booksy cobra 34,99€ + IVA con un usuario y 8€ + IVA por cada empleado adicional. 3 empleados = 50,99€/mes + IVA." },
-      { icon: Ban, title: "Sin WhatsApp real", stat: "Solo email básico", desc: "Fresha, Booksy y similares no integran WhatsApp Business API. Tus mensajes no llegan." }
+      { icon: Ban, title: "Avisos que no llegan", stat: "Solo un canal", desc: "Si todo depende de un único canal de aviso, parte de tus clientes no lo ve." }
     ],
     solutions: [
       { icon: Moon, benefit: "0 llamadas de reserva", highlight: "Reservas automáticas 24/7 — incluso a las 3am" },
@@ -38,10 +38,10 @@ const verticals = [
     label: "Restaurantes",
     icon: UtensilsCrossed,
     problems: [
-      { icon: HandCoins, title: "Cuota fija + comisión", stat: "150-200€/mes", desc: "TheFork Manager cuesta ~175€/mes solo en cuota, antes de añadir la comisión por comensal." },
-      { icon: ChartColumn, title: "Comisión por comensal", stat: "1,5-2€ por persona", desc: "Cada comensal captado por TheFork tiene un coste adicional que crece con tu éxito." },
-      { icon: Lock, title: "Clientes son de TheFork", stat: "Sin acceso a datos", desc: "Los comensales que llegan vía TheFork son de TheFork. No puedes contactarlos directamente." },
-      { icon: TrendingUp, title: "El éxito te cuesta más", stat: "Coste variable ilimitado", desc: "Cuanto más llenas el restaurante, más pagas en comisiones. El modelo no tiene límite." }
+      { icon: HandCoins, title: "Comisión por cliente", stat: "% del ticket medio", desc: "TheFork indica una comisión basada en un porcentaje del ticket medio por cliente; no publica el importe." },
+      { icon: ChartColumn, title: "Coste variable", stat: "Crece con las reservas", desc: "Cuando pagas por cliente captado, el coste depende de cuántos llegan por la plataforma." },
+      { icon: Lock, title: "Canal ajeno", stat: "Depende de un tercero", desc: "Con las reservas en un marketplace, la relación con el comensal pasa por la plataforma." },
+      { icon: TrendingUp, title: "Presupuesto difícil", stat: "Importe variable", desc: "Cuanto más llenas el restaurante, más pagas en comisiones. El modelo no tiene límite." }
     ],
     solutions: [
       { icon: Tag, benefit: "0€ comisión", highlight: "Sin porcentaje por comensal. Nunca." },
@@ -49,7 +49,7 @@ const verticals = [
       { icon: User, benefit: "Tus clientes", highlight: "CRM completo con todos sus datos, tuyo para siempre" },
       { icon: MessageCircle, benefitPrefix: "WhatsApp (+", addonKey: "addon_whatsapp.monthly", addonPrice: 28, benefitSuffix: "€/mes)", highlight: "Recordatorios automáticos por WhatsApp" }
     ],
-    saving: "vs 300-500€/mes real en TheFork (cuota + comisiones)",
+    saving: "Cuota fija, sin comisión por comensal",
     planKey: "restaurant.monthly",
     priceMonthly: 39
   },
@@ -58,10 +58,10 @@ const verticals = [
     label: "Turismo",
     icon: Mountain,
     problems: [
-      { icon: Banknote, title: "Precio en dólares", stat: "49-499 USD/mes", desc: "Bókun (TripAdvisor) cobra en USD con fluctuación de tipo de cambio. Sin soporte en español." },
+      { icon: Banknote, title: "Precio en dólares", stat: "49-499 USD/mes", desc: "Bókun publica sus precios en dólares: el importe en euros depende del tipo de cambio." },
       { icon: TrendingDown, title: "Comisión por reserva", stat: "+1,5% por reserva", desc: "Bókun cobra 1,5% sobre cada reserva online además de la cuota mensual." },
       { icon: Moon, title: "Pierdes reservas de noche", stat: "Consultas sin respuesta", desc: "Cuando un turista visita tu web a las 11pm y tiene dudas, no hay nadie. Se va con la competencia." },
-      { icon: Globe, title: "Sin WhatsApp", stat: "Solo email", desc: "Sin WhatsApp, las confirmaciones y los recordatorios dependen solo del email." }
+      { icon: Globe, title: "Un solo canal", stat: "Solo email", desc: "Si las confirmaciones dependen solo del email, parte se queda sin leer." }
     ],
     solutions: [
       { icon: Target, benefitPrefix: "", addonKey: "tourism_activities.monthly", addonPrice: 29, benefitSuffix: "€/mes fijo", highlight: "En euros, sin fluctuación, sin comisión por reserva" },
@@ -69,7 +69,7 @@ const verticals = [
       { icon: Bot, benefitPrefix: "Asistente con IA (+", addonKey: "addon_ai_assistant.monthly", addonPrice: 29, benefitSuffix: "€/mes)", highlight: "Chat con IA en tu web: reserva mientras duermes" },
       { icon: MessageCircle, benefitPrefix: "WhatsApp (+", addonKey: "addon_whatsapp.monthly", addonPrice: 28, benefitSuffix: "€/mes)", highlight: "WhatsApp Business API para tus confirmaciones y recordatorios" }
     ],
-    saving: "vs 107€/mes real en Bókun (49$ cuota + 1,5% en 100 reservas de 50€)",
+    saving: "Cuota fija en euros, sin comisión por reserva",
     planKey: "tourism_activities.monthly",
     priceMonthly: 29
   }

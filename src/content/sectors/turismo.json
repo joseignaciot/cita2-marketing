@@ -1,9 +1,9 @@
 {
   "pageTitle": "Software de Reservas para Actividades Turísticas - Agenda de Reservas",
   "pageDescription": "Software de reservas para tours y actividades en España. %price:tourism_activities.monthly%€/mes fijo, sin comisiones. Manifest de participantes, WhatsApp y pagos online como módulos opcionales. Alternativa a Bókun.",
-  "aiDescription": "Software de reservas para tours y actividades turísticas: %price:tourism_activities.monthly%€/mes fijo, 0% de comisión. Alternativa a Bokun y FareHarbor. Incluye aforos, precios por persona y manifest de participantes. WhatsApp Business y pagos online en euros (Stripe/Redsys) disponibles como módulos adicionales.",
+  "aiDescription": "Software de reservas para tours y actividades turísticas: %price:tourism_activities.monthly%€/mes fijo, 0% de comisión. Alternativa a Bokun. Incluye aforos, precios por persona y manifest de participantes. WhatsApp Business y pagos online en euros (Stripe/Redsys) disponibles como módulos adicionales.",
   "heroTitle": "Reservas para tours y actividades. Sin comisiones.",
-  "heroSubtitle": "Bókun cobra 49$/mes + 1,5% por reserva. FareHarbor, hasta el 6%. Nosotros: %price:tourism_activities.monthly%€/mes fijo. Sin comisiones, sin letra pequeña.",
+  "heroSubtitle": "Reservas de tours y actividades por %price:tourism_activities.monthly%€/mes fijo, sin comisión por reserva.",
   "features": [
     {
       "icon": "credit",
@@ -38,8 +38,8 @@
   ],
   "faqs": [
     {
-      "question": "¿Cuánto ahorro vs Bókun o FareHarbor?",
-      "answer": "Con 100 reservas mensuales de 80€ de media: Bókun cobra 49$/mes + 120€ en comisiones = ~165€/mes. FareHarbor: 6% × 8.000€ = 480€/mes. Nosotros: %price:tourism_activities.monthly%€/mes fijo. Ahorro anual: hasta <span data-price-saving-annual=\"tourism_activities.monthly:480\">5.412</span>€."
+      "question": "¿En qué se diferencia el coste frente a Bókun?",
+      "answer": "Bókun publica en su plan Start 49 USD al mes más un 1,5% por reserva: con 5.000 en reservas mensuales son 124 USD. Nosotros cobramos %price:tourism_activities.monthly%€/mes, sin comisión por reserva."
     },
     {
       "question": "¿Puedo gestionar varias actividades con horarios distintos?",

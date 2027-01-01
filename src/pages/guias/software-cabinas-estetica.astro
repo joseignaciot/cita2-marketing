@@ -451,42 +451,21 @@ const schema = {
             <table class="w-full text-left text-sm">
               <thead>
                 <tr class="bg-gray-50 border-b border-gray-200">
-                  <th class="py-3 px-5 font-semibold text-gray-900">Software</th>
-                  <th class="py-3 px-5 font-semibold text-gray-700">Precio base / mes</th>
-                  <th class="py-3 px-5 font-semibold text-gray-700">Comisión por reserva</th>
-                  <th class="py-3 px-5 font-semibold text-gray-700">Soporte en español</th>
+                  <th scope="col" class="py-3 px-5 font-semibold text-gray-900">Software</th>
+                  <th scope="col" class="py-3 px-5 font-semibold text-gray-700">Cuota publicada</th>
+                  <th scope="col" class="py-3 px-5 font-semibold text-gray-700">Comisiones</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-gray-100">
-                <tr class="hover:bg-gray-50 transition-colors bg-blue-50">
-                  <td class="py-3 px-5 font-semibold text-blue-700">Agenda de Reservas</td>
-                  <td class="py-3 px-5 text-blue-700 font-medium">%price:service_business.monthly%€</td>
-                  <td class="py-3 px-5 text-blue-700 font-medium">Ninguna</td>
-                  <td class="py-3 px-5 text-blue-700 font-medium">Sí, nativo</td>
-                </tr>
-                <tr class="hover:bg-gray-50 transition-colors">
-                  <td class="py-3 px-5 font-medium text-gray-900">Treatwell</td>
-                  <td class="py-3 px-5 text-gray-600">Gratuito</td>
-                  <td class="py-3 px-5 text-gray-600">Sí — 20-35% por reserva externa</td>
-                  <td class="py-3 px-5 text-gray-600">Parcial</td>
-                </tr>
-                <tr class="hover:bg-gray-50 transition-colors">
-                  <td class="py-3 px-5 font-medium text-gray-900">Fresha</td>
-                  <td class="py-3 px-5 text-gray-600">Gratuito</td>
-                  <td class="py-3 px-5 text-gray-600">Sí — 20% por reserva nueva</td>
-                  <td class="py-3 px-5 text-gray-600">Limitado</td>
-                </tr>
-                <tr class="hover:bg-gray-50 transition-colors">
-                  <td class="py-3 px-5 font-medium text-gray-900">Booksy</td>
-                  <td class="py-3 px-5 text-gray-600">Desde 20-35€/profesional</td>
-                  <td class="py-3 px-5 text-gray-600">Sí, en algunas modalidades</td>
-                  <td class="py-3 px-5 text-gray-600">Sí</td>
-                </tr>
+                <tr><td class="py-3 px-5 font-medium text-gray-900">Agenda de Reservas</td><td class="py-3 px-5 text-gray-600">%price:service_business.monthly%€/mes + IVA</td><td class="py-3 px-5 text-gray-600">Sin comisiones</td></tr>
+                <tr><td class="py-3 px-5 font-medium text-gray-900"><a href="https://www.treatwell.es/partners/precios/" rel="nofollow noopener" target="_blank" class="underline">Treatwell</a></td><td class="py-3 px-5 text-gray-600">29 o 49 €/mes, sujetos a IVA</td><td class="py-3 px-5 text-gray-600">25 % + IVA en la 1.ª reserva de clientes nuevos del marketplace</td></tr>
+                <tr><td class="py-3 px-5 font-medium text-gray-900"><a href="https://www.fresha.com/es/pricing" rel="nofollow noopener" target="_blank" class="underline">Fresha</a></td><td class="py-3 px-5 text-gray-600">19,95 € autónomo o 12,95 € por miembro, sin IVA</td><td class="py-3 px-5 text-gray-600">Sin tarifa de cliente nuevo en España</td></tr>
+                <tr><td class="py-3 px-5 font-medium text-gray-900"><a href="https://biz.booksy.com/es-es/precios" rel="nofollow noopener" target="_blank" class="underline">Booksy</a></td><td class="py-3 px-5 text-gray-600">34,99 € + IVA, +8 € por empleado</td><td class="py-3 px-5 text-gray-600">Boost opcional: 30 % de la 1.ª visita</td></tr>
               </tbody>
             </table>
           </div>
           <p class="text-xs text-gray-500 mb-4">
-            Precios orientativos de mercado, junio 2026. Verifica siempre las condiciones actuales en la web de cada proveedor. Las comisiones de Treatwell y Fresha aplican sobre reservas procedentes de sus marketplaces.
+            Precios publicados por cada proveedor, consultados el 1 de enero de 2027. Comprueba las condiciones actuales antes de decidir.
           </p>
 
           <p class="text-gray-700">
@@ -506,25 +485,24 @@ const schema = {
             En España, los centros de estética trabajan principalmente con cuatro tipos de herramientas: marketplaces con software integrado (Treatwell, Fresha), software especializado en belleza (Booksy, Koibox), software de gestión genérico (Calendly, SimplyBook.me) y plataformas SaaS sin comisiones como Agenda de Reservas.
           </p>
           <p class="text-gray-700 mb-6 leading-relaxed">
-            La elección depende del modelo de negocio. Los marketplaces como Treatwell o Fresha aportan visibilidad en su plataforma, pero cobran una comisión del 20% al 35% por cada reserva que llega a través de ellos. Para un centro de estética con facturación media-alta, esa comisión supera con frecuencia los 200-400€ mensuales, lo que hace que la alternativa de cuota fija sea más rentable a partir de cierto volumen.
-          </p>
+            La elección depende del modelo de negocio. Un marketplace como Treatwell puede traer clientes nuevos a cambio de una comisión; un software de cuota fija tiene sentido cuando la mayoría ya reserva contigo directamente.</p>
 
           <div class="space-y-4 mb-6">
             <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
               <div class="flex items-start justify-between gap-4 mb-2">
                 <h3 class="font-semibold text-gray-900">Treatwell</h3>
-                <span class="text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded-full font-medium flex-shrink-0">Comisión 20-35%</span>
+                <span class="text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded-full font-medium flex-shrink-0">25 % clientes nuevos</span>
               </div>
-              <p class="text-sm text-gray-600 mb-3">Marketplace con buena visibilidad en España. Útil para captación de clientes nuevos, pero la comisión por reserva puede ser elevada en centros con alta facturación. No es propietario del cliente: si te vas, pierdes el historial de reservas del marketplace.</p>
-              <a href="/vs/treatwell" class="text-sm text-blue-600 hover:underline font-medium">Ver comparativa: alternativa a Treatwell sin comisiones</a>
+              <p class="text-sm text-gray-600 mb-3">Marketplace con software de gestión. Cobra cuota mensual y un 25 % + IVA en la primera reserva de cada cliente nuevo que llega por su marketplace.</p>
+              <a href="/vs/treatwell" class="text-sm text-blue-600 hover:underline font-medium">Ver comparativa con Treatwell</a>
             </div>
 
             <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
               <div class="flex items-start justify-between gap-4 mb-2">
                 <h3 class="font-semibold text-gray-900">Fresha</h3>
-                <span class="text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded-full font-medium flex-shrink-0">Comisión 20% clientes nuevos</span>
+                <span class="text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded-full font-medium flex-shrink-0">Cuota por equipo</span>
               </div>
-              <p class="text-sm text-gray-600 mb-3">Software gratuito con comisión sobre los clientes nuevos que llegan por su marketplace. Buena opción para arrancar, pero el coste crece con el éxito: cuantos más clientes nuevos captas, más pagas.</p>
+              <p class="text-sm text-gray-600 mb-3">Publica 19,95 € al mes para autónomos y 12,95 € por miembro del equipo, sin IVA. Su ayuda indica que la tarifa por cliente nuevo del marketplace no se cobra en España.</p>
               <a href="/vs/fresha" class="text-sm text-blue-600 hover:underline font-medium">Ver comparativa: alternativa a Fresha para estética</a>
             </div>
 
@@ -593,7 +571,7 @@ const schema = {
         <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-4">
           <div class="text-center bg-white border border-gray-200 rounded-xl p-5">
             <p class="text-3xl font-bold text-blue-600 mb-1">0€</p>
-            <p class="text-sm text-gray-600">Comisión por reserva en Agenda de Reservas frente al 20-35% de los marketplaces</p>
+            <p class="text-sm text-gray-600">Comisión por reserva en Agenda de Reservas</p>
           </div>
           <div class="text-center bg-white border border-gray-200 rounded-xl p-5">
             <p class="text-3xl font-bold text-blue-600 mb-1">&lt; 45 min</p>

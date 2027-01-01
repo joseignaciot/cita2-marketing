@@ -1,4 +1,5 @@
 ---
+import PublishedPrices from '../components/PublishedPrices.astro';
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -37,10 +38,10 @@ const schema = {
       mainEntity: [
         {
           '@type': 'Question',
-          name: '¿Realmente ahorro dinero vs ElTenedor?',
+          name: '¿Qué cobra TheFork?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Sí. ElTenedor cobra 12-15% por reserva. Si facturas 10.000€/mes en reservas online, pagas 1.200-1.500€ de comisión. Con Agenda de Reservas pagas %price:restaurant.monthly%€ fijos. Ahorro mensual: hasta 1.461€.'
+            text: 'TheFork indica una comisión basada en un porcentaje del ticket medio por cliente y no publica el importe; consulta tu contrato. Con Agenda de Reservas pagas %price:restaurant.monthly%€ al mes, sin comisión por comensal.'
           }
         },
         {
@@ -111,134 +112,7 @@ const schema = {
     />
 
     <!-- Comparativa real verificada -->
-    <section id="comparativa" class="section-apple bg-gray-50">
-      <div class="container-apple">
-        <div class="text-center mb-12">
-          <span class="feature-bubble mb-4 inline-block">Comparativa verificada</span>
-          <h2 class="text-headline text-gray-900 mb-4">El coste real de gestionar reservas en tu restaurante</h2>
-          <p class="text-body">Datos contrastados en webs oficiales. Actualizado abril 2026.</p>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-
-          <!-- TheFork -->
-          <div class="bg-white rounded-2xl border-2 border-red-200 p-6">
-            <div class="flex items-center gap-2 mb-4">
-              <Icon icon={UtensilsCrossed} size={24} class="text-red-500" />
-              <div>
-                <h3 class="font-bold text-red-600">TheFork Manager</h3>
-                <p class="text-xs text-gray-400">ElTenedor en España</p>
-              </div>
-            </div>
-            <div class="space-y-3 text-sm mb-4">
-              <div class="flex justify-between">
-                <span class="text-gray-500">Cuota mensual</span>
-                <span class="font-semibold text-red-600">~<span data-competitor-key="thefork.monthly_fee">175</span>€/mes</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-gray-500">Comisión por comensal</span>
-                <span class="font-semibold text-red-600"><span data-competitor-key="thefork.commission_value">1,75</span>€/persona</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-gray-500"><span data-competitor-key="thefork.example_covers">200</span> comensales captados</span>
-                <span class="font-semibold text-red-600">+<span data-competitor-extra="thefork">350</span>€ extra (estimado)</span>
-              </div>
-              <div class="border-t pt-3 flex justify-between">
-                <span class="font-bold">Total estimado/mes</span>
-                <span class="font-extrabold text-red-600 text-lg">~<span data-competitor-total="thefork">525</span>€</span>
-              </div>
-            </div>
-            <ul class="text-xs text-gray-400 space-y-1">
-              <li><Icon icon={X} size={16} /> Sin WhatsApp</li>
-              <li><Icon icon={X} size={16} /> Datos de clientes son de TheFork</li>
-              <li><Icon icon={X} size={16} /> Cuota crece con éxito del negocio</li>
-            </ul>
-            <p class="text-xs text-gray-300 mt-3">
-              Fuente: <a data-competitor-source-url="thefork" href="https://www.thefork.es" target="_blank" rel="nofollow noopener noreferrer" class="underline hover:text-white"><span data-competitor-source="thefork">thefork.es · verificado</span></a>
-              · <span data-competitor-date="thefork">2026-04</span>
-            </p>
-          </div>
-
-          <!-- Restoo -->
-          <div class="bg-white rounded-2xl border-2 border-orange-200 p-6">
-            <div class="flex items-center gap-2 mb-4">
-              <Icon icon={ClipboardList} size={24} class="text-orange-500" />
-              <div>
-                <h3 class="font-bold text-orange-600">Restoo</h3>
-                <p class="text-xs text-gray-400">Competidor español directo</p>
-              </div>
-            </div>
-            <div class="space-y-3 text-sm mb-4">
-              <div class="flex justify-between">
-                <span class="text-gray-500">Plan Mini</span>
-                <span class="font-semibold"><span data-competitor-key="restoo.monthly_fee">39</span>€/mes</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-gray-500">Comisión por reserva</span>
-                <span class="font-semibold text-green-600">0%</span>
-              </div>
-              <div class="border-t pt-3 flex justify-between">
-                <span class="font-bold">Desde</span>
-                <span class="font-extrabold text-orange-600 text-lg"><span data-competitor-key="restoo.monthly_fee">39</span>€/mes</span>
-              </div>
-            </div>
-            <ul class="text-xs text-gray-400 space-y-1">
-              <li><Icon icon={X} size={16} /> Sin WhatsApp</li>
-              <li><Icon icon={X} size={16} /> Sin turismo ni servicios</li>
-              <li><Icon icon={Check} size={16} /> Empresa española</li>
-            </ul>
-            <p class="text-xs text-gray-300 mt-3">
-              Fuente: <a data-competitor-source-url="restoo" href="https://www.restoo.es/precios" target="_blank" rel="nofollow noopener noreferrer" class="underline hover:text-white"><span data-competitor-source="restoo">restoo.es · verificado</span></a>
-              · <span data-competitor-date="restoo">2026-04</span>
-            </p>
-          </div>
-
-          <!-- Agenda de Reservas -->
-          <div class="bg-white rounded-2xl border-2 border-green-400 p-6 shadow-lg relative">
-            <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full">
-              Cuota fija, sin comisiones <Icon icon={Check} size={16} />
-            </div>
-            <div class="flex items-center gap-2 mb-4">
-              <Icon icon={CalendarDays} size={24} class="text-green-600" />
-              <div>
-                <h3 class="font-bold text-green-600">Agenda de Reservas</h3>
-                <p class="text-xs text-gray-400">Plan Restaurante</p>
-              </div>
-            </div>
-            <div class="space-y-3 text-sm mb-4">
-              <div class="flex justify-between">
-                <span class="text-gray-500">Cuota mensual</span>
-                <span class="font-semibold text-green-600">%price:restaurant.monthly%€/mes</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-gray-500">Comisión por comensal</span>
-                <span class="font-semibold text-green-600">0€ — nunca</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-gray-500">WhatsApp Business (opcional)</span>
-                <span class="font-semibold">+%price:addon_whatsapp.monthly%€/mes</span>
-              </div>
-              <div class="border-t pt-3 flex justify-between">
-                <span class="font-bold">Total con WhatsApp</span>
-                <span class="font-extrabold text-green-600 text-lg"><span data-price-calc="restaurant.monthly+addon_whatsapp.monthly">67</span>€/mes</span>
-              </div>
-            </div>
-            <ul class="text-xs text-gray-600 space-y-1">
-              <li><Icon icon={Check} size={16} /> WhatsApp Business API nativo (módulo opcional)</li>
-              <li><Icon icon={Check} size={16} /> CRM — tus datos, siempre</li>
-              <li><Icon icon={Check} size={16} /> Turismo y servicios en un plan</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="text-center mt-10">
-          <p class="text-xl font-bold text-gray-900">
-            Ahorro vs TheFork: <span class="text-green-600">hasta <span data-price-saving-annual="restaurant.monthly+addon_whatsapp.monthly:thefork">5.496</span>€/año</span>
-          </p>
-          <p class="text-sm text-gray-500 mt-1">(<span data-competitor-total="thefork">525</span>€ TheFork - <span data-price-calc="restaurant.monthly+addon_whatsapp.monthly">67</span>€) × 12 meses</p>
-        </div>
-      </div>
-    </section>
+    <PublishedPrices vertical="restaurant" id="comparativa" />
 
     <PricingV2 />
 

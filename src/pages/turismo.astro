@@ -1,4 +1,5 @@
 ---
+import PublishedPrices from '../components/PublishedPrices.astro';
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -83,143 +84,7 @@ const schema = {
     />
 
     <!-- Comparativa verificada vs Bókun / FareHarbor -->
-    <section id="comparativa-turismo" class="section-apple bg-gray-50">
-      <div class="container-apple">
-        <div class="text-center mb-12">
-          <span class="feature-bubble mb-4 inline-block">Comparativa verificada</span>
-          <h2 class="text-headline text-gray-900 mb-4">¿Cuánto pagas realmente por gestionar tus actividades?</h2>
-          <p class="text-body">Precios contrastados en webs oficiales. Abril 2026.</p>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-12">
-
-          <!-- Bókun -->
-          <div class="bg-white rounded-2xl border-2 border-red-200 p-6">
-            <div class="flex items-center gap-2 mb-1">
-              <Icon icon={Globe} size={24} class="text-red-500" />
-              <div>
-                <h3 class="font-bold text-red-600">Bókun</h3>
-                <p class="text-xs text-gray-400">De TripAdvisor · Precio en USD</p>
-              </div>
-            </div>
-            <div class="space-y-3 text-sm mb-4 mt-4">
-              <div class="flex justify-between">
-                <span class="text-gray-500">Plan Start</span>
-                <span class="font-semibold text-red-600"><span data-competitor-key="bokun.monthly_usd">49</span> USD/mes</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-gray-500">Comisión por reserva online</span>
-                <span class="font-semibold text-red-600">+<span data-competitor-key="bokun.commission_value">1,5</span>%</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-gray-500"><span data-competitor-key="bokun.example_bookings">100</span> reservas × <span data-competitor-key="bokun.example_booking_value">50</span>€</span>
-                <span class="font-semibold text-red-600">+75 USD extra</span>
-              </div>
-              <div class="border-t pt-3 flex justify-between">
-                <span class="font-bold">Total real/mes</span>
-                <span class="font-extrabold text-red-600 text-lg">~<span data-competitor-total="bokun">124</span> USD</span>
-              </div>
-            </div>
-            <ul class="text-xs text-gray-400 space-y-1">
-              <li><Icon icon={X} size={16} /> Precio en USD — fluctuación de cambio</li>
-              <li><Icon icon={X} size={16} /> Sin soporte en español</li>
-              <li><Icon icon={X} size={16} /> Sin WhatsApp</li>
-              <li><Icon icon={Check} size={16} /> Channel manager Viator</li>
-            </ul>
-            <p class="text-xs text-gray-300 mt-3">
-              Fuente: <a data-competitor-source-url="bokun" href="https://www.bokun.io/pricing" target="_blank" rel="nofollow noopener noreferrer" class="underline hover:text-white"><span data-competitor-source="bokun">bokun.io · verificado</span></a>
-              · <span data-competitor-date="bokun">2026-04</span>
-            </p>
-          </div>
-
-          <!-- FareHarbor -->
-          <div class="bg-white rounded-2xl border-2 border-orange-200 p-6">
-            <div class="flex items-center gap-2 mb-1">
-              <Icon icon={Anchor} size={28} class="text-orange-600" />
-              <div>
-                <h3 class="font-bold text-orange-600">FareHarbor</h3>
-                <p class="text-xs text-gray-400">De Booking Holdings</p>
-              </div>
-            </div>
-            <div class="space-y-3 text-sm mb-4 mt-4">
-              <div class="flex justify-between">
-                <span class="text-gray-500">Cuota mensual</span>
-                <span class="font-semibold text-green-600">0 USD/mes</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-gray-500">Comisión por reserva</span>
-                <span class="font-semibold text-red-600"><span data-competitor-key="fareharbor.commission_value">6</span>%</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-gray-500"><span data-competitor-key="fareharbor.example_bookings">100</span> reservas × <span data-competitor-key="fareharbor.example_booking_value">50</span>€</span>
-                <span class="font-semibold text-red-600"><span data-competitor-total="fareharbor">300</span> USD extra</span>
-              </div>
-              <div class="border-t pt-3 flex justify-between">
-                <span class="font-bold">Total real/mes</span>
-                <span class="font-extrabold text-red-600 text-lg">~<span data-competitor-total="fareharbor">300</span> USD</span>
-              </div>
-            </div>
-            <ul class="text-xs text-gray-400 space-y-1">
-              <li><Icon icon={X} size={16} /> Comisión visible al cliente final</li>
-              <li><Icon icon={X} size={16} /> Solo en inglés</li>
-              <li><Icon icon={X} size={16} /> Sin WhatsApp</li>
-              <li><Icon icon={X} size={16} /> No adaptado al mercado español</li>
-            </ul>
-            <p class="text-xs text-gray-300 mt-3">
-              Fuente: <a data-competitor-source-url="fareharbor" href="https://fareharbor.com/pricing/" target="_blank" rel="nofollow noopener noreferrer" class="underline hover:text-white"><span data-competitor-source="fareharbor">fareharbor.com · verificado</span></a>
-              · <span data-competitor-date="fareharbor">2026-04</span>
-            </p>
-          </div>
-
-          <!-- Agenda de Reservas -->
-          <div class="bg-white rounded-2xl border-2 border-green-400 p-6 shadow-lg relative">
-            <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full">
-              La opción inteligente <Icon icon={Check} size={16} />
-            </div>
-            <div class="flex items-center gap-2 mb-1">
-              <Icon icon={Compass} size={24} class="text-green-600" />
-              <div>
-                <h3 class="font-bold text-green-600">Agenda de Reservas</h3>
-                <p class="text-xs text-gray-400">Plan Turismo · En euros</p>
-              </div>
-            </div>
-            <div class="space-y-3 text-sm mb-4 mt-4">
-              <div class="flex justify-between">
-                <span class="text-gray-500">Cuota mensual</span>
-                <span class="font-semibold text-green-600">%price:tourism_activities.monthly%€/mes</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-gray-500">Comisión por reserva</span>
-                <span class="font-semibold text-green-600">0% — siempre</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-gray-500">WhatsApp Business (opcional)</span>
-                <span class="font-semibold">+%price:addon_whatsapp.monthly%€/mes</span>
-              </div>
-              <div class="border-t pt-3 flex justify-between">
-                <span class="font-bold">Total con WhatsApp</span>
-                <span class="font-extrabold text-green-600 text-lg"><span data-price-calc="tourism_activities.monthly+addon_whatsapp.monthly">57</span>€/mes</span>
-              </div>
-            </div>
-            <ul class="text-xs text-gray-600 space-y-1">
-              <li><Icon icon={Check} size={16} /> En euros, soporte en español</li>
-              <li><Icon icon={Check} size={16} /> WhatsApp Business API nativo (módulo opcional)</li>
-              <li><Icon icon={Check} size={16} /> Manifest de participantes incluido</li>
-              <li><Icon icon={Check} size={16} /> Precios por adulto/niño/grupo</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="text-center">
-          <p class="text-xl font-bold text-gray-900">
-            Ahorro vs Bókun: <span class="text-green-600">hasta <span data-price-saving-annual="tourism_activities.monthly+addon_whatsapp.monthly:115">696</span>€/año</span>
-          </p>
-          <p class="text-sm text-gray-500 mt-1">
-            (115$ equivalentes - <span data-price-calc="tourism_activities.monthly+addon_whatsapp.monthly">57</span>€) × 12 meses
-          </p>
-        </div>
-      </div>
-    </section>
+    <PublishedPrices vertical="tourism" id="comparativa-turismo" />
 
     <!-- IA Chat Widget: diferenciador exclusivo -->
     <section class="section-apple bg-white" id="chat-ia">
@@ -335,7 +200,7 @@ const schema = {
               icon: Euro,
               title: "Sin comisiones por reserva",
               stat: "0€ por reserva completada",
-              desc: "Bókun y FareHarbor cobran 1,5-6% por reserva. El Asistente con IA es un módulo opcional de cuota fija, sin comisión por reserva."
+              desc: "Bókun cobra en su plan Start un 1,5% por reserva. El Asistente con IA es un módulo opcional de cuota fija, sin comisión por reserva."
             }
           ].map(b => (
             <div class="bg-gray-50 rounded-2xl p-6 text-center hover-lift">

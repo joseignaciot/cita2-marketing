@@ -1,0 +1,195 @@
+---
+// Shared layout for /vs/ pages. Competitor figures must come from the vendor's
+// own site; every page states the source and the date it was checked.
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import '../styles/apple-design.css';
+import { prices } from '../lib/pricing.js';
+
+export const CHECKED_ON = '1 de enero de 2027';
+
+interface Props {
+  slug: string;
+  name: string;
+  title: string;
+  description: string;
+  h1: string;
+  intro: string;
+  sources: { label: string; url: string }[];
+  priceNote: string;
+  priceHead: string[];
+  priceRows: string[][];
+  costRows?: { label: string; theirs: string; ours: string }[];
+  costNote?: string;
+  chooseThem: string[];
+  chooseUs: string[];
+  faqs: { q: string; a: string }[];
+  plan?: 'service_business' | 'restaurant';
+  related?: { href: string; label: string }[];
+}
+
+const {
+  slug, name, title, description, h1, intro, sources, priceNote, priceHead, priceRows,
+  costRows = [], costNote, chooseThem, chooseUs, faqs, plan = 'service_business', related = [],
+} = Astro.props;
+
+const our = prices[plan];
+const canonicalUrl = `https://agendadereservas.com/vs/${slug}/`;
+const included = [
+  'Página de reservas y widget para tu web',
+  'Usuarios ilimitados',
+  'Sin comisiones por reserva',
+  'Recordatorios por email',
+  'Aplicación web instalable en el móvil (no es una app nativa)',
+];
+const modules = [
+  `WhatsApp: +${prices.addon_whatsapp.monthly} €/mes (las tarifas por mensaje de Meta van aparte)`,
+  `Asistente con IA: +${prices.addon_ai_assistant.monthly} €/mes, 100 conversaciones al mes`,
+  `SMS: +${prices.addon_sms.monthly} €/mes (requiere cuenta de Twilio propia)`,
+  `Cobros online: +${prices.addon_payments.monthly} €/mes`,
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://agendadereservas.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Comparativas', item: 'https://agendadereservas.com/vs/' },
+        { '@type': 'ListItem', position: 3, name, item: canonicalUrl },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map(({ q, a }) => ({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
+      })),
+    },
+  ],
+};
+---
+
+<Layout title={title} description={description} canonicalUrl={canonicalUrl} schema={schema}>
+  <Header />
+  <main>
+    <section class="section-apple bg-white border-b border-gray-100">
+      <div class="container-apple text-center max-w-3xl mx-auto">
+        <nav aria-label="Migas de pan" class="text-sm text-gray-600 mb-6">
+          <a href="/" class="hover:text-gray-900">Inicio</a> › <a href="/vs/" class="hover:text-gray-900">Comparativas</a> › <span>{name}</span>
+        </nav>
+        <h1 class="text-headline text-gray-900 mb-6">{h1}</h1>
+        <p class="text-body text-lg mb-8">{intro}</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="https://app.agendadereservas.com" class="btn-apple-primary px-8 py-4">Probar 15 días sin tarjeta</a>
+          <a href="/precios/" class="btn-apple-secondary px-8 py-4">Ver nuestros precios</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-apple bg-gray-50">
+      <div class="container-apple max-w-4xl mx-auto">
+        <h2 class="text-2xl font-bold text-gray-900 mb-6">Precios publicados por {name}</h2>
+        <div class="overflow-x-auto bg-white rounded-2xl border border-gray-200">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-gray-200">
+                {priceHead.map((cell) => <th scope="col" class="text-left py-3 px-4 font-semibold text-gray-900">{cell}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {priceRows.map((row) => (
+                <tr class="border-b border-gray-100 last:border-0">
+                  {row.map((cell) => <td class="py-3 px-4 text-gray-700">{cell}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-sm text-gray-600 mt-4">
+          {priceNote} Fuente oficial:
+          {sources.map((s, i) => (
+            <Fragment>{i > 0 && ' · '}<a href={s.url} rel="nofollow noopener" target="_blank" class="text-blue-700 underline">{s.label}</a></Fragment>
+          ))}
+          (consultado el {CHECKED_ON}). Los precios pueden cambiar: compruébalos antes de decidir.
+        </p>
+        <p class="text-sm text-gray-600 mt-2">
+          Agenda de Reservas: {our.monthly} €/mes o {our.yearly} €/año por negocio, sin IVA.
+        </p>
+      </div>
+    </section>
+
+    {costRows.length > 0 && (
+      <section class="section-apple bg-white">
+        <div class="container-apple max-w-4xl mx-auto">
+          <h2 class="text-2xl font-bold text-gray-900 mb-6">Coste comparado</h2>
+          <div class="overflow-x-auto rounded-2xl border border-gray-200">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="border-b border-gray-200">
+                  <th scope="col" class="text-left py-3 px-4">Caso</th>
+                  <th scope="col" class="text-left py-3 px-4">{name}</th>
+                  <th scope="col" class="text-left py-3 px-4">Agenda de Reservas</th>
+                </tr>
+              </thead>
+              <tbody>
+                {costRows.map((row) => (
+                  <tr class="border-b border-gray-100 last:border-0">
+                    <td class="py-3 px-4 font-medium text-gray-900">{row.label}</td>
+                    <td class="py-3 px-4 text-gray-700">{row.theirs}</td>
+                    <td class="py-3 px-4 text-gray-700">{row.ours}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {costNote && <p class="text-sm text-gray-600 mt-4">{costNote}</p>}
+        </div>
+      </section>
+    )}
+
+    <section class="section-apple bg-gray-50">
+      <div class="container-apple max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
+        <div class="bg-white rounded-2xl p-8 border border-gray-200">
+          <h2 class="font-bold text-gray-900 text-lg mb-4">Qué incluye Agenda de Reservas</h2>
+          <ul class="space-y-2 text-sm text-gray-700 list-disc pl-5">{included.map((i) => <li>{i}</li>)}</ul>
+        </div>
+        <div class="bg-white rounded-2xl p-8 border border-gray-200">
+          <h2 class="font-bold text-gray-900 text-lg mb-4">Módulos de pago</h2>
+          <ul class="space-y-2 text-sm text-gray-700 list-disc pl-5">{modules.map((i) => <li>{i}</li>)}</ul>
+        </div>
+        <div class="bg-white rounded-2xl p-8 border border-gray-200">
+          <h2 class="font-bold text-gray-900 text-lg mb-4">Elige {name} si…</h2>
+          <ul class="space-y-2 text-sm text-gray-700 list-disc pl-5">{chooseThem.map((i) => <li>{i}</li>)}</ul>
+        </div>
+        <div class="bg-blue-50 rounded-2xl p-8 border border-blue-200">
+          <h2 class="font-bold text-gray-900 text-lg mb-4">Elige Agenda de Reservas si…</h2>
+          <ul class="space-y-2 text-sm text-gray-800 list-disc pl-5">{chooseUs.map((i) => <li>{i}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-apple bg-white">
+      <div class="container-apple max-w-3xl mx-auto">
+        <h2 class="text-2xl font-bold text-gray-900 mb-8">Preguntas frecuentes</h2>
+        <div class="space-y-4">
+          {faqs.map(({ q, a }) => (
+            <details class="border border-gray-200 rounded-xl">
+              <summary class="px-6 py-4 cursor-pointer font-semibold text-gray-900">{q}</summary>
+              <p class="px-6 pb-4 text-gray-700 text-sm leading-relaxed">{a}</p>
+            </details>
+          ))}
+        </div>
+        <p class="text-sm text-gray-600 mt-8">
+          También te puede interesar:
+          <a href="/vs/" class="text-blue-700 underline">todas las comparativas</a>
+          {related.map((r) => <Fragment> · <a href={r.href} class="text-blue-700 underline">{r.label}</a></Fragment>)}
+        </p>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

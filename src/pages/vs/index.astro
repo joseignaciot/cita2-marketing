@@ -5,38 +5,38 @@ import Footer from '../../components/Footer.astro';
 import '../../styles/apple-design.css';
 
 const pageTitle = 'Comparativas de software de reservas | Agenda de Reservas vs alternativas';
-const pageDescription = 'Comparativas honestas de Agenda de Reservas frente a Booksy, Treatwell, TheFork, Fresha, AgendaPro, Calendly y más. Sin comisiones ocultas: precio real, funciones reales.';
+const pageDescription = 'Comparativas honestas de Agenda de Reservas frente a Booksy, Treatwell, TheFork, Fresha, AgendaPro, Calendly y más, con precios publicados por cada proveedor y su fuente.';
 const canonicalUrl = 'https://agendadereservas.com/vs/';
 
 const categorias = [
   {
-    nombre: 'Marketplaces (cobran comisión por reserva)',
-    descripcion: 'Plataformas que actúan de intermediario: tus clientes pasan a ser suyos y pagas por cada reserva o comensal.',
+    nombre: 'Marketplaces y plataformas',
+    descripcion: 'Plataformas con marketplace o pensadas para un sector concreto. Comparamos cuotas y comisiones publicadas.',
     items: [
-      { nombre: 'Treatwell', href: '/vs/treatwell', desc: 'Cobra comisión por cada reserva. Tus clientes, en su base de datos.' },
-      { nombre: 'Fresha', href: '/vs/fresha', desc: 'Dice ser gratis pero cobra hasta un 20% por cliente nuevo del marketplace.' },
-      { nombre: 'TheFork', href: '/vs/thefork', desc: '1-2€ por comensal en restaurantes. Hasta 300-500€/mes en comisiones.' },
-      { nombre: 'Booksy', href: '/vs/booksy', desc: 'Desde 34,99€ + IVA al mes, más 8€ por cada empleado extra.' },
-      { nombre: 'Restoo', href: '/vs/restoo', desc: 'Alternativa sin comisiones para restaurantes, comparamos funciones y precio.' },
+      { nombre: 'Treatwell', href: '/vs/treatwell', desc: 'Cuota mensual más un 25 % + IVA en la primera reserva de clientes nuevos del marketplace.' },
+      { nombre: 'Fresha', href: '/vs/fresha', desc: 'Cuota por equipo: 19,95 € autónomos o 12,95 € por miembro, sin IVA.' },
+      { nombre: 'TheFork', href: '/vs/thefork', desc: 'Comisión basada en el ticket medio; no publica el porcentaje.' },
+      { nombre: 'Booksy', href: '/vs/booksy', desc: '34,99 € + IVA al mes, más 8 € por cada empleado extra.' },
+      { nombre: 'Restoo', href: '/vs/restoo', desc: 'Planes desde 39 € al mes sin comisión por comensal.' },
     ],
   },
   {
     nombre: 'Software de gestión (competidores directos)',
-    descripcion: 'Herramientas SaaS de pago mensual fijo, como Agenda de Reservas. Comparamos precio, soporte en español y funciones clave.',
+    descripcion: 'Herramientas de cuota mensual. Comparamos sus precios publicados.',
     items: [
-      { nombre: 'AgendaPro', href: '/vs/agendapro', desc: 'Desde 49€/mes. Sin WhatsApp nativo ni preset sectorial rápido.' },
-      { nombre: 'Reservio', href: '/vs/reservio', desc: 'Desde 31€/mes. Soporte limitado en español y sin integración WhatsApp.' },
-      { nombre: 'Koibox', href: '/vs/koibox', desc: 'Desde 25€/mes para peluquerías. Sin prueba gratuita real.' },
+      { nombre: 'AgendaPro', href: '/vs/agendapro', desc: 'Planes desde 10 € al mes según número de profesionales.' },
+      { nombre: 'Reservio', href: '/vs/reservio', desc: 'Plan gratuito limitado a 40 reservas cada 30 días.' },
+      { nombre: 'Koibox', href: '/vs/koibox', desc: 'Planes de 15 a 55 € al mes según usuarios, con plan gratuito.' },
     ],
   },
   {
     nombre: 'Herramientas B2B e internacionales',
-    descripcion: 'Diseñadas para el mercado anglosajón o para reuniones corporativas. Analizamos qué les falta para negocios de servicios en España.',
+    descripcion: 'Diseñadas para el mercado anglosajón o para reuniones corporativas. Comparamos precio, moneda y forma de cobro.',
     items: [
-      { nombre: 'Calendly', href: '/vs/calendly', desc: 'Diseñado para reuniones B2B, no para peluquerías ni clínicas.' },
-      { nombre: 'SimplyBook', href: '/vs/simplybook', desc: 'Sin soporte nativo en español ni RGPD simplificado para España.' },
-      { nombre: 'Acuity Scheduling', href: '/vs/acuity', desc: 'Datos en EE.UU. y sin soporte en español.' },
-      { nombre: 'Bókun', href: '/vs/bokun', desc: '49 USD/mes + 1,5% por reserva. Para turismo activo y tours.' },
+      { nombre: 'Calendly', href: '/vs/calendly', desc: 'Precio en dólares por usuario, orientado a reuniones.' },
+      { nombre: 'SimplyBook', href: '/vs/simplybook', desc: 'Plan gratuito limitado y planes desde 13,9 € al mes.' },
+      { nombre: 'Acuity Scheduling', href: '/vs/acuity', desc: 'Planes en dólares desde 16 USD al mes con pago anual.' },
+      { nombre: 'Bókun', href: '/vs/bokun', desc: '49 USD al mes más 1,5 % por reserva en el plan Start.' },
     ],
   },
 ];

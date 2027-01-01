@@ -1,6 +1,6 @@
 ---
 title: 'Cómo reducir la dependencia de TheFork y conseguir más reservas directas en tu restaurante'
-description: 'TheFork cobra entre 1 y 2€ por comensal en reservas. Te explicamos cómo complementarlo con un canal directo propio para reducir ese coste sin perder visibilidad.'
+description: 'TheFork cobra comisión por las reservas de su plataforma. Cómo complementarlo con un canal directo propio sin perder visibilidad.'
 pubDate: 2025-03-22
 updatedDate: 2026-04-27
 author: 'Equipo de Agenda de Reservas'
@@ -12,22 +12,9 @@ readingTime: 6
 
 ## ¿Cuánto cobra TheFork por cada reserva?
 
-TheFork (antes ElTenedor) no cobra un porcentaje del ticket, sino un fee fijo por comensal en forma de "YUMS":
+TheFork (antes ElTenedor) no publica su tarifa: en su página de precios indica una «comisión basada en % del ticket medio por cliente» ([theforkmanager.com](https://www.theforkmanager.com/es/software-restaurantes-precio), consultado el 1 de enero de 2027). El importe depende de tu contrato.
 
-- **Plan estándar**: ~1€ por comensal
-- Una mesa de 4 personas = ~4€ de coste por reserva
-- Para un ticket medio de 35€/persona, eso equivale al **2,8% del valor de la reserva**
-
-En tickets medios bajos (25€/persona) el porcentaje sube. En tickets altos (50€+) baja. En cualquier caso, **es un coste real que se acumula** con el volumen.
-
-**Ejemplo orientativo** (no representa ningún restaurante real):
-- Restaurante con 300 comensales/mes via TheFork
-- Coste estimado: ~300€/mes en fees de TheFork
-- A lo largo del año: ~3.600€ en intermediación
-
-Si tu volumen es mayor, el coste escala de forma proporcional.
-
-> **Nota:** Los precios de TheFork varían según plan, país y acuerdo comercial. Consulta siempre tu contrato actual para conocer tu tarifa exacta.
+Para saber lo que te cuesta, suma lo facturado en los últimos meses y divídelo entre los comensales que llegaron por la plataforma.
 
 ## ¿Tiene sentido dejar TheFork completamente?
 

@@ -1,5 +1,5 @@
 // Single source of truth for our own prices: src/content/pricing.json.
-import data from '../content/pricing.json';
+import data from '../content/pricing.json' with { type: 'json' };
 
 const plan = (id) => {
   const { monthly, yearly } = data.businessTypes.find((type) => type.id === id);

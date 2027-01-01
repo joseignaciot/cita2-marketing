@@ -297,8 +297,7 @@ const schema = {
           ¿Cuánto cobra Bokun de comisión y cuándo deja de compensar?
         </h2>
         <p class="text-gray-700 mb-6 leading-relaxed">
-          Bokun cobra 49 USD al mes (aproximadamente 46€ al cambio actual) más una comisión del 1,5% sobre cada reserva procesada a través de su sistema. Para un operador con 100 reservas al mes a un precio medio de 50€, eso supone unos 121 USD mensuales (~113€), frente a los %price:tourism_activities.monthly%€ fijos del plan Turismo de Agenda de Reservas. La comisión crece con cada reserva: cuantas más recibes, más te cuesta Bokun.
-        </p>
+          Bókun publica en su plan Start 49 USD al mes más un 1,5% por reserva. Para un operador con 100 reservas al mes a un precio medio de 50, son 124 USD mensuales (49 + 75), frente a los %price:tourism_activities.monthly%€ fijos del plan Turismo de Agenda de Reservas. No convertimos divisas porque el tipo de cambio varía.</p>
 
         <div class="overflow-x-auto rounded-2xl border border-gray-200 shadow-sm mb-4">
           <table class="w-full text-left text-sm">
@@ -312,7 +311,7 @@ const schema = {
             <tbody class="divide-y divide-gray-100">
               <tr class="hover:bg-gray-50 transition-colors">
                 <td class="py-4 px-5 font-medium text-gray-900">Precio mensual</td>
-                <td class="py-4 px-5 text-gray-600">49 USD/mes (~46€)</td>
+                <td class="py-4 px-5 text-gray-600">49 USD/mes</td>
                 <td class="py-4 px-5 text-blue-700 font-medium">%price:tourism_activities.monthly%€/mes fijo</td>
               </tr>
               <tr class="hover:bg-gray-50 transition-colors">
@@ -322,60 +321,36 @@ const schema = {
               </tr>
               <tr class="hover:bg-gray-50 transition-colors">
                 <td class="py-4 px-5 font-medium text-gray-900">Coste real (100 reservas × 50€)</td>
-                <td class="py-4 px-5 text-gray-600">~121 USD (~113€)</td>
+                <td class="py-4 px-5 text-gray-600">124 USD</td>
                 <td class="py-4 px-5 text-blue-700 font-medium">%price:tourism_activities.monthly%€ — siempre igual</td>
               </tr>
-              <tr class="hover:bg-gray-50 transition-colors">
-                <td class="py-4 px-5 font-medium text-gray-900">Aforos configurables por actividad</td>
-                <td class="py-4 px-5 text-gray-600">Sí, completo</td>
-                <td class="py-4 px-5 text-blue-700 font-medium">Sí, completo</td>
-              </tr>
-              <tr class="hover:bg-gray-50 transition-colors">
-                <td class="py-4 px-5 font-medium text-gray-900">Actividades en varios idiomas</td>
-                <td class="py-4 px-5 text-gray-600">Sí</td>
-                <td class="py-4 px-5 text-blue-700 font-medium">Sí (variantes por idioma)</td>
-              </tr>
-              <tr class="hover:bg-gray-50 transition-colors">
-                <td class="py-4 px-5 font-medium text-gray-900">Guías asignados por salida</td>
-                <td class="py-4 px-5 text-gray-600">Sí</td>
-                <td class="py-4 px-5 text-blue-700 font-medium">Sí</td>
-              </tr>
+              
+              
+              
               <tr class="hover:bg-gray-50 transition-colors">
                 <td class="py-4 px-5 font-medium text-gray-900">Channel manager (Viator/GYG)</td>
-                <td class="py-4 px-5 text-gray-600">Sí (integración directa)</td>
+                <td class="py-4 px-5 text-gray-600">Distribución en canales</td>
                 <td class="py-4 px-5 text-gray-500">No (reserva directa)</td>
               </tr>
-              <tr class="hover:bg-gray-50 transition-colors">
-                <td class="py-4 px-5 font-medium text-gray-900">RGPD / servidores UE</td>
-                <td class="py-4 px-5 text-gray-600">No (empresa islandesa, servidores fuera UE)</td>
-                <td class="py-4 px-5 text-blue-700 font-medium">Sí — alojado en UE, RGPD completo</td>
-              </tr>
-              <tr class="hover:bg-gray-50 transition-colors">
-                <td class="py-4 px-5 font-medium text-gray-900">Soporte en español</td>
-                <td class="py-4 px-5 text-gray-600">Principalmente en inglés</td>
-                <td class="py-4 px-5 text-blue-700 font-medium">Sí — chat y email en español, &lt;2 h</td>
-              </tr>
+              
+              
               <tr class="hover:bg-gray-50 transition-colors">
                 <td class="py-4 px-5 font-medium text-gray-900">Moneda de cobro</td>
                 <td class="py-4 px-5 text-gray-600">USD (riesgo de cambio)</td>
                 <td class="py-4 px-5 text-blue-700 font-medium">EUR — precio estable</td>
               </tr>
-              <tr class="hover:bg-gray-50 transition-colors">
-                <td class="py-4 px-5 font-medium text-gray-900">WhatsApp recordatorios</td>
-                <td class="py-4 px-5 text-gray-600">No</td>
-                <td class="py-4 px-5 text-blue-700 font-medium">Sí (módulo opcional +%price:addon_whatsapp.monthly%€/mes)</td>
-              </tr>
+              
             </tbody>
           </table>
         </div>
         <p class="text-xs text-gray-500 mb-4">
-          Precios de Bokun verificados en junio 2026. El tipo de cambio USD/EUR varía; precio de Agenda de Reservas fijo en euros sin fluctuación. Ver la <a href="/vs/bokun" class="text-blue-600 hover:underline">comparativa Bokun vs Agenda de Reservas</a> completa.
+          Precios de Bókun en <a href="https://www.bokun.io/pricing" rel="nofollow noopener" target="_blank" class="text-blue-600 hover:underline">bokun.io/pricing</a>, en dólares y sin indicación de IVA, consultados el 1 de enero de 2027. Ver la <a href="/vs/bokun" class="text-blue-600 hover:underline">comparativa Bokun vs Agenda de Reservas</a> completa.
         </p>
 
         <div class="bg-gray-900 rounded-2xl p-6 text-white">
           <h3 class="font-bold text-lg mb-3">¿Cuándo tiene sentido quedarse en Bokun?</h3>
           <p class="text-gray-300 text-sm leading-relaxed mb-3">
-            Bokun aporta valor real si dependes de los canales (Viator, GetYourGuide, Airbnb Experiences) para más del 60% de tus reservas y necesitas sincronizar disponibilidad en tiempo real con esos canales. Su channel manager es el más completo del mercado para ese caso.
+            Bokun aporta valor real si dependes de los canales (Viator, GetYourGuide, Airbnb Experiences) para más del 60% de tus reservas y necesitas sincronizar disponibilidad en tiempo real con esos canales.
           </p>
           <p class="text-gray-300 text-sm leading-relaxed">
             En cambio, si recibes la mayoría de reservas desde tu propia web o quieres reducir esa dependencia, Bokun añade coste variable que crece con tu éxito. Con Agenda de Reservas, cuantas más reservas recibes, más ahorro supone la cuota fija.
@@ -495,7 +470,7 @@ const schema = {
               <p class="text-sm font-medium text-gray-600 mb-1">Total máximo con WhatsApp</p>
               <p class="text-3xl font-bold text-gray-900 mb-1"><span data-price-calc="tourism_activities.monthly+addon_whatsapp.monthly">57</span>€<span class="text-base font-normal text-gray-500">/mes</span></p>
               <p class="text-xs text-gray-500 mb-4">Plan Turismo completo</p>
-              <p class="text-sm text-gray-600">Sin comisiones por reserva. Sin límite de actividades ni de guías. Sin permanencia. Comparado con Bokun a 100 reservas/mes de 50€, el ahorro supera los 600€ anuales.</p>
+              <p class="text-sm text-gray-600">Sin comisiones por reserva. Sin límite de actividades ni de guías. Sin permanencia.</p>
             </div>
             <p class="text-xs text-gray-500 mt-4">Ver <a href="/vs/bokun" class="text-blue-600 hover:underline">comparativa Bokun vs Agenda de Reservas</a> con cálculo detallado.</p>
           </div>

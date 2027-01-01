@@ -24,7 +24,7 @@
     },
     {
       "question": "¿Funciona en móvil?",
-      "answer": "Sí. Es una aplicación web responsive que se adapta a móvil, tablet y desktop. Puedes añadirla a la pantalla de inicio de tu teléfono como si fuera una app nativa."
+      "answer": "Sí. Es una aplicación web que puedes instalar en la pantalla de inicio del móvil, con notificaciones (en iPhone, iOS 16.4 o superior). No es una app nativa de App Store ni de Google Play."
     },
     {
       "question": "¿Qué soporte ofrecéis?",

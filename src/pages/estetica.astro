@@ -1,4 +1,5 @@
 ---
+import PublishedPrices from '../components/PublishedPrices.astro';
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -77,64 +78,7 @@ const schema = {
       features={features}
     />
 
-    <section class="py-16 bg-gray-50">
-      <div class="container mx-auto px-4">
-        <h2 class="text-3xl font-bold text-center mb-12">Comparativa honesta</h2>
-        <div class="overflow-x-auto">
-          <table class="w-full max-w-4xl mx-auto bg-white rounded-xl shadow-sm">
-            <thead>
-              <tr class="bg-gray-100">
-                <th class="p-4 text-left font-semibold">Característica</th>
-                <th class="p-4 text-center font-semibold text-blue-600">Agenda de Reservas</th>
-                <th class="p-4 text-center font-semibold">AgendaPro</th>
-                <th class="p-4 text-center font-semibold">Reservio</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="border-t">
-                <td class="p-4">Precio mensual</td>
-                <td class="p-4 text-center font-medium text-blue-600">%price:service_business.monthly%€ plan base</td>
-                <td class="p-4 text-center">Desde 49€</td>
-                <td class="p-4 text-center">Desde 31€</td>
-              </tr>
-              <tr class="border-t bg-gray-50">
-                <td class="p-4">Comisiones</td>
-                <td class="p-4 text-center text-green-600"><Icon icon={Check} size={16} /> Ninguna</td>
-                <td class="p-4 text-center text-green-600"><Icon icon={Check} size={16} /> Ninguna</td>
-                <td class="p-4 text-center text-green-600"><Icon icon={Check} size={16} /> Ninguna</td>
-              </tr>
-              <tr class="border-t">
-                <td class="p-4">Bonos y paquetes</td>
-                <td class="p-4 text-center text-green-600"><Icon icon={Check} size={16} /> Incluido</td>
-                <td class="p-4 text-center text-red-500"><Icon icon={X} size={16} /> No</td>
-                <td class="p-4 text-center text-yellow-500"><Icon icon={TriangleAlert} size={16} /> Básico</td>
-              </tr>
-              <tr class="border-t bg-gray-50">
-                <td class="p-4">Ficha de tratamientos</td>
-                <td class="p-4 text-center text-green-600"><Icon icon={Check} size={16} /> Completa</td>
-                <td class="p-4 text-center text-yellow-500"><Icon icon={TriangleAlert} size={16} /> Básica</td>
-                <td class="p-4 text-center text-red-500"><Icon icon={X} size={16} /> No</td>
-              </tr>
-              <tr class="border-t">
-                <td class="p-4">WhatsApp Business</td>
-                <td class="p-4 text-center text-green-600"><Icon icon={Check} size={16} /> Módulo opcional (+%price:addon_whatsapp.monthly%€/mes)</td>
-                <td class="p-4 text-center text-red-500"><Icon icon={X} size={16} /> No</td>
-                <td class="p-4 text-center text-red-500"><Icon icon={X} size={16} /> No</td>
-              </tr>
-              <tr class="border-t bg-gray-50">
-                <td class="p-4">Setup tiempo</td>
-                <td class="p-4 text-center text-blue-600">2 minutos</td>
-                <td class="p-4 text-center">Varios días</td>
-                <td class="p-4 text-center">30 minutos</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="text-center text-sm text-gray-700 mt-4">
-          *Precios actualizados marzo 2026.
-        </p>
-      </div>
-    </section>
+    <PublishedPrices vertical="services" />
 
     <Pricing />
 
@@ -154,8 +98,8 @@ const schema = {
             { href: '/guias/software-cabinas-estetica', tipo: 'Guía', titulo: 'Software para gestionar cabinas de estética', desc: 'Calendario de cabinas, bonos de sesiones y recordatorios para tratamientos.' },
             { href: '/guias/cobrar-anticipo-peluqueria', tipo: 'Guía', titulo: 'Cobrar anticipo para tratamientos', desc: 'Cómo pedir anticipo en sesiones largas para eliminar no-shows.' },
             { href: '/guias/reducir-ausencias', tipo: 'Guía', titulo: 'Cómo reducir ausencias', desc: '7 estrategias probadas para negocios de belleza y bienestar.' },
-            { href: '/vs/treatwell', tipo: 'Comparativa', titulo: 'Treatwell vs Agenda de Reservas', desc: 'Sin comisión del 20-35%: tus clientes y tus datos, siempre tuyos.' },
-            { href: '/vs/fresha', tipo: 'Comparativa', titulo: 'Fresha vs Agenda de Reservas', desc: '"Gratis" con comisión vs cuota fija: qué sale mejor para tu centro.' },
+            { href: '/vs/treatwell', tipo: 'Comparativa', titulo: 'Treatwell vs Agenda de Reservas', desc: 'Cuota mensual y comisión publicada por clientes nuevos, comparadas.' },
+            { href: '/vs/fresha', tipo: 'Comparativa', titulo: 'Fresha vs Agenda de Reservas', desc: 'Cuota por miembro del equipo frente a cuota por negocio.' },
             { href: '/vs/booksy', tipo: 'Comparativa', titulo: 'Booksy vs Agenda de Reservas', desc: 'Sin pago por profesional: precio fijo sin sorpresas al mes.' },
           ].map(({ href, tipo, titulo, desc }) => (
             <a href={href} class="group block bg-white border border-gray-200 rounded-xl p-5 hover:border-blue-300 hover:shadow-md transition-all">
