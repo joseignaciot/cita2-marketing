@@ -2,11 +2,9 @@
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
-import Icon from '../../components/Icon.astro';
-import { Download } from '@lucide/astro';
 
-const pageTitle = 'Guía Gratis: Cómo Reducir Ausencias en tu Negocio';
-const pageDescription = 'Descarga gratis nuestra guía con 7 estrategias probadas para reducir las citas perdidas. PDF gratuito, sin spam.';
+const pageTitle = 'Guía: cómo reducir ausencias y citas perdidas en tu negocio';
+const pageDescription = '7 estrategias para reducir las citas perdidas: recordatorios, confirmación, política de cancelación, anticipos y lista de espera. Guía completa y PDF sin registro.';
 const canonicalUrl = 'https://agendadereservas.com/guias/reducir-ausencias/';
 
 const schema = {
@@ -22,9 +20,9 @@ const schema = {
     },
     {
       '@type': 'Article',
-      headline: 'Cómo reducir ausencias',
+      headline: '7 estrategias para reducir ausencias',
       datePublished: '2026-01-01',
-      dateModified: '2026-06-15',
+      dateModified: '2027-01-01',
       author: { '@type': 'Organization', name: 'Agenda de Reservas', url: 'https://agendadereservas.com' },
     },
   ],
@@ -32,130 +30,63 @@ const schema = {
 ---
 
 <Layout title={pageTitle} description={pageDescription} canonicalUrl={canonicalUrl} schema={schema}>
-  <Header />
+  <div class="print:hidden"><Header /></div>
   
   <main class="pt-24">
     <!-- Hero -->
-    <section class="py-16 bg-gradient-to-br from-blue-600 to-blue-800 text-white">
+    <section class="py-16 bg-gradient-to-br from-blue-600 to-blue-800 text-white print:bg-none print:text-black print:py-4">
       <div class="container mx-auto px-4 max-w-4xl text-center">
-        <span class="inline-block px-4 py-1 bg-white/20 rounded-full text-sm mb-4 items-center gap-1.5 inline-flex">
-          <Icon icon={Download} size={16} /> Descarga Gratuita
-        </span>
         <h1 class="text-3xl md:text-5xl font-bold mb-6">
           7 estrategias para reducir ausencias
         </h1>
-        <p class="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
+        <p class="text-xl text-blue-100 mb-8 print:text-gray-700 max-w-2xl mx-auto">
           Guía práctica con tácticas para minimizar citas perdidas y maximizar ingresos.
         </p>
         
-        <div class="flex flex-wrap justify-center gap-6 text-sm">
-          <span class="flex items-center gap-2">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-            PDF de 15 páginas
-          </span>
-          <span class="flex items-center gap-2">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-            Sin spam
-          </span>
-        </div>
       </div>
     </section>
 
-    <!-- Form Section -->
+    <!-- Full guide -->
     <section class="py-16">
-      <div class="container mx-auto px-4 max-w-4xl">
-        <div class="grid md:grid-cols-2 gap-12 items-center">
-          <!-- What's inside -->
-          <div>
-            <h2 class="text-2xl font-bold text-gray-900 mb-6">¿Qué incluye la guía?</h2>
-            <ul class="space-y-4">
-              <li class="flex items-start gap-3">
-                <span class="w-8 h-8 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">1</span>
-                <div>
-                  <h3 class="font-semibold text-gray-900">El problema real de las ausencias</h3>
-                  <p class="text-sm text-gray-600">Por qué los clientes no vienen y cómo identificarlo</p>
-                </div>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="w-8 h-8 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">2</span>
-                <div>
-                  <h3 class="font-semibold text-gray-900">Recordatorios que funcionan</h3>
-                  <p class="text-sm text-gray-600">Qué decir, cuándo enviarlo, por qué canal</p>
-                </div>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="w-8 h-8 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">3</span>
-                <div>
-                  <h3 class="font-semibold text-gray-900">Depósitos sin perder clientes</h3>
-                  <p class="text-sm text-gray-600">Cómo pedir señal sin que el cliente se vaya</p>
-                </div>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="w-8 h-8 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">4</span>
-                <div>
-                  <h3 class="font-semibold text-gray-900">Lista de espera inteligente</h3>
-                  <p class="text-sm text-gray-600">Convierte cancelaciones en ingresos</p>
-                </div>
-              </li>
-            </ul>
-          </div>
-          
-          <!-- Form -->
-          <div class="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
-            <h3 class="text-xl font-bold text-gray-900 mb-2">Descarga tu guía gratis</h3>
-            <p class="text-gray-600 text-sm mb-6">Te enviamos el PDF inmediatamente por email.</p>
-            
-            <form class="space-y-4" action="https://agendadereservas.com/api/lead-magnet" method="POST">
-              <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Nombre</label>
-                <input 
-                  type="text" 
-                  name="name" 
-                  required
-                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                  placeholder="Tu nombre"
-                />
-              </div>
-              
-              <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
-                <input 
-                  type="email" 
-                  name="email" 
-                  required
-                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                  placeholder="tu@email.com"
-                />
-              </div>
-              
-              <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Tipo de negocio</label>
-                <select name="business_type" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-                  <option value="">Selecciona...</option>
-                  <option value="peluqueria">Peluquería</option>
-                  <option value="estetica">Estética / Spa</option>
-                  <option value="dentista">Dentista</option>
-                  <option value="fisioterapia">Fisioterapia</option>
-                  <option value="restaurante">Restaurante</option>
-                  <option value="turismo">Turismo / Actividades</option>
-                  <option value="otro">Otro</option>
-                </select>
-              </div>
-              
-              <button type="submit" class="btn-primary w-full">
-                Descargar guía gratis →
-              </button>
-            </form>
-            
-            <p class="text-xs text-gray-400 mt-4 text-center">
-              Respetamos tu privacidad. Sin spam, solo contenido útil.
-            </p>
-          </div>
-        </div>
+      <div class="container mx-auto px-4 max-w-3xl">
+        <p class="text-gray-700 mb-10 print:hidden">Aquí tienes la guía completa. Si prefieres guardarla o imprimirla, <a href="/guias/reducir-ausencias.pdf" class="text-blue-700 underline">descarga el PDF</a>, sin registro.</p>
+        <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-4">1. Mide el problema antes de tocar nada</h2>
+        <p class="text-gray-700 mb-4 leading-relaxed">Apunta durante un mes cada cita perdida: día, hora, servicio, canal por el que se reservó y si el cliente era nuevo. Sin ese registro no sabrás si lo que cambias funciona.</p>
+        <p class="text-gray-700 mb-4 leading-relaxed">Calcula el coste con tus propios números: citas perdidas al mes multiplicadas por tu ticket medio. Separa las ausencias sin aviso de las cancelaciones de última hora, porque se corrigen de forma distinta.</p>
+        <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-4">2. Pide los datos de contacto al reservar</h2>
+        <p class="text-gray-700 mb-4 leading-relaxed">Un recordatorio solo sirve si llega. Pide email y teléfono al reservar y revisa que estén bien escritos.</p>
+        <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-4">3. Envía recordatorios automáticos</h2>
+        <p class="text-gray-700 mb-4 leading-relaxed">Un mensaje el día anterior da margen para cambiar la cita; uno unas horas antes evita el olvido del mismo día. Incluye fecha, hora, dirección y cómo cancelar.</p>
+        <ul class="list-disc pl-5 space-y-2 text-gray-700 mb-4">
+          <li>«Hola, te recordamos tu cita mañana a las 10:00. Si no puedes venir, cancela o cambia desde este enlace.»</li>
+          <li>El email está incluido en el plan base de Agenda de Reservas; WhatsApp y SMS son módulos de pago.</li>
+        </ul>
+        <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-4">4. Pon fácil cancelar y cambiar la cita</h2>
+        <p class="text-gray-700 mb-4 leading-relaxed">Quien no puede venir y tiene que llamar en horario de apertura muchas veces no llama. Un enlace para cancelar o cambiar convierte una ausencia en un hueco que puedes volver a vender.</p>
+        <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-4">5. Escribe una política de cancelación corta</h2>
+        <p class="text-gray-700 mb-4 leading-relaxed">Di con cuánta antelación hay que avisar y qué pasa si no se avisa. Muéstrala antes de confirmar la reserva, no después.</p>
+        <ul class="list-disc pl-5 space-y-2 text-gray-700 mb-4">
+          <li>Un plazo concreto (por ejemplo, 24 horas).</li>
+          <li>La consecuencia: pérdida del anticipo, cargo o necesidad de pagar por adelantado la próxima vez.</li>
+          <li>Una excepción clara para imprevistos justificados.</li>
+        </ul>
+        <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-4">6. Usa anticipo o garantía donde más duele</h2>
+        <p class="text-gray-700 mb-4 leading-relaxed">No hace falta pedir señal en todo. Empieza por los servicios largos o caros, los horarios más demandados, los grupos y quien ya ha faltado. Explica por qué la pides y cuándo se devuelve.</p>
+        <p class="text-gray-700 mb-4 leading-relaxed">En Agenda de Reservas el cobro de anticipos y garantías requiere el módulo de Cobros Online.</p>
+        <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-4">7. Ten una lista de espera y revisa cada mes</h2>
+        <p class="text-gray-700 mb-4 leading-relaxed">Cuando alguien cancela, avisa a quien quería ese hueco. Al cerrar el mes, mira en qué días, horas y servicios se concentran las ausencias y aplica ahí la medida siguiente, una cada vez.</p>
+        <p class="text-gray-700 mt-10 print:hidden">Sigue con la <a href="/guias/cobrar-anticipo-peluqueria/" class="text-blue-700 underline">guía para cobrar un anticipo</a>, mira los <a href="/precios/" class="text-blue-700 underline">precios</a> o cómo funciona el <a href="/whatsapp/" class="text-blue-700 underline">módulo de WhatsApp</a>.</p>
       </div>
     </section>
 
   </main>
   
-  <Footer />
+  <div class="print:hidden"><Footer /></div>
 </Layout>
+
+<style is:global>
+  /* The downloadable PDF is this page printed: keep only the guide. */
+  @media print {
+    .fixed, [style*="position: fixed"], [style*="position:fixed"] { display: none !important; }
+  }
+</style>
