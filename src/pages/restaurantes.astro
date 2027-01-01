@@ -16,6 +16,23 @@ import Icon from '../components/Icon.astro';
 import { Check, X, UtensilsCrossed, ClipboardList, CalendarDays } from '@lucide/astro';
 const { pageTitle, pageDescription, aiDescription, heroTitle, heroSubtitle, features: restaurantFeatures, faqs: restaurantFAQs } = content;
 
+// Del alta al servicio. Cada paso describe una pantalla que existe en la aplicación.
+const steps = [
+  { title: 'Crea tu cuenta', desc: 'Regístrate y elige «Restaurante» como tipo de negocio. Tienes 15 días de prueba, sin tarjeta.' },
+  { title: 'Monta tu sala', desc: 'Da de alta zonas y mesas con su capacidad, colócalas en el plano y define qué mesas se pueden unir para grupos grandes.' },
+  { title: 'Define tus turnos', desc: 'Para cada día de la semana: hora de inicio y fin, duración de la mesa y, si quieres, un máximo de comensales por franja.' },
+  { title: 'Comparte tu enlace', desc: 'Ponlo en tu ficha de Google o en Instagram. El comensal elige personas, fecha, zona y hora, y recibe un email de confirmación.' },
+  { title: 'Antes del servicio', desc: 'Los recordatorios salen por email y el panel del día muestra quién llega y qué queda por resolver, como los grupos sin mesa.' },
+  { title: 'Durante el servicio', desc: 'En el plano en vivo ves mesas libres, ocupadas y reservadas, y sientas a quien llega sin reserva con el walk-in rápido.' },
+];
+
+const pricingModels = [
+  { aspect: 'Cómo se calcula', commission: 'Por cada comensal que llega a través de la plataforma, según tu contrato.', flat: 'Una cuota de %price:restaurant.monthly%€ al mes más IVA.' },
+  { aspect: 'Si llegan más comensales', commission: 'La comisión total sube con cada uno.', flat: 'La cuota no cambia.' },
+  { aspect: 'Qué puedes prever', commission: 'El coste depende de cuántos comensales lleguen ese mes.', flat: 'La misma cuota cada mes; los módulos opcionales se contratan aparte.' },
+  { aspect: 'Comensales nuevos', commission: 'Un marketplace puede traerte gente que aún no te conoce.', flat: 'No es un marketplace: las reservas online entran por tu propio enlace.' },
+];
+
 const canonicalUrl = 'https://agendadereservas.com/restaurantes/';
 
 const schema = {
@@ -81,6 +98,56 @@ const schema = {
       subtitle="Funcionalidades diseñadas específicamente para restaurantes."
       features={restaurantFeatures}
     />
+
+    <section class="section-apple bg-gray-50 border-t border-gray-100" id="como-funciona">
+      <div class="container-apple">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-3">Cómo funciona: de la configuración al servicio</h2>
+          <p class="text-gray-600">Lo que haces para empezar a recibir reservas y cómo las gestionas después en sala.</p>
+        </div>
+        <ol class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
+          {steps.map(({ title, desc }, i) => (
+            <li class="bg-white border border-gray-200 rounded-xl p-5">
+              <p class="text-xs text-blue-600 font-medium mb-1 uppercase tracking-wide">Paso {i + 1}</p>
+              <h3 class="font-semibold text-gray-900 mb-1">{title}</h3>
+              <p class="text-sm text-gray-600">{desc}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section-apple bg-white" id="cuota-fija-o-comision">
+      <div class="container-apple max-w-4xl">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-3">Cuota fija o comisión por comensal</h2>
+          <p class="text-gray-600">Son dos formas de pagar un sistema de reservas. Con la comisión, el coste crece con cada comensal; con la cuota, no.</p>
+        </div>
+        <div class="overflow-x-auto bg-white rounded-xl border border-gray-200">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="bg-gray-100">
+                <th scope="col" class="p-3 sm:p-4 text-left"><span class="sr-only">Aspecto</span></th>
+                <th scope="col" class="p-3 sm:p-4 text-left">Comisión por comensal</th>
+                <th scope="col" class="p-3 sm:p-4 text-left">Agenda de Reservas (cuota fija)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {pricingModels.map(({ aspect, commission, flat }) => (
+                <tr class="border-t align-top">
+                  <th scope="row" class="p-3 sm:p-4 text-left font-semibold">{aspect}</th>
+                  <td class="p-3 sm:p-4 text-gray-700">{commission}</td>
+                  <td class="p-3 sm:p-4 bg-blue-50">{flat}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-gray-600 mt-6 text-center">
+          TheFork indica una comisión basada en un porcentaje del ticket medio por cliente y no publica el importe. Para saber qué te cuesta, revisa tu contrato y tus facturas y compáralo con una cuota fija. Lo explicamos en la <a href="/vs/thefork/" class="text-blue-700 underline">comparativa con TheFork</a>.
+        </p>
+      </div>
+    </section>
 
     <!-- Comparativa real verificada -->
     <PublishedPrices vertical="restaurant" id="comparativa" />
