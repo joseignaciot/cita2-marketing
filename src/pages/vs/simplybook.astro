@@ -42,6 +42,12 @@ const page = {
       '49,9 €',
     ],
   ],
+  migration: true,
+  sections: [
+    {"heading": "Límites por plan frente a una cuota única", "paragraphs": ["SimplyBook.me publica varios planes que se diferencian, entre otras cosas, por el número de reservas y de profesionales. Conviene mirar no solo el plan que te vale hoy, sino el que necesitarás en los meses de más trabajo.", "Agenda de Reservas tiene un plan por tipo de negocio, con reservas y usuarios ilimitados. Lo que se paga aparte son módulos concretos: WhatsApp, SMS, cobros online, asistente y facturación."]},
+    {"heading": "Qué entra en el plan base", "items": ["Reservas online ilimitadas, página propia y widget.", "Calendario con vista diaria, semanal y mensual.", "Ficha de clientes, importación desde CSV y exportación.", "Recordatorios y confirmaciones por email.", "Encuestas de satisfacción e informes de actividad."]},
+    {"heading": "Cuándo tiene más sentido SimplyBook.me", "paragraphs": ["Si haces pocas reservas al mes y trabajas sin equipo, sus planes Free o Básico cuestan menos que nuestra cuota. La diferencia aparece cuando creces en volumen o en personas."]},
+  ],
   chooseThem: [
     'Tienes muy pocas reservas y te basta un plan gratuito.',
     'Un plan de entrada más barato cubre tus límites.',
@@ -54,6 +60,8 @@ const page = {
   faqs: [
     { q: '¿SimplyBook.me tiene plan gratuito?', a: 'Sí, publica un plan Free con 10 reservas y 1 proveedor.' },
     { q: '¿Es Agenda de Reservas más barata que SimplyBook.me?', a: `No siempre. SimplyBook.me publica un plan Básico de 13,9 € al mes, inferior a nuestros ${plan.monthly} €. La diferencia está en los límites de cada plan.` },
+    {"q": "¿Agenda de Reservas limita el número de reservas?", "a": "No. El plan base no limita reservas ni usuarios."},
+    {"q": "¿Puedo traer mis clientes?", "a": "Sí, con un fichero CSV con nombre, apellidos, teléfono y email. El historial de citas no se importa."},
   ],
   related: [
     { href: '/peluquerias/', label: 'software para peluquerías' },

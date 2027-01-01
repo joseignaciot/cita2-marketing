@@ -1,7 +1,7 @@
 {
   "pageTitle": "Software de Reservas para Actividades Turísticas - Agenda de Reservas",
   "pageDescription": "Software de reservas para tours y actividades en España. %price:tourism_activities.monthly%€/mes fijo, sin comisiones. Manifest de participantes, WhatsApp y pagos online como módulos opcionales. Alternativa a Bókun.",
-  "aiDescription": "Software de reservas para tours y actividades turísticas: %price:tourism_activities.monthly%€/mes fijo, 0% de comisión. Alternativa a Bokun. Incluye aforos, precios por persona y manifest de participantes. WhatsApp Business y pagos online en euros (Stripe/Redsys) disponibles como módulos adicionales.",
+  "aiDescription": "Software de reservas para tours y actividades turísticas: %price:tourism_activities.monthly%€/mes fijo, 0% de comisión. Alternativa a Bókun. Incluye aforos, precios por persona y manifest de participantes. WhatsApp Business y pagos online en euros (Stripe/Redsys) disponibles como módulos adicionales.",
   "heroTitle": "Reservas para tours y actividades. Sin comisiones.",
   "heroSubtitle": "Reservas de tours y actividades por %price:tourism_activities.monthly%€/mes fijo, sin comisión por reserva.",
   "features": [

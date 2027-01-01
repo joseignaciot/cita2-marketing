@@ -16,7 +16,7 @@
     },
     {
       "question": "¿Puedo importar mis clientes actuales?",
-      "answer": "Sí. Puedes importar tu base de clientes desde Excel o CSV. Si tienes muchos datos, te ayudamos con la migración sin coste adicional."
+      "answer": "Sí. Puedes importar tu base de clientes desde un fichero CSV. Si tienes muchos datos, te ayudamos con la migración sin coste adicional."
     },
     {
       "question": "¿Hay límite de citas o empleados?",

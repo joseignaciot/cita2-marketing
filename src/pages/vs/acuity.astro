@@ -41,6 +41,12 @@ const page = {
       '36',
     ],
   ],
+  migration: true,
+  sections: [
+    {"heading": "Qué cambia al pasar de un calendario a una agenda de negocio", "paragraphs": ["En Acuity el número de calendarios depende del plan que contratas: 1, 6 o 36 según su página de precios. En Agenda de Reservas la cuota es por negocio y no limita los usuarios, así que incorporar a una persona al equipo no te obliga a cambiar de plan.", "Cada persona tiene su agenda, sus horarios y sus bloqueos de vacaciones, y cada servicio su duración. El cliente puede elegir con quién reserva, o puedes ocultar el selector y asignarlo tú."]},
+    {"heading": "Lo que usarás en el día a día", "items": ["Página de reservas propia y widget para insertar en tu web.", "Ficha de cliente con historial de citas y notas.", "Recordatorios por email incluidos; WhatsApp y SMS como módulos de pago.", "Tiempo de margen entre citas y marcado de no presentados, que libera la hora.", "Estadísticas de citas e ingresos y exportación de tus datos."]},
+    {"heading": "Cómo comparar los precios sin engañarte", "paragraphs": ["Acuity publica en dólares y sin indicar el IVA; nosotros en euros y sin IVA. Antes de decidir, convierte al cambio del día, añade los impuestos que te correspondan y compara con el mismo número de calendarios y la misma forma de pago, mensual o anual."]},
+  ],
   chooseThem: [
     'Trabajas en inglés y prefieres facturar en dólares.',
     'Te basta un calendario en el plan de entrada.',
@@ -53,6 +59,8 @@ const page = {
   faqs: [
     { q: '¿Cuánto cuesta Acuity Scheduling?', a: 'Publica Starter a 16 USD, Standard a 27 USD y Premium a 55 USD al mes con pago anual; con pago mensual, 20, 34 y 69 USD.' },
     { q: '¿Agenda de Reservas incluye WhatsApp?', a: `No en el plan base. WhatsApp es un módulo de pago de ${whatsapp} € al mes y las tarifas por mensaje de Meta van aparte.` },
+    {"q": "¿Puedo importar mis clientes desde Acuity?", "a": "Puedes importar un fichero CSV con nombre, apellidos, teléfono y email. El historial de citas no se importa."},
+    {"q": "¿Necesito tarjeta para probar Agenda de Reservas?", "a": "No. La prueba dura 15 días y no pide tarjeta."},
   ],
   related: [
     { href: '/peluquerias/', label: 'software para peluquerías' },

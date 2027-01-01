@@ -38,6 +38,12 @@ const page = {
     { label: 'Cliente recurrente o reserva desde tu web', theirs: 'Sin comisión', ours: 'Sin comisión' },
   ],
   costNote: 'Con facturación anual, el plan Starter de Treatwell puede salir más barato que nuestra cuota.',
+  migration: true,
+  sections: [
+    {"heading": "Cuándo se paga la comisión", "paragraphs": ["Según la página de precios de Treatwell, la comisión del 25 % + IVA se aplica solo a la primera reserva de un cliente nuevo que llega por su marketplace. No se paga en clientes recurrentes ni en reservas desde tu web o redes. Por eso, lo que te cueste depende de cuántos clientes nuevos te traiga.", "Para calcularlo, multiplica tus clientes nuevos del marketplace al mes por el importe medio de su primer servicio y por el 25 %, y súmale la cuota."]},
+    {"heading": "Lo que ofrece Agenda de Reservas a cambio", "items": ["Una cuota fija por negocio, sin comisión por reservas.", "Página de reservas y widget a tu nombre.", "Ficha de cliente con historial, en tu propio sistema.", "Recordatorios por email; WhatsApp como módulo de pago.", "Usuarios ilimitados."]},
+    {"heading": "Usar las dos a la vez", "paragraphs": ["No son excluyentes. Puedes mantener Treatwell para captar y dirigir a quien ya es cliente a tu enlace propio. Si trabajas con ambas, decide en cuál llevas la agenda principal para no dar dos veces la misma hora."]},
+  ],
   chooseThem: [
     'Necesitas que un marketplace te traiga clientes nuevos.',
     'Te compensa pagar una comisión solo por la primera visita de esos clientes.',
@@ -50,6 +56,7 @@ const page = {
   faqs: [
     { q: '¿Treatwell cobra comisión en todas las reservas?', a: 'No. Según su página de precios, el 25 % + IVA se aplica solo a la primera reserva de un cliente nuevo que llega por el marketplace. Los clientes recurrentes y las reservas desde tu web o redes no pagan comisión.' },
     { q: '¿Treatwell tiene cuota mensual?', a: 'Sí. Publica un plan Starter de 29 € al mes o desde 149 € al año, y un plan Advanced de 49 € al mes o desde 249 € al año, sujetos a IVA.' },
+    {"q": "¿Se sincroniza Agenda de Reservas con Treatwell?", "a": "No anunciamos ninguna integración con Treatwell."},
   ],
   related: [
     { href: '/peluquerias/', label: 'software para peluquerías' },

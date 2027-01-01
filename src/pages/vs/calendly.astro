@@ -33,6 +33,12 @@ const page = {
       '16 USD por usuario/mes',
     ],
   ],
+  migration: true,
+  sections: [
+    {"heading": "Reuniones frente a servicios con cita", "paragraphs": ["Calendly se usa sobre todo para coordinar reuniones: compartes un enlace y la otra persona elige un hueco. Un negocio que atiende en persona suele necesitar además una carta de servicios con duración y precio, varias agendas de equipo y una ficha por cliente.", "Si tu caso es el primero, una herramienta de reuniones te puede bastar. Si es el segundo, esto es lo que ofrece Agenda de Reservas."]},
+    {"heading": "Pensado para un local que atiende clientes", "items": ["Servicios agrupados por categoría, cada uno con su duración y su precio.", "Varias sillas, cabinas, profesionales o salas en un mismo panel.", "El cliente reserva 24 horas al día desde tu página y puede elegir profesional.", "Ficha de cliente con historial, notas y etiquetas.", "Facturación a tus clientes como módulo opcional."]},
+    {"heading": "Cómo se calcula la cuota", "paragraphs": ["Calendly cobra por usuario y mes en sus planes de pago. Agenda de Reservas cobra una cuota por negocio con usuarios ilimitados. Con una sola persona que solo agenda reuniones, Calendly puede salir más barato, sobre todo con su plan gratuito."]},
+  ],
   chooseThem: [
     'Solo necesitas agendar reuniones uno a uno.',
     'Te basta su plan gratuito.',
@@ -45,6 +51,8 @@ const page = {
   faqs: [
     { q: '¿Calendly cobra por usuario?', a: 'Sí. Sus planes Standard y Teams publican un precio por usuario: 10 y 16 USD al mes.' },
     { q: '¿Agenda de Reservas cobra por usuario?', a: `No. Son ${plan.monthly} € al mes por negocio, sin IVA, con usuarios ilimitados.` },
+    {"q": "¿Agenda de Reservas sirve para reuniones online?", "a": "Está pensada para citas y reservas de negocios de servicios, restaurantes y actividades. Para agendar reuniones internas o comerciales, Calendly encaja mejor."},
+    {"q": "¿Puedo importar mis contactos?", "a": "Puedes importar clientes desde un fichero CSV con nombre, apellidos, teléfono y email."},
   ],
   related: [
     { href: '/peluquerias/', label: 'software para peluquerías' },

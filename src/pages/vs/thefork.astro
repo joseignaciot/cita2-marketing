@@ -34,6 +34,12 @@ const page = {
       'No publicado',
     ],
   ],
+  migration: true,
+  sections: [
+    {"heading": "Qué mirar en tu factura de TheFork", "paragraphs": ["TheFork no publica el porcentaje, así que la única cifra fiable es la de tu contrato. Suma lo facturado en los últimos meses, divídelo entre los comensales que llegaron por la plataforma y compáralo con una cuota fija. Revisa también la permanencia y el preaviso antes de cambiar nada."]},
+    {"heading": "Reservas directas para tu sala", "items": ["Página de reservas y widget a nombre de tu restaurante, sin comisión por comensal.", "Plano de sala con mesas libres, ocupadas y reservadas.", "Turnos de comida y cena con horarios y capacidad propios.", "Lista de espera y cambio de fecha, hora o comensales desde el enlace del cliente.", "Resumen antes del servicio, estadísticas de comensales y carta digital."]},
+    {"heading": "Convivir mientras haces la transición", "paragraphs": ["Puedes seguir en TheFork para que te descubran y pasar tus clientes habituales a la reserva directa: enlace en tu ficha de Google, en Instagram y en la cuenta. Vigila el aforo de cada canal para no aceptar la misma mesa dos veces."]},
+  ],
   chooseThem: [
     'Quieres que un marketplace te traiga comensales nuevos.',
     'La comisión de tu contrato te compensa por el tráfico que recibes.',
@@ -46,6 +52,8 @@ const page = {
   faqs: [
     { q: '¿Cuánto cobra TheFork por comensal?', a: 'TheFork no publica el importe: indica una comisión basada en un porcentaje del ticket medio por cliente. Consulta tu contrato.' },
     { q: '¿Puedo usar las dos cosas a la vez?', a: 'Sí. Puedes mantener TheFork para captar clientes y usar Agenda de Reservas para las reservas directas desde tu web.' },
+    {"q": "¿Puedo importar mis clientes?", "a": "Puedes importar un CSV con nombre, apellidos, teléfono y email, siempre que tengas derecho a usar esos datos."},
+    {"q": "¿Hay permanencia en Agenda de Reservas?", "a": "No. Cancelas desde tu panel y la suscripción se detiene al final del periodo pagado."},
   ],
   related: [
     { href: '/restaurantes/', label: 'software para restaurantes' },

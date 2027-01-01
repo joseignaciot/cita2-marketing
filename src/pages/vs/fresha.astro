@@ -36,6 +36,12 @@ const page = {
     { label: '5 personas', theirs: '64,75 €/mes', ours: `${plan.monthly} €/mes` },
   ],
   costNote: 'Cuotas mensuales sin IVA y sin módulos ni extras. Trabajando solo, Fresha es más barato; con 3 o más personas, la cuota por negocio cuesta menos.',
+  migration: true,
+  sections: [
+    {"heading": "Dos formas de cobrar la misma agenda", "paragraphs": ["Fresha publica una cuota que crece con cada miembro del equipo. Agenda de Reservas cobra por negocio. Por eso el resultado depende casi por completo de cuántas personas atienden: con una o dos, compara con calma; a partir de tres, la cuota por negocio cuesta menos con las cifras publicadas."]},
+    {"heading": "Lo que gestionas con Agenda de Reservas", "items": ["Agenda por profesional, con horarios, bloqueos y margen entre citas.", "Servicios por categoría, con duración y precio, y precios ocultos al cliente si lo prefieres.", "Ficha de cliente con historial de servicios y notas.", "Anticipos y pago online con Stripe o Redsys, con el módulo de Cobros Online."]},
+    {"heading": "Marketplace o canal propio", "paragraphs": ["Un marketplace puede traerte gente que no te conocía. Agenda de Reservas no es un marketplace: da una página de reservas a tu nombre para que quien ya te conoce reserve sin pasar por un listado donde aparecen otros negocios. Muchos negocios empiezan por ahí: poner el enlace en Google, Instagram y WhatsApp."]},
+  ],
   chooseThem: [
     'Trabajas sin equipo y quieres la cuota más baja.',
     'Quieres aparecer en el marketplace de Fresha.',
@@ -49,6 +55,7 @@ const page = {
     { q: '¿Fresha es gratis en España?', a: 'No. Su página de precios publica 19,95 € al mes para autónomos y 12,95 € al mes por miembro del equipo, sin IVA.' },
     { q: '¿Fresha cobra comisión por clientes nuevos en España?', a: 'Según el centro de ayuda de Fresha, la tarifa por cliente nuevo del marketplace se aplica en 16 países y España no está entre ellos.' },
     { q: '¿Qué sale más barato para un equipo de 3?', a: `Fresha: 38,85 € al mes (3 × 12,95 €). Agenda de Reservas: ${plan.monthly} € al mes. Ambas cifras sin IVA ni extras.` },
+    {"q": "¿Agenda de Reservas tiene marketplace?", "a": "No. Los clientes reservan en la página o el widget de tu negocio."},
   ],
   related: [
     { href: '/peluquerias/', label: 'software para peluquerías' },

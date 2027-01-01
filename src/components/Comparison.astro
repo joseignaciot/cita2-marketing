@@ -25,13 +25,17 @@ interface Props {
   chooseThem: string[];
   chooseUs: string[];
   faqs: { q: string; a: string }[];
+  /** Page-specific explanation. Only facts about our app or ones sourced above. */
+  sections?: { heading: string; paragraphs?: string[]; items?: string[] }[];
+  /** Adds the shared client migration steps. */
+  migration?: boolean;
   plan?: 'service_business' | 'restaurant';
   related?: { href: string; label: string }[];
 }
 
 const {
   slug, name, title, description, h1, intro, sources, priceNote, priceHead, priceRows,
-  costRows = [], costNote, chooseThem, chooseUs, faqs, plan = 'service_business', related = [],
+  costRows = [], costNote, chooseThem, chooseUs, faqs, plan = 'service_business', related = [], sections = [], migration = false,
 } = Astro.props;
 
 const our = prices[plan];
@@ -147,6 +151,31 @@ const schema = {
             </table>
           </div>
           {costNote && <p class="text-sm text-gray-600 mt-4">{costNote}</p>}
+        </div>
+      </section>
+    )}
+
+    {sections.length > 0 && (
+      <section class="section-apple bg-white border-t border-gray-100">
+        <div class="container-apple max-w-3xl mx-auto space-y-10">
+          {sections.map((s) => (
+            <div>
+              <h2 class="text-2xl font-bold text-gray-900 mb-4">{s.heading}</h2>
+              {s.paragraphs?.map((p) => <p class="text-gray-700 leading-relaxed mb-3">{p}</p>)}
+              {s.items && <ul class="space-y-2 text-gray-700 list-disc pl-5">{s.items.map((i) => <li>{i}</li>)}</ul>}
+            </div>
+          ))}
+          {migration && (
+            <div>
+              <h2 class="text-2xl font-bold text-gray-900 mb-4">Cómo pasar tus clientes desde {name}</h2>
+              <ol class="space-y-2 text-gray-700 list-decimal pl-5">
+                <li>Exporta tu lista de clientes desde {name} en formato CSV, si tu plan lo permite; si no, pídesela a su soporte.</li>
+                <li>En Agenda de Reservas, descarga la plantilla e importa el fichero CSV desde la sección de clientes (nombre, apellidos, teléfono y email).</li>
+                <li>Crea tus servicios, horarios y equipo, y haz una reserva de prueba antes de publicar tu enlace.</li>
+              </ol>
+              <p class="text-gray-700 mt-3">La importación trae la ficha de contacto de cada cliente, no su historial de citas. Antes de dar de baja la otra herramienta, revisa tus condiciones de permanencia y guarda una copia de tus datos.</p>
+            </div>
+          )}
         </div>
       </section>
     )}

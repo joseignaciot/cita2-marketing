@@ -58,6 +58,12 @@ const page = {
     { label: '5 usuarios', theirs: '40 €/mes (Gold)', ours: `${plan.monthly} €/mes` },
   ],
   costNote: 'Facturación mensual, sin impuestos. Koibox tiene planes más baratos que el nuestro (Free y Lite) con menos funciones o usuarios.',
+  migration: true,
+  sections: [
+    {"heading": "Qué comparar además de la cuota", "paragraphs": ["Koibox y Agenda de Reservas tienen cuotas parecidas para un equipo pequeño, así que la decisión suele estar en cómo se cuentan los usuarios y en qué plan entra cada función. Con Koibox, las reservas online empiezan en el plan Basic; en Agenda de Reservas están en el plan base."]},
+    {"heading": "Lo que incluye nuestro plan base", "items": ["Reservas online, página propia y widget.", "Usuarios ilimitados, cada uno con su agenda.", "Ficha de clientes con historial y notas.", "Recordatorios por email y encuestas de satisfacción.", "Dashboard de citas e ingresos y exportación de datos."]},
+    {"heading": "Si vienes de un Kit Digital", "paragraphs": ["Si contrataste tu software actual con una subvención, comprueba en tu acuerdo la duración comprometida y los requisitos de justificación antes de cambiar. Es una condición de tu contrato y de la ayuda, no de ninguna de las dos herramientas."]},
+  ],
   chooseThem: [
     'Trabajas sin equipo y te basta un plan Free o Lite.',
     'Ya usas Koibox y sus funciones cubren tu negocio.',
@@ -70,6 +76,7 @@ const page = {
   faqs: [
     { q: '¿Koibox tiene prueba gratuita?', a: 'Sí, publica 15 días de prueba gratuita, además de un plan Free.' },
     { q: '¿Qué cuesta más para un equipo de 3?', a: `Koibox Basic cuesta 30 € al mes con 3 usuarios y Agenda de Reservas ${plan.monthly} € al mes: prácticamente lo mismo.` },
+    {"q": "¿Puedo importar mis clientes desde Koibox?", "a": "Sí, si los exportas a CSV: nombre, apellidos, teléfono y email. El historial de citas no se importa."},
   ],
   related: [
     { href: '/peluquerias/', label: 'software para peluquerías' },
