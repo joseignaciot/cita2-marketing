@@ -1,12 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Loaded after global.css, which already builds Tailwind: no @tailwind directives here.
+   `body :where()` keeps these below Tailwind utilities, like the former components layer. */
 
 /* Apple-Style Design System */
 
-@layer base {
   :root {
     /* Colors - Apple Inspired */
     --color-primary: #0071E3;
@@ -60,11 +56,9 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-}
 
-@layer components {
   /* Apple-Style Buttons */
-  .btn-apple {
+  body :where(.btn-apple), body :where(.btn-apple-primary), body :where(.btn-apple-secondary) {
     @apply inline-flex items-center justify-center font-medium transition-all duration-300;
     padding: 14px 28px;
     border-radius: 980px; /* Apple pill shape */
@@ -72,33 +66,31 @@
     letter-spacing: -0.01em;
   }
   
-  .btn-apple-primary {
-    @apply btn-apple;
+  body :where(.btn-apple-primary) {
     background: var(--color-primary);
     color: white;
     box-shadow: 0 4px 16px rgba(0, 113, 227, 0.3);
   }
   
-  .btn-apple-primary:hover {
+  body :where(.btn-apple-primary):hover {
     background: var(--color-primary-dark);
     transform: scale(1.02);
     box-shadow: 0 6px 24px rgba(0, 113, 227, 0.4);
   }
   
-  .btn-apple-secondary {
-    @apply btn-apple;
+  body :where(.btn-apple-secondary) {
     background: rgba(0, 113, 227, 0.08);
     color: var(--color-primary);
     border: 1px solid transparent;
   }
   
-  .btn-apple-secondary:hover {
+  body :where(.btn-apple-secondary):hover {
     background: rgba(0, 113, 227, 0.12);
     border-color: var(--color-primary);
   }
   
   /* Apple-Style Cards */
-  .card-apple {
+  body :where(.card-apple) {
     @apply transition-all duration-500;
     background: var(--color-surface);
     border-radius: var(--radius-lg);
@@ -106,52 +98,52 @@
     border: 1px solid rgba(0, 0, 0, 0.04);
   }
   
-  .card-apple:hover {
+  body :where(.card-apple):hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow-lg);
   }
   
   /* Section spacing - Generous */
-  .section-apple {
+  body :where(.section-apple) {
     padding-top: var(--space-2xl);
     padding-bottom: var(--space-2xl);
   }
   
-  .section-apple-sm {
+  body :where(.section-apple-sm) {
     padding-top: var(--space-xl);
     padding-bottom: var(--space-xl);
   }
   
   /* Container - Constrained */
-  .container-apple {
+  body :where(.container-apple) {
     @apply mx-auto px-6;
     max-width: 1200px;
   }
   
   /* Typography - Apple style */
-  .text-display {
+  body :where(.text-display) {
     font: var(--font-display);
     letter-spacing: -0.02em;
     line-height: 1.05;
   }
   
-  .text-headline {
+  body :where(.text-headline) {
     font: var(--font-headline);
     letter-spacing: -0.02em;
     line-height: 1.1;
   }
   
-  .text-title {
+  body :where(.text-title) {
     font: var(--font-title);
     letter-spacing: -0.01em;
   }
   
-  .text-body {
+  body :where(.text-body) {
     font: var(--font-body);
     color: var(--color-text-secondary);
   }
   
-  .text-caption {
+  body :where(.text-caption) {
     font: var(--font-caption);
     color: var(--color-text-secondary);
   }
@@ -165,77 +157,77 @@
   }
   
   /* Subtle gradients */
-  .gradient-subtle {
+  body :where(.gradient-subtle) {
     background: linear-gradient(180deg, #FAFAFA 0%, #F5F5F7 100%);
   }
   
-  .gradient-hero {
+  body :where(.gradient-hero) {
     background: radial-gradient(ellipse at top, rgba(0, 113, 227, 0.08) 0%, transparent 50%),
                 linear-gradient(180deg, #FAFAFA 0%, #FFFFFF 100%);
   }
   
   /* Animations - Smooth */
-  .animate-fade-up {
+  body :where(.animate-fade-up) {
     animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     opacity: 0;
     transform: translateY(30px);
   }
   
-  .animate-fade-in {
+  body :where(.animate-fade-in) {
     animation: fadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     opacity: 0;
   }
   
-  .animate-scale-in {
+  body :where(.animate-scale-in) {
     animation: scaleIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     opacity: 0;
     transform: scale(0.95);
   }
   
   /* Stagger delays */
-  .delay-100 { animation-delay: 0.1s; }
-  .delay-200 { animation-delay: 0.2s; }
-  .delay-300 { animation-delay: 0.3s; }
-  .delay-400 { animation-delay: 0.4s; }
-  .delay-500 { animation-delay: 0.5s; }
+  body :where(.delay-100) { animation-delay: 0.1s; }
+  body :where(.delay-200) { animation-delay: 0.2s; }
+  body :where(.delay-300) { animation-delay: 0.3s; }
+  body :where(.delay-400) { animation-delay: 0.4s; }
+  body :where(.delay-500) { animation-delay: 0.5s; }
   
   /* Scroll-triggered animations */
-  .scroll-animate {
+  body :where(.scroll-animate) {
     opacity: 0;
     transform: translateY(40px);
     transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
   }
   
-  .scroll-animate.visible {
+  body :where(.scroll-animate).visible {
     opacity: 1;
     transform: translateY(0);
   }
   
   /* Micro-interactions */
-  .hover-lift {
+  body :where(.hover-lift) {
     transition: transform 0.3s ease, box-shadow 0.3s ease;
   }
   
-  .hover-lift:hover {
+  body :where(.hover-lift):hover {
     transform: translateY(-2px);
     box-shadow: var(--shadow-md);
   }
   
   /* Problem/Solution cards */
-  .problem-card {
+  body :where(.problem-card) {
     @apply p-8 rounded-2xl;
     background: linear-gradient(135deg, #FFF5F5 0%, #FFF 100%);
     border: 1px solid rgba(255, 59, 48, 0.1);
   }
   
-  .solution-card {
+  body :where(.solution-card) {
     @apply p-8 rounded-2xl;
     background: linear-gradient(135deg, #F0FFF4 0%, #FFF 100%);
     border: 1px solid rgba(52, 199, 89, 0.1);
   }
   
   /* Stats counter */
-  .stat-number {
+  body :where(.stat-number) {
     font: 600 56px/1 'Inter', sans-serif;
     background: linear-gradient(135deg, #1D1D1F 0%, #86868B 100%);
     -webkit-background-clip: text;
@@ -244,14 +236,14 @@
   }
   
   /* Feature showcase */
-  .feature-bubble {
+  body :where(.feature-bubble) {
     @apply inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium;
     background: rgba(0, 113, 227, 0.08);
     color: var(--color-primary);
   }
   
   /* Product mockup frame */
-  .mockup-frame {
+  body :where(.mockup-frame) {
     @apply rounded-2xl overflow-hidden;
     box-shadow: 
       0 25px 80px rgba(0, 0, 0, 0.12),
@@ -261,22 +253,20 @@
   }
   
   /* Before/After comparison */
-  .comparison-item {
+  body :where(.comparison-item) {
     @apply flex items-start gap-4 p-6;
     border-radius: var(--radius-md);
     transition: all 0.3s ease;
   }
   
-  .comparison-before {
+  body :where(.comparison-before) {
     background: #FFF5F5;
   }
   
-  .comparison-after {
+  body :where(.comparison-after) {
     background: #F0FFF4;
   }
-}
 
-@layer utilities {
   .text-balance {
     text-wrap: balance;
   }
@@ -290,7 +280,6 @@
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
   }
-}
 
 /* Keyframes */
 @keyframes fadeUp {

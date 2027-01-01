@@ -33,6 +33,8 @@ const fullCanonical = canonicalUrl || `${siteUrl}${Astro.url.pathname}`;
 
 // Analytics: GA4 con gtag directo (ver <head>); GTM-NPTDPRTF queda para otros tags
 
+const fontUrl = 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap';
+
 // Default WebSite schema
 const websiteSchema = {
   '@context': 'https://schema.org',
@@ -57,6 +59,12 @@ const finalSchema = schema ? [websiteSchema, schema] : websiteSchema;
   <!-- Google Search Console Verification -->
   <meta name="google-site-verification" content="__NxzQdcaCeFV3HSgya-Q05UijnFXp_aCMf4woO5egI" />
   
+  <!-- Inter: loaded without blocking the first paint -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href={fontUrl} media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href={fontUrl} /></noscript>
+
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   
@@ -124,15 +132,30 @@ const finalSchema = schema ? [websiteSchema, schema] : websiteSchema;
     gtag('js', new Date());
     gtag('config', 'G-47H0N7KECZ');
   </script>
-  <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-47H0N7KECZ"></script>
-
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-NPTDPRTF');</script>
-  <!-- End Google Tag Manager -->
+  <!-- gtag.js and GTM are fetched on the first interaction or shortly after load.
+       The consent defaults above are already queued in dataLayer. -->
+  <script is:inline>
+    (function () {
+      var loaded = false;
+      var events = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      function inject(src) {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = src;
+        document.head.appendChild(s);
+      }
+      function load() {
+        if (loaded) return;
+        loaded = true;
+        events.forEach(function (name) { removeEventListener(name, load); });
+        inject('https://www.googletagmanager.com/gtag/js?id=G-47H0N7KECZ');
+        window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        inject('https://www.googletagmanager.com/gtm.js?id=GTM-NPTDPRTF');
+      }
+      events.forEach(function (name) { addEventListener(name, load, { passive: true }); });
+      addEventListener('load', function () { setTimeout(load, 3500); });
+    })();
+  </script>
 
 </head>
 <body>
@@ -146,21 +169,18 @@ const finalSchema = schema ? [websiteSchema, schema] : websiteSchema;
   <LiveChat />
   <StickyCTA />
   <ConsentBanner />
-  <!-- Netlify Identity (para Decap CMS) -->
-  <!-- is:inline es obligatorio: evita que Astro/Vite procese el script como módulo ES,
-       lo que causaba un error CORS al intentar importarlo dinámicamente -->
-  <script is:inline src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <!-- Netlify Identity (Decap CMS): only needed when arriving from an invite,
+       recovery or confirmation email. /admin/ loads its own copy. -->
   <script is:inline>
-    if (window.netlifyIdentity) {
-      // Tras login exitoso (incluyendo tras reset de contraseña), redirigir al admin
-      window.netlifyIdentity.on("login", function() {
-        document.location.href = "/admin/";
-      });
-
-      // Si hay un recovery_token en la URL, el widget lo gestiona automáticamente.
-      // NO llamar a open() manualmente aquí — hacerlo después del "init"
-      // resetea el modal al estado de login, borrando el formulario de nueva contraseña.
-      // El widget v1 abre solo el formulario correcto al detectar #recovery_token en el hash.
+    if (/(invite|recovery|confirmation|email_change)_token=/.test(location.hash)) {
+      var identity = document.createElement('script');
+      identity.src = 'https://identity.netlify.com/v1/netlify-identity-widget.js';
+      identity.onload = function () {
+        // The widget opens the right form by itself; only redirect after login.
+        window.netlifyIdentity.on('login', function () { document.location.href = '/admin/'; });
+        window.netlifyIdentity.init();
+      };
+      document.body.appendChild(identity);
     }
   </script>
 </body>
