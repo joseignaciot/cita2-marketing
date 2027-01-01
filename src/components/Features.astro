@@ -13,9 +13,10 @@ interface Props {
   subtitle?: string;
   features: Feature[];
   columns?: 2 | 3 | 4;
+  id?: string;
 }
 
-const { title, subtitle, features, columns = 3 } = Astro.props;
+const { title, subtitle, features, columns = 3, id = "producto" } = Astro.props;
 
 const gridCols = {
   2: 'md:grid-cols-2',
@@ -35,7 +36,7 @@ const icons: Record<string, any> = {
 };
 ---
 
-<section class="section-padding bg-white" id="producto">
+<section class="section-padding bg-white" id={id}>
   <div class="max-w-7xl mx-auto container-padding">
     <div class="text-center max-w-3xl mx-auto mb-16">
       <h2 class="text-3xl md:text-4xl font-bold text-gray-900">
