@@ -45,7 +45,7 @@ Agenda de Reservas es un SaaS español para gestionar citas, reservas online y c
 - [Cómo reducir ausencias](https://agendadereservas.com/guias/reducir-ausencias): 7 estrategias probadas contra los no-shows
 - [Digitalizar la agenda de una barbería](https://agendadereservas.com/guias/digitalizar-agenda-barberia): de la agenda en papel a reservas online 24/7
 - [Cobrar anticipo en peluquerías](https://agendadereservas.com/guias/cobrar-anticipo-peluqueria): cómo pedir anticipo sin perder clientes
-- [Software para gestionar cabinas de estética](https://agendadereservas.com/guias/software-cabinas-estetica): calendario de cabinas, bonos y recordatorios para tratamientos
+- [Software para gestionar cabinas de estética](https://agendadereservas.com/guias/software-cabinas-estetica): calendario de cabinas y recordatorios para tratamientos
 - [Gestionar turnos en un restaurante](https://agendadereservas.com/guias/gestionar-turnos-restaurante): turnos, aforos, lista de espera y depósito para grupos
 - [Cobrar depósito en reservas de restaurante](https://agendadereservas.com/guias/depositos-reservas-restaurante): cuándo y cómo pedir anticipo para eliminar no-shows
 - [Gestionar aforos y actividades de turismo activo](https://agendadereservas.com/guias/gestionar-aforos-actividades): cupos, guías asignados y canales externos

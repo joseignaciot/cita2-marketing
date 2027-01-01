@@ -64,7 +64,7 @@ const faqs = [
   },
   {
     question: '¿Qué funciones necesita un software de estética?',
-    answer: 'Las imprescindibles son: gestión de cabinas y equipos, ficha de cliente con historial de tratamientos, bonos de sesiones, recordatorios automáticos (para reducir ausencias), control de stock de productos, y estadísticas de ingresos por tratamiento/técnico. Todo esto lo incluye Agenda de Reservas en su plan base.'
+    answer: 'Las imprescindibles son: gestión de cabinas y equipos, ficha de cliente con historial de tratamientos, recordatorios automáticos (para reducir ausencias), control de stock de productos, y estadísticas de ingresos por tratamiento/técnico. Agenda de Reservas no gestiona bonos de sesiones ni stock de productos.'
   }
 ];
 ---
@@ -107,7 +107,6 @@ const faqs = [
                 <li><Icon icon={Check} size={16} /> Precio fijo %price:service_business.monthly%€/mes (no por empleado)</li>
                 <li><Icon icon={Check} size={16} /> Gestión de cabinas incluida</li>
                 <li><Icon icon={Check} size={16} /> WhatsApp Business disponible (módulo opcional +%price:addon_whatsapp.monthly%€/mes)</li>
-                <li><Icon icon={Check} size={16} /> Bonos de sesiones</li>
               </ul>
             </div>
             
@@ -144,7 +143,7 @@ const faqs = [
 
         {/* Must-have features */}
         <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-8 mb-16">
-          <h2 class="text-title text-gray-900 mb-8 text-center">5 funciones imprescindibles para estética</h2>
+          <h2 class="text-title text-gray-900 mb-8 text-center">4 funciones imprescindibles para estética</h2>
           <div class="grid md:grid-cols-2 gap-6">
             <div class="bg-white rounded-xl p-6 shadow-sm">
               <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mb-4">
@@ -159,13 +158,6 @@ const faqs = [
               </div>
               <h3 class="font-semibold text-gray-900 mb-2">Ficha cliente completa</h3>
               <p class="text-gray-600 text-sm">Historial de tratamientos, alergias, contraindicaciones, fotos antes/después.</p>
-            </div>
-            <div class="bg-white rounded-xl p-6 shadow-sm">
-              <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mb-4">
-                <Icon icon={Ticket} size={20} class="text-purple-600" />
-              </div>
-              <h3 class="font-semibold text-gray-900 mb-2">Bonos de sesiones</h3>
-              <p class="text-gray-600 text-sm">Vende bonos de 5 o 10 sesiones con descuento. El sistema controla automáticamente las restantes.</p>
             </div>
             <div class="bg-white rounded-xl p-6 shadow-sm">
               <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mb-4">
@@ -210,7 +202,7 @@ const faqs = [
         <div class="bg-gradient-to-br from-purple-600 to-pink-600 rounded-2xl p-12 text-center text-white">
           <h2 class="text-2xl font-bold mb-4">Prueba el mejor software para estética</h2>
           <p class="text-purple-100 mb-8 max-w-2xl mx-auto">
-            Gestión de cabinas, bonos de sesiones y todo lo que tu centro necesita, con WhatsApp Business como módulo opcional. 15 días gratis.
+            Gestión de cabinas, reservas online y todo lo que tu centro necesita, con WhatsApp Business como módulo opcional. 15 días gratis.
           </p>
           <a href="https://app.agendadereservas.com" class="inline-flex items-center gap-2 px-8 py-4 bg-white text-purple-600 rounded-full font-semibold hover:bg-purple-50 transition-colors text-lg">
             Crear cuenta gratuita

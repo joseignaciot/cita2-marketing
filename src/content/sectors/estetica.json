@@ -1,9 +1,9 @@
 {
   "pageTitle": "Software de Gestión para Centros de Estética - Agenda de Reservas",
   "pageDescription": "Gestión integral para centros de estética, spas y bienestar. Reservas online, recordatorios, ficha de clientes con historial de tratamientos. Plan base desde %price:service_business.monthly%€/mes, sin comisiones.",
-  "aiDescription": "Software para centros de estética y spas: %price:service_business.monthly%€/mes fijo. Ficha de tratamientos con historial, gestión de cabinas y bonos de sesiones. WhatsApp Business disponible como módulo adicional. Sin comisiones.",
+  "aiDescription": "Software para centros de estética y spas: %price:service_business.monthly%€/mes fijo. Ficha de tratamientos con historial, gestión de cabinas y reservas online. WhatsApp Business disponible como módulo adicional. Sin comisiones.",
   "heroTitle": "Software de gestión diseñado para centros de estética y spas",
-  "heroSubtitle": "Gestiona reservas, tratamientos, cabinas y clientes desde una sola plataforma. Recordatorios automáticos, bonos de sesiones y ficha completa de cada cliente.",
+  "heroSubtitle": "Gestiona reservas, tratamientos, cabinas y clientes desde una sola plataforma. Recordatorios automáticos y ficha completa de cada cliente.",
   "features": [
     {
       "title": "Ficha de tratamientos",
@@ -26,24 +26,20 @@
       "icon": "chart"
     },
     {
-      "title": "Paquetes y bonos",
-      "description": "Vende sesiones múltiples, bonos de tratamientos y gift cards. Fideliza y aumenta el ticket medio.",
-      "icon": "credit"
-    },
-    {
       "title": "WhatsApp Business (módulo opcional, desde %price:addon_whatsapp.monthly%€/mes)",
       "description": "Envía confirmaciones, recordatorios y post-tratamiento automáticamente. Tus clientes responden al instante.",
       "icon": "message"
+    },
+    {
+      "title": "Cobros online (módulo opcional)",
+      "description": "Pide depósito o cobra al reservar con Stripe o Redsys. Módulo adicional de %price:addon_payments.monthly%€/mes.",
+      "icon": "credit"
     }
   ],
   "faqs": [
     {
       "question": "¿Puedo gestionar varias cabinas y profesionales?",
       "answer": "Sí, puedes configurar todas las cabinas y profesionales que tengas. El calendario te muestra la ocupación de cada uno en tiempo real, evitando solapamientos y maximizando tu capacidad."
-    },
-    {
-      "question": "¿Se pueden vender bonos o paquetes de sesiones?",
-      "answer": "Absolutamente. Puedes crear bonos de 5 o 10 sesiones, pases de tratamientos o gift cards. El sistema controla automáticamente las sesiones consumidas y las pendientes."
     },
     {
       "question": "¿Funciona para tratamientos que requieren varias citas?",

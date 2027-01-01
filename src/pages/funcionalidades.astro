@@ -51,12 +51,12 @@ const featureCategories = [
     title: 'Comunicaciones Automáticas',
     icon: 'bell',
     features: [
-      { name: 'Recordatorios email', desc: 'Emails automáticos 24h antes de la cita. Reducen las ausencias por olvido. Incluido en el plan base.' },
-      { name: 'Recordatorios SMS', desc: 'SMS de última hora (2h antes) para maximizar asistencia. Módulo opcional, +%price:addon_sms.monthly%€/mes.' },
+      { name: 'Recordatorios email', desc: 'Emails automáticos antes de la cita, con la antelación que elijas. Reducen las ausencias por olvido. Incluido en el plan base.' },
+      { name: 'Recordatorios SMS', desc: 'Recordatorio por SMS antes de la cita, con la antelación que elijas. Requiere cuenta de Twilio propia. Módulo opcional, +%price:addon_sms.monthly%€/mes.' },
       { name: 'WhatsApp Business', desc: 'Confirmaciones, recordatorios y avisos de cancelación por WhatsApp, con un botón que lleva al enlace de tu reserva. Reintenta los avisos que Meta rechaza y muestra su estado de entrega. Módulo opcional, +%price:addon_whatsapp.monthly%€/mes; las tarifas por mensaje de Meta van aparte.' },
       { name: 'Confirmaciones automáticas', desc: 'El cliente recibe un email de confirmación inmediatamente al reservar.' },
       { name: 'Mensajes personalizables', desc: 'Adapta el tono y contenido de todos los mensajes a tu marca.' },
-      { name: 'Follow-ups post-cita', desc: 'Envía agradecimientos y solicita reseñas automáticamente.' },
+      { name: 'Mensajes tras la cita', desc: 'Envía automáticamente un agradecimiento o una encuesta de satisfacción.' },
     ]
   },
   {
@@ -65,8 +65,6 @@ const featureCategories = [
     features: [
       { name: 'Pagos online con Stripe y Redsys', desc: 'Cobra al reservar con tarjeta. En Redsys puedes comprobar tu configuración con un botón «Probar configuración» y recibes un error claro si la clave no es correcta. Módulo opcional de Cobros Online, +%price:addon_payments.monthly%€/mes.' },
       { name: 'Depósitos configurables', desc: 'Pide señal para reservas grandes o especiales y explica a tu cliente por qué pides anticipo o garantía. Requiere el módulo de Cobros Online.' },
-      { name: 'Bonos y paquetes', desc: 'Vende sesiones múltiples. El sistema controla sesiones usadas/pendientes.' },
-      { name: 'Gift cards', desc: 'Vende regalos digitales para tu negocio. Perfecto para Navidad.' },
       { name: 'Facturación a tus clientes', desc: 'Emite facturas de tus reservas con PDF en el idioma del cliente y envío por email. La emisión automática es opcional: la activas tú. Módulo opcional de Facturación, +%price:addon_invoicing.monthly%€/mes.' },
       { name: 'Control de ingresos', desc: 'Dashboard con ingresos diarios, semanales y mensuales.' },
       { name: 'Privacidad de importes', desc: 'Bloquea los importes en el panel y destápalos con un PIN, también en el calendario y solo en ese momento.' },

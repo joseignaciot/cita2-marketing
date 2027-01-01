@@ -36,7 +36,7 @@ const schema = {
     {
       '@type': 'HowTo',
       name: 'Cómo gestionar las cabinas de estética con software de reservas',
-      description: 'Guía práctica para centros de estética y spas que quieren digitalizar la gestión de cabinas, terapeutas, bonos de sesiones y recordatorios automáticos.',
+      description: 'Guía práctica para centros de estética y spas que quieren digitalizar la gestión de cabinas, terapeutas, anticipos y recordatorios automáticos.',
       totalTime: 'PT45M',
       estimatedCost: {
         '@type': 'MonetaryAmount',
@@ -59,12 +59,6 @@ const schema = {
         {
           '@type': 'HowToStep',
           position: 3,
-          name: 'Crea los bonos y packs de sesiones para fidelizar clientes',
-          text: 'Define los bonos de sesiones (5 sesiones de drenaje, 10 sesiones de depilación láser…) en el catálogo. El sistema descuenta sesiones automáticamente cuando el cliente reserva, y avisa cuando el bono está próximo a agotarse para facilitar la renovación.'
-        },
-        {
-          '@type': 'HowToStep',
-          position: 4,
           name: 'Configura recordatorios adaptados a la duración de cada tratamiento',
           text: 'Para tratamientos de 60 minutos o más, programa un recordatorio de preparación (lo que el cliente debe hacer antes: no depilarse, no aplicar cremas, acudir con ropa cómoda). Combínalo con el recordatorio estándar de confirmación 24 horas antes y el de último aviso 2 horas antes.'
         }
@@ -79,14 +73,6 @@ const schema = {
           acceptedAnswer: {
             '@type': 'Answer',
             text: 'Sí. Cada cabina se configura como un recurso independiente con su propio horario de disponibilidad. Puedes tener una cabina facial activa de lunes a sábado y una sala de masajes solo martes, jueves y sábado. El sistema solo ofrecerá reservas en los huecos en que la cabina específica esté disponible.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: '¿El software permite vender bonos de sesiones?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Sí. Puedes crear bonos de N sesiones para cualquier tratamiento. El sistema registra las sesiones consumidas y las disponibles por cliente. Cuando el bono se acerca al agotamiento, el software puede avisar automáticamente para facilitar la renovación y mantener la fidelización.'
           }
         },
         {
@@ -116,7 +102,7 @@ const schema = {
   description={pageDescription}
   canonicalUrl={canonicalUrl}
   schema={schema}
-  aiDescription="Guía completa para que centros de estética y spas en España gestionen sus cabinas, terapeutas, bonos de sesiones y recordatorios con software de reservas online. Incluye tabla comparativa estética vs peluquería, explicación de gestión de recursos por cabina, control de bonos/packs y precios desde %price:service_business.monthly%€/mes sin comisiones (Agenda de Reservas, 2026)."
+  aiDescription="Guía completa para que centros de estética y spas en España gestionen sus cabinas, terapeutas, anticipos y recordatorios con software de reservas online. Incluye tabla comparativa estética vs peluquería, explicación de gestión de recursos por cabina, control de bonos/packs y precios desde %price:service_business.monthly%€/mes sin comisiones (Agenda de Reservas, 2026)."
 >
   <Header />
 
@@ -149,7 +135,7 @@ const schema = {
           Software para gestionar<br class="hidden md:block" /> cabinas de estética en 2026
         </h1>
         <p class="text-xl text-gray-300 mb-8 max-w-2xl leading-relaxed">
-          Reservas 24/7 por cabina y terapeuta, control de bonos de sesiones, recordatorios automáticos y cobro de anticipo. Todo sin comisiones y en español.
+          Reservas 24/7 por cabina y terapeuta, recordatorios automáticos y cobro de anticipo. Todo sin comisiones y en español.
         </p>
 
         <div class="flex flex-wrap gap-6 text-sm text-gray-300">
@@ -163,7 +149,7 @@ const schema = {
           </span>
           <span class="flex items-center gap-2">
             <svg class="w-4 h-4 text-blue-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-            Bonos, packs y anticipo incluidos
+            Reservas online y anticipo
           </span>
         </div>
       </div>
@@ -178,7 +164,7 @@ const schema = {
           ¿Qué funciones necesita el software de un centro de estética que no necesita una peluquería?
         </h2>
         <p class="text-lg text-gray-700 mb-4 leading-relaxed">
-          Un centro de estética no es una peluquería con otro nombre. La gestión de cabinas físicas, la duración variable de los tratamientos, los bonos de sesiones y las instrucciones de preparación previa son requisitos específicos que el software genérico de citas no cubre bien.
+          Un centro de estética no es una peluquería con otro nombre. La gestión de cabinas físicas, la duración variable de los tratamientos y las instrucciones de preparación previa son requisitos específicos que el software genérico de citas no cubre bien.
         </p>
         <p class="text-gray-700 mb-6 leading-relaxed">
           La diferencia más importante es la <strong>gestión de recursos dobles</strong>: en estética necesitas que coincidan la disponibilidad del terapeuta y la disponibilidad de la cabina. En una peluquería solo hay que cuadrar al profesional con la hora libre. Esta complejidad, si se gestiona manualmente, genera errores de solapamiento en cuanto hay dos o más cabinas.
@@ -186,7 +172,7 @@ const schema = {
 
 
         <p class="text-gray-700 leading-relaxed">
-          El <a href="/estetica" class="text-blue-600 hover:underline font-medium">software de reservas para centros de estética</a> debe resolver también la gestión de bonos (que en peluquería apenas se usa), el tiempo de preparación de cabina entre clientes, y los recordatorios con instrucciones específicas del tratamiento. A continuación te explicamos cómo funciona cada uno.
+          El <a href="/estetica" class="text-blue-600 hover:underline font-medium">software de reservas para centros de estética</a> debe resolver también el tiempo de preparación de cabina entre clientes, y los recordatorios con instrucciones específicas del tratamiento. A continuación te explicamos cómo funciona cada uno.
         </p>
       </section>
 
@@ -220,11 +206,6 @@ const schema = {
                 <td class="py-4 px-5 text-blue-700 font-medium">Variable y larga (30-120 min) + tiempo de preparación</td>
               </tr>
               <tr class="hover:bg-gray-50 transition-colors">
-                <td class="py-4 px-5 font-medium text-gray-900">Bonos y packs de sesiones</td>
-                <td class="py-4 px-5 text-gray-500">Raramente usado</td>
-                <td class="py-4 px-5 text-blue-700 font-medium">Central para el negocio (depilación, drenaje, faciales…)</td>
-              </tr>
-              <tr class="hover:bg-gray-50 transition-colors">
                 <td class="py-4 px-5 font-medium text-gray-900">Instrucciones previas al cliente</td>
                 <td class="py-4 px-5 text-gray-500">No habituales</td>
                 <td class="py-4 px-5 text-blue-700 font-medium">Necesarias (no depilarse, ayuno, ropa cómoda…)</td>
@@ -247,7 +228,7 @@ const schema = {
               <tr class="hover:bg-gray-50 transition-colors">
                 <td class="py-4 px-5 font-medium text-gray-900">TPV integrado / pago en línea</td>
                 <td class="py-4 px-5 text-gray-600">Útil para anticipos</td>
-                <td class="py-4 px-5 text-blue-700 font-medium">Importante para anticipo y venta de bonos online</td>
+                <td class="py-4 px-5 text-blue-700 font-medium">Importante para cobrar anticipos</td>
               </tr>
               <tr class="hover:bg-gray-50 transition-colors">
                 <td class="py-4 px-5 font-medium text-gray-900">Historial de tratamientos por cliente</td>
@@ -298,51 +279,10 @@ const schema = {
           </div>
         </div>
 
-        <!-- Sección 3: Bonos y packs -->
+        <!-- Sección 3: Recordatorios para tratamientos largos -->
         <div>
           <div class="flex items-center gap-4 mb-5">
             <span class="flex-shrink-0 w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg">2</span>
-            <h2 class="text-2xl font-bold text-gray-900">
-              ¿Cómo controlar los bonos y packs de sesiones de clientes?
-            </h2>
-          </div>
-          <p class="text-gray-700 mb-4 leading-relaxed">
-            Los bonos son el mecanismo de fidelización más habitual en los centros de estética, pero su gestión manual en libreta o Excel es una fuente constante de errores y conflictos con clientes. El software los automatiza completamente.
-          </p>
-          <p class="text-gray-700 mb-4 leading-relaxed">
-            Cada vez que un cliente con bono activo reserva una sesión, el sistema descuenta automáticamente una sesión del saldo disponible. La terapeuta puede consultar en el perfil del cliente cuántas sesiones le quedan antes de atenderle, sin preguntar ni buscar en papel.
-          </p>
-
-          <div class="bg-gray-50 rounded-xl border border-gray-200 p-6 mb-6">
-            <h3 class="font-semibold text-gray-900 mb-4">Tipos de bono habituales en centros de estética</h3>
-            <ul class="space-y-3">
-              {[
-                { tipo: 'Bono depilación láser', ejemplo: '6 sesiones zona pequeña — descuento 15% sobre precio unitario' },
-                { tipo: 'Bono drenaje linfático', ejemplo: '5 sesiones — precio cerrado con ahorro frente a sesión suelta' },
-                { tipo: 'Pack facial antiedad', ejemplo: '4 sesiones mensuales con tratamiento específico por temporada' },
-                { tipo: 'Bono masajes relajantes', ejemplo: '10 sesiones de 60 min — válido 12 meses desde la compra' },
-                { tipo: 'Pack novias / eventos', ejemplo: 'Sesiones combinadas de depilación + facial + manicura pre-evento' }
-              ].map(b => (
-                <li class="flex items-start gap-3">
-                  <svg class="w-4 h-4 text-blue-600 flex-shrink-0 mt-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-                  <div>
-                    <span class="font-medium text-gray-900">{b.tipo}:</span>
-                    <span class="text-gray-600 ml-1 text-sm">{b.ejemplo}</span>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <p class="text-gray-700 leading-relaxed">
-            Cuando a una cliente le quedan 1 o 2 sesiones del bono, el software puede enviar un aviso automático por email o WhatsApp para que renueve antes de quedarse sin saldo. Este aviso proactivo mejora la tasa de renovación de bonos y reduce la pérdida de clientes por olvido.
-          </p>
-        </div>
-
-        <!-- Sección 4: Recordatorios para tratamientos largos -->
-        <div>
-          <div class="flex items-center gap-4 mb-5">
-            <span class="flex-shrink-0 w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg">3</span>
             <h2 class="text-2xl font-bold text-gray-900">
               ¿Cómo enviar recordatorios automáticos para tratamientos de larga duración?
             </h2>
@@ -384,10 +324,10 @@ const schema = {
           </div>
         </div>
 
-        <!-- Sección 5: Precio -->
+        <!-- Sección 4: Precio -->
         <div>
           <div class="flex items-center gap-4 mb-5">
-            <span class="flex-shrink-0 w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg">4</span>
+            <span class="flex-shrink-0 w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg">3</span>
             <h2 class="text-2xl font-bold text-gray-900">
               ¿Cuánto cuesta digitalizar la gestión de un centro de estética?
             </h2>
@@ -473,10 +413,10 @@ const schema = {
           </p>
         </div>
 
-        <!-- Sección 6: Qué software usan los centros de estética en España -->
+        <!-- Sección 5: Qué software usan los centros de estética en España -->
         <div>
           <div class="flex items-center gap-4 mb-5">
-            <span class="flex-shrink-0 w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg">5</span>
+            <span class="flex-shrink-0 w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg">4</span>
             <h2 class="text-2xl font-bold text-gray-900">
               ¿Qué software de gestión usan los centros de estética en España?
             </h2>
@@ -533,10 +473,6 @@ const schema = {
             {
               q: '¿Puedo gestionar varios tipos de cabina con diferente disponibilidad?',
               a: 'Sí. Cada cabina se configura como un recurso independiente con su propio horario de disponibilidad. Puedes tener una cabina facial activa de lunes a sábado y una sala de masajes solo martes, jueves y sábado. El sistema solo ofrecerá reservas en los huecos en que la cabina específica esté disponible, sin posibilidad de solapamiento.'
-            },
-            {
-              q: '¿El software permite vender bonos de sesiones?',
-              a: 'Sí. Puedes crear bonos de N sesiones para cualquier tratamiento del catálogo. El sistema registra las sesiones consumidas y las disponibles por cliente, y puede avisar automáticamente cuando el bono se acerca al agotamiento para facilitar la renovación. El historial de sesiones queda vinculado al perfil de la clienta.'
             },
             {
               q: '¿Funciona para spas con varios profesionales especializados?',

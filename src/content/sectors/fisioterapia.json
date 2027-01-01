@@ -1,9 +1,9 @@
 {
   "pageTitle": "Software de Gestión para Fisioterapia - Agenda de Reservas",
   "pageDescription": "Gestión integral para clínicas de fisioterapia. Historial de evolución, planes de tratamiento, recordatorios y gestión de salas. %price:service_business.monthly%€/mes, sin comisiones.",
-  "aiDescription": "Software para fisioterapia y rehabilitación: %price:service_business.monthly%€/mes fijo. Historial de evolución del paciente, planes de tratamiento multisesión, bonos de sesiones y recordatorios automáticos.",
+  "aiDescription": "Software para fisioterapia y rehabilitación: %price:service_business.monthly%€/mes fijo. Historial de evolución del paciente, planes de tratamiento multisesión y recordatorios automáticos.",
   "heroTitle": "Software de gestión para fisioterapia y rehabilitación",
-  "heroSubtitle": "Controla la evolución de tus pacientes, gestiona planes de tratamiento y vende bonos de sesiones. Diseñado para clínicas de fisioterapia.",
+  "heroSubtitle": "Controla la evolución de tus pacientes, gestiona planes de tratamiento y reserva online sus sesiones. Diseñado para clínicas de fisioterapia.",
   "features": [
     {
       "title": "Historial de evolución",
@@ -26,24 +26,20 @@
       "icon": "chart"
     },
     {
-      "title": "Bonos de sesiones",
-      "description": "Vende bonos de 5 o 10 sesiones con descuento. El sistema controla automáticamente las sesiones consumidas.",
-      "icon": "credit"
-    },
-    {
       "title": "Informes de alta",
       "description": "Genera informes de evolución y alta para médicos de cabecera o mutuas. Formato profesional en un clic.",
       "icon": "message"
+    },
+    {
+      "title": "Reservas online 24/7",
+      "description": "Tus clientes reservan desde tu página pública o el widget de tu web, sin llamadas.",
+      "icon": "calendar"
     }
   ],
   "faqs": [
     {
       "question": "¿Puedo hacer seguimiento de la evolución del paciente?",
       "answer": "Sí, en cada sesión puedes registrar valoraciones, objetivos alcanzados, dolor (escala EVA), rangos de movimiento, etc. Tienes un historial completo de la evolución del paciente."
-    },
-    {
-      "question": "¿Funciona para bonos de sesiones?",
-      "answer": "Absolutamente. Puedes crear bonos de 5, 10 o cualquier número de sesiones. El sistema marca automáticamente cuántas quedan y avisa cuando se agota el bono."
     },
     {
       "question": "¿Puedo reservar equipos específicos?",
