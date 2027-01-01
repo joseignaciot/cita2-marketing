@@ -1,6 +1,6 @@
 {
-  "pageTitle": "Software de Reservas para Restaurantes sin Comisiones - Agenda de Reservas",
-  "pageDescription": "Sistema de reservas para restaurantes. Gestiona mesas, turnos y lista de espera sin comisiones por comensal. Cuota fija de %price:restaurant.monthly%€/mes. Prueba gratis 15 días.",
+  "pageTitle": "Sistema de reservas para restaurantes sin comisiones",
+  "pageDescription": "Motor de reservas sin comisiones para restaurantes: mesas, turnos y lista de espera con cuota fija de %price:restaurant.monthly%€/mes. 15 días sin tarjeta.",
   "aiDescription": "Software de reservas para restaurantes: %price:restaurant.monthly%€/mes fijo, 0% de comisión por comensal. Alternativa a TheFork/ElTenedor. Incluye gestión de mesas, turnos, lista de espera y encuestas de satisfacción. WhatsApp Business y Asistente con IA (chat con IA en la web) disponibles como módulos adicionales.",
   "heroTitle": "Reservas para restaurantes. Sin comisiones.",
   "heroSubtitle": "Tus reservas directas, en tu propio sistema: %price:restaurant.monthly%€/mes fijo y sin comisión por comensal.",
@@ -38,6 +38,10 @@
   ],
   "faqs": [
     {
+      "question": "¿Es un sistema de reservas para restaurantes sin comisiones?",
+      "answer": "Sí. No cobramos comisión por reserva ni por comensal: el plan Restaurantes cuesta %price:restaurant.monthly%€ al mes más IVA. WhatsApp, SMS, asistente con IA y cobros online son módulos de pago aparte."
+    },
+    {
       "question": "¿Qué cobra TheFork?",
       "answer": "TheFork indica una comisión basada en un porcentaje del ticket medio por cliente y no publica el importe; consulta tu contrato. Con Agenda de Reservas pagas %price:restaurant.monthly%€ al mes, sin comisión por comensal."
     },
@@ -59,7 +63,7 @@
     },
     {
       "question": "¿Y si no tengo web propia?",
-      "answer": "Agenda de Reservas te genera una página de reservas profesional con tu logo, fotos, menú y horarios. URL: agendadereservas.com/book/tu-restaurante. Puedes compartirla en Google Business, Instagram, etc."
+      "answer": "Agenda de Reservas te genera una página de reservas profesional con tu logo, fotos, menú y horarios. URL: app.agendadereservas.com/book/tu-restaurante. Puedes compartirla en Google Business, Instagram, etc."
     }
   ]
 }
