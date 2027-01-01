@@ -1,18 +1,18 @@
 {
   "pageTitle": "Software de Gestión para Fisioterapia - Agenda de Reservas",
-  "pageDescription": "Gestión integral para clínicas de fisioterapia. Historial de evolución, planes de tratamiento, recordatorios y gestión de salas. %price:service_business.monthly%€/mes, sin comisiones.",
-  "aiDescription": "Software para fisioterapia y rehabilitación: %price:service_business.monthly%€/mes fijo. Historial de evolución del paciente, planes de tratamiento multisesión y recordatorios automáticos.",
+  "pageDescription": "Agenda online para clínicas de fisioterapia: reservas 24/7, recordatorios automáticos y salas en un calendario. %price:service_business.monthly%€/mes, sin comisiones.",
+  "aiDescription": "Software de citas para fisioterapia: %price:service_business.monthly%€/mes fijo. Reservas online, citas recurrentes, recordatorios automáticos y notas en la ficha del paciente. No incluye historia clínica, informes ni planes de tratamiento.",
   "heroTitle": "Software de gestión para fisioterapia y rehabilitación",
-  "heroSubtitle": "Controla la evolución de tus pacientes, gestiona planes de tratamiento y reserva online sus sesiones. Diseñado para clínicas de fisioterapia.",
+  "heroSubtitle": "Tus pacientes reservan online sus sesiones y tú las tienes ordenadas por profesional o sala. Diseñado para clínicas de fisioterapia.",
   "features": [
     {
-      "title": "Historial de evolución",
-      "description": "Registra el progreso de cada paciente, sesión a sesión. Valoraciones, objetivos alcanzados y ajustes al plan de tratamiento.",
+      "title": "Ficha de paciente con notas",
+      "description": "Historial de citas y notas de cada paciente. No es una historia clínica.",
       "icon": "users"
     },
     {
-      "title": "Planes de tratamiento",
-      "description": "Diseña planes de 5, 10 o 20 sesiones con objetivos específicos. El sistema hace seguimiento automático del progreso.",
+      "title": "Sesiones recurrentes",
+      "description": "Reserva sesiones que se repiten cada 1, 2 o 4 semanas en un solo paso.",
       "icon": "calendar"
     },
     {
@@ -21,13 +21,13 @@
       "icon": "bell"
     },
     {
-      "title": "Gestión de salas y equipos",
-      "description": "Reserva salas de tratamiento y equipos específicos (ultrasonido, electroestimulación, etc.) para cada sesión.",
+      "title": "Salas y puestos",
+      "description": "Crea un puesto por sala o fisioterapeuta y limita qué servicios se hacen en cada uno.",
       "icon": "chart"
     },
     {
-      "title": "Informes de alta",
-      "description": "Genera informes de evolución y alta para médicos de cabecera o mutuas. Formato profesional en un clic.",
+      "title": "Estadísticas del servicio",
+      "description": "Ticket medio, tasa de no presentados y ocupación.",
       "icon": "message"
     },
     {
@@ -38,24 +38,20 @@
   ],
   "faqs": [
     {
-      "question": "¿Puedo hacer seguimiento de la evolución del paciente?",
-      "answer": "Sí, en cada sesión puedes registrar valoraciones, objetivos alcanzados, dolor (escala EVA), rangos de movimiento, etc. Tienes un historial completo de la evolución del paciente."
+      "question": "¿Puedo registrar la evolución del paciente?",
+      "answer": "Solo como texto en las notas de la ficha. No hay escalas, mediciones ni seguimiento clínico."
     },
     {
-      "question": "¿Puedo reservar equipos específicos?",
-      "answer": "Sí, configuras tus equipos (camillas, electroestimulación, ultrasonido, etc.) y los asignas a cada sesión. Evitas que dos pacientes necesiten el mismo equipo a la vez."
+      "question": "¿Puedo evitar que dos pacientes usen la misma sala?",
+      "answer": "Sí, si creas cada sala como puesto de trabajo. No hay reserva de equipos por separado además del puesto."
     },
     {
-      "question": "¿Se pueden generar informes para mutuas?",
-      "answer": "Sí, generas informes de evolución y alta con formato profesional. Incluye número de sesiones realizadas, objetivos alcanzados y recomendaciones."
+      "question": "¿Genera informes de alta o para mutuas?",
+      "answer": "No. Para informes clínicos necesitas tu programa de gestión sanitaria."
     },
     {
-      "question": "¿Funciona para rehabilitación post-quirúrgica?",
-      "answer": "Sí, puedes configurar protocolos específicos para cada tipo de cirugía (rodilla, cadera, hombro) con duración y objetivos estándar, adaptables a cada paciente."
-    },
-    {
-      "question": "¿Hay recordatorios para que el paciente no abandone?",
-      "answer": "Sí, además de recordatorios de cita, puedes configurar mensajes motivacionales entre sesiones para mantener el compromiso del paciente con su rehabilitación."
+      "question": "¿Puedo programar varias sesiones de una vez?",
+      "answer": "Sí, como citas recurrentes cada 1, 2 o 4 semanas."
     }
   ]
 }

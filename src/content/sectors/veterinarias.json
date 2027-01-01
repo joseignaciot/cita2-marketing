@@ -1,13 +1,13 @@
 {
   "pageTitle": "Software de Reservas para Veterinarias | Agenda de Reservas",
-  "pageDescription": "Citas online para veterinarias. Ficha por mascota, recordatorios de vacunas por email, multi-veterinario incluido. WhatsApp como módulo opcional. Plan base desde %price:service_business.monthly%€/mes, sin comisiones. Prueba gratis.",
-  "aiDescription": "Software de citas para veterinarias: %price:service_business.monthly%€/mes, sin comisiones. Ficha individual por mascota, recordatorios de vacunas por email, multi-veterinario sin coste extra. WhatsApp Business y pagos online con Stripe/Redsys disponibles como módulos adicionales.",
-  "heroTitle": "Software de citas para veterinarias. Por mascota. Sin comisiones.",
-  "heroSubtitle": "Tus clientes reservan online para cada mascota por separado. Recordatorios de vacunas automáticos. Multi-veterinario sin coste extra. Plan base desde %price:service_business.monthly%€/mes.",
+  "pageDescription": "Citas online para veterinarias: cada servicio con su duración, recordatorios automáticos y varios veterinarios sin coste extra. Plan base desde %price:service_business.monthly%€/mes, sin comisiones. Prueba gratis.",
+  "aiDescription": "Software de citas para veterinarias: %price:service_business.monthly%€/mes, sin comisiones. Reservas online 24/7, servicios con duración y precio propios, recordatorios automáticos y notas en la ficha del cliente. No incluye historia clínica ni fichas separadas por mascota. WhatsApp Business y cobros online son módulos adicionales.",
+  "heroTitle": "Software de citas para veterinarias. Sin comisiones.",
+  "heroSubtitle": "Tus clientes reservan online la consulta que necesitan. Recordatorios automáticos y varios veterinarios sin coste extra. Plan base desde %price:service_business.monthly%€/mes.",
   "features": [
     {
-      "title": "Ficha por mascota, no solo por dueño",
-      "description": "Un cliente con 3 mascotas = 3 fichas independientes. Especie, raza, edad, vacunas, alergias. Historial de visitas por animal, no mezclado.",
+      "title": "Ficha de cliente con notas",
+      "description": "Historial de citas de cada cliente y un campo de notas donde apuntar sus mascotas y lo que necesites recordar. No es una historia clínica veterinaria.",
       "icon": "users"
     },
     {
@@ -16,8 +16,8 @@
       "icon": "calendar"
     },
     {
-      "title": "Recordatorios de vacunas y revisiones",
-      "description": "Programa recordatorios automáticos para vacunaciones anuales, desparasitaciones y revisiones rutinarias. El cliente recibe un email con tu nombre cuando toca (o WhatsApp con el módulo adicional).",
+      "title": "Recordatorios automáticos",
+      "description": "Un recordatorio automático antes de cada cita, con la antelación que elijas (de 1 a 72 horas), por email o por WhatsApp con el módulo adicional.",
       "icon": "bell"
     },
     {
@@ -38,12 +38,12 @@
   ],
   "faqs": [
     {
-      "question": "¿Puedo tener una ficha por mascota, no solo por dueño?",
-      "answer": "Sí. Cada mascota tiene su ficha propia: especie, raza, fecha de nacimiento, notas clínicas y vacunas. Un dueño con 3 mascotas tiene 3 fichas independientes. Al reservar, selecciona para qué animal es la cita."
+      "question": "¿Puedo llevar una ficha por cada mascota?",
+      "answer": "No. La ficha es por cliente: guarda su historial de citas y tus notas, donde puedes apuntar sus mascotas. No hay fichas por animal, historia clínica ni calendario de vacunas."
     },
     {
-      "question": "¿Se pueden programar recordatorios de vacunas?",
-      "answer": "Sí. Programa recordatorios automáticos con antelación configurable: 1 mes, 2 semanas, 1 semana antes. El dueño recibe un email (o WhatsApp si tienes el módulo activado) recordándole que su mascota necesita la vacuna anual."
+      "question": "¿Envía recordatorios de vacunas anuales?",
+      "answer": "No. Los recordatorios automáticos avisan de una cita ya reservada. Para una revacunación, reserva la cita o avisa tú al cliente."
     },
     {
       "question": "¿Funciona para clínicas con varios veterinarios?",

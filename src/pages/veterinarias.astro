@@ -61,7 +61,7 @@ const schema = {
         <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto text-center">
           {[
             { stat: '24/7', label: 'reservas online, también fuera del horario de la clínica' },
-            { stat: '1', label: 'ficha por mascota, aunque compartan dueño' },
+            { stat: '1', label: 'calendario para todo el equipo de la clínica' },
             { stat: '0€', label: 'coste adicional por añadir más veterinarios al equipo' }
           ].map(({ stat, label }) => (
             <div>
@@ -76,7 +76,7 @@ const schema = {
     <Features
       id="funcionalidades"
       title="Diseñado para la realidad de una clínica veterinaria"
-      subtitle="Fichas por mascota, recordatorios de vacunas, multi-veterinario. Todo lo que necesitas."
+      subtitle="Reservas online, recordatorios automáticos y varios veterinarios en un calendario."
       features={features}
     />
 
@@ -94,12 +94,12 @@ const schema = {
               <ul class="space-y-2">
                 <li><Icon icon={Phone} size={16} /> El teléfono suena mientras estás en consulta</li>
                 <li><Icon icon={NotebookPen} size={16} /> Agenda en papel o Excel difícil de compartir</li>
-                <li><Icon icon={PawPrint} size={16} /> Mezclas fichas de dueños con múltiples mascotas</li>
+                <li><Icon icon={PawPrint} size={16} /> Citas apuntadas en varios sitios a la vez</li>
               </ul>
               <ul class="space-y-2">
                 <li><Icon icon={MessageCircle} size={16} /> Los clientes te escriben al WhatsApp personal a cualquier hora</li>
                 <li><Icon icon={Bell} size={16} /> Olvidan la cita → pierdes ese tiempo de consulta</li>
-                <li><Icon icon={Syringe} size={16} /> No hay sistema de recordatorios de vacunas anuales</li>
+                <li><Icon icon={Syringe} size={16} /> Nadie tiene tiempo de recordar las citas una a una</li>
               </ul>
             </div>
           </div>
@@ -110,12 +110,12 @@ const schema = {
               <ul class="space-y-2">
                 <li><Icon icon={Globe} size={16} /> Los clientes reservan online 24/7 sin llamarte</li>
                 <li><Icon icon={Smartphone} size={16} /> Agenda digital accesible desde cualquier dispositivo</li>
-                <li><Icon icon={Dog} size={16} /> Ficha individual por mascota, histórico limpio</li>
+                <li><Icon icon={Dog} size={16} /> Historial de citas y notas en la ficha de cada cliente</li>
               </ul>
               <ul class="space-y-2">
                 <li><Icon icon={MessageCircle} size={16} /> WhatsApp Business separado de tu número personal (módulo opcional)</li>
-                <li><Icon icon={Bell} size={16} /> Recordatorio automático 24h antes</li>
-                <li><Icon icon={Syringe} size={16} /> Alerta automática de vacunas programada por mascota</li>
+                <li><Icon icon={Bell} size={16} /> Recordatorio automático antes de cada cita</li>
+                <li><Icon icon={Syringe} size={16} /> Cada servicio con su duración en el calendario</li>
               </ul>
             </div>
           </div>

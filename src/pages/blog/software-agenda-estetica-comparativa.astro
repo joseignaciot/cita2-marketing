@@ -56,7 +56,7 @@ const faqs = [
   },
   {
     question: '¿Cómo gestionar cabinas en centro de estética?',
-    answer: 'El software debe permitir asignar cabinas específicas a cada servicio, evitar solapamientos, y mostrar disponibilidad en tiempo real. Configura cada cabina con sus equipos específicos (presoterapia, radiofrecuencia, etc.) para evitar que dos clientes necesiten el mismo equipo a la vez.'
+    answer: 'El software debe permitir asignar cabinas específicas a cada servicio, evitar solapamientos, y mostrar disponibilidad en tiempo real. En Agenda de Reservas cada cabina es un puesto de trabajo; los equipos no se reservan por separado.'
   },
   {
     question: '¿Vale la pena Treatwell para estética?',
@@ -64,7 +64,7 @@ const faqs = [
   },
   {
     question: '¿Qué funciones necesita un software de estética?',
-    answer: 'Las imprescindibles son: gestión de cabinas y equipos, ficha de cliente con historial de tratamientos, recordatorios automáticos (para reducir ausencias), control de stock de productos, y estadísticas de ingresos por tratamiento/técnico. Agenda de Reservas no gestiona bonos de sesiones ni stock de productos.'
+    answer: 'Las imprescindibles son: gestión de cabinas, ficha de cliente con historial, recordatorios automáticos (para reducir ausencias), control de stock de productos, y estadísticas de ingresos por tratamiento/técnico. Agenda de Reservas no gestiona bonos de sesiones; sí productos con aviso de stock bajo, sin descontar consumo por tratamiento.'
   }
 ];
 ---
@@ -157,7 +157,7 @@ const faqs = [
                 <Icon icon={ClipboardList} size={20} class="text-purple-600" />
               </div>
               <h3 class="font-semibold text-gray-900 mb-2">Ficha cliente completa</h3>
-              <p class="text-gray-600 text-sm">Historial de tratamientos, alergias, contraindicaciones, fotos antes/después.</p>
+              <p class="text-gray-600 text-sm">Historial de citas y notas con preferencias o contraindicaciones.</p>
             </div>
             <div class="bg-white rounded-xl p-6 shadow-sm">
               <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mb-4">
@@ -171,7 +171,7 @@ const faqs = [
                 <Icon icon={ChartColumn} size={20} class="text-purple-600" />
               </div>
               <h3 class="font-semibold text-gray-900 mb-2">Estadísticas por tratamiento</h3>
-              <p class="text-gray-600 text-sm">Saber qué tratamientos son más rentables, qué esteticista genera más ingresos, y cuál es el horario más demandado.</p>
+              <p class="text-gray-600 text-sm">Saber qué servicios generan más ingresos, y la ocupación y el ticket medio de cada puesto.</p>
             </div>
           </div>
         </div>

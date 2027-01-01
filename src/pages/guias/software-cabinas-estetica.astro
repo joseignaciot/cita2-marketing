@@ -10,11 +10,11 @@ const canonicalUrl = 'https://agendadereservas.com/guias/software-cabinas-esteti
 const faqItems = [
             {
               q: '¿Puedo gestionar varios tipos de cabina con diferente disponibilidad?',
-              a: 'Sí. Cada cabina se configura como un recurso independiente con su propio horario de disponibilidad. Puedes tener una cabina facial activa de lunes a sábado y una sala de masajes solo martes, jueves y sábado. El sistema solo ofrecerá reservas en los huecos en que la cabina específica esté disponible, sin posibilidad de solapamiento.'
+              a: 'Cada cabina se crea como un puesto de trabajo y puedes limitar qué tratamientos se hacen en ella. El horario es el del negocio, igual para todos los puestos; para cerrar una cabina unas horas usa el bloqueo de horario en el calendario.'
             },
             {
               q: '¿Funciona para spas con varios profesionales especializados?',
-              a: 'Sí. Puedes añadir todos los terapeutas con sus especialidades, disponibilidad horaria y cabinas asignadas. El cliente elige el tratamiento y el sistema muestra solo los profesionales que lo realizan en los huecos disponibles. Es la forma más eficiente de gestionar un equipo especializado sin conflictos de agenda ni solapamientos.'
+              a: 'Puedes crear un puesto por profesional o cabina e indicar qué servicios se hacen en cada uno. Cada reserva ocupa un puesto: no cruza a la vez la agenda de un terapeuta y la de una cabina.'
             },
             {
               q: '¿Cuánto tiempo tarda la configuración inicial?',
@@ -127,15 +127,15 @@ const schema = {
           ¿Qué funciones necesita el software de un centro de estética que no necesita una peluquería?
         </h2>
         <p class="text-lg text-gray-700 mb-4 leading-relaxed">
-          Un centro de estética no es una peluquería con otro nombre. La gestión de cabinas físicas, la duración variable de los tratamientos y las instrucciones de preparación previa son requisitos específicos que el software genérico de citas no cubre bien.
+          Un centro de estética no es una peluquería con otro nombre. Las cabinas, la duración variable de los tratamientos y las instrucciones de preparación previa son aspectos que conviene revisar antes de elegir software.
         </p>
         <p class="text-gray-700 mb-6 leading-relaxed">
-          La diferencia más importante es la <strong>gestión de recursos dobles</strong>: en estética necesitas que coincidan la disponibilidad del terapeuta y la disponibilidad de la cabina. En una peluquería solo hay que cuadrar al profesional con la hora libre. Esta complejidad, si se gestiona manualmente, genera errores de solapamiento en cuanto hay dos o más cabinas.
+          En Agenda de Reservas cada reserva ocupa un puesto de trabajo, que puede ser una cabina o un profesional. Si necesitas cruzar ambos a la vez, tenlo en cuenta: esa gestión doble no está disponible.
         </p>
 
 
         <p class="text-gray-700 leading-relaxed">
-          El <a href="/estetica/" class="text-blue-600 hover:underline font-medium">software de reservas para centros de estética</a> debe resolver también el tiempo de preparación de cabina entre clientes, y los recordatorios con instrucciones específicas del tratamiento. A continuación te explicamos cómo funciona cada uno.
+          El <a href="/estetica/" class="text-blue-600 hover:underline font-medium">software de reservas para centros de estética</a> permite dejar un margen entre citas para preparar la cabina y enviar recordatorios automáticos. A continuación te explicamos cómo funciona cada uno.
         </p>
       </section>
 
@@ -202,7 +202,7 @@ const schema = {
           </table>
         </div>
         <p class="text-xs text-gray-500 mt-3">
-          Elaboración propia basada en las necesidades operativas de centros de estética y peluquerías clientes de Agenda de Reservas, 2026.
+          Elaboración propia. Describe necesidades habituales del sector, no funciones de un producto concreto.
         </p>
       </section>
 
@@ -217,13 +217,13 @@ const schema = {
             </h2>
           </div>
           <p class="text-gray-700 mb-4 leading-relaxed">
-            La clave es tratar cada cabina como un recurso con disponibilidad propia y cruzarla con la agenda del terapeuta. Solo se ofrecen al cliente los huecos en que ambos están libres al mismo tiempo.
+            La clave es crear un puesto de trabajo por cabina (o por terapeuta, si es lo que limita tu agenda) y limitar qué servicios admite cada uno.
           </p>
           <p class="text-gray-700 mb-4 leading-relaxed">
-            En la práctica, esto significa que si la cabina 2 está ocupada de 11:00 a 12:30 por un tratamiento facial, no puede aparecer disponible para ningún otro cliente en ese intervalo, aunque el terapeuta esté libre. Y si el terapeuta tiene su descanso de 14:00 a 15:00, tampoco aparecerá disponible ese hueco aunque la cabina esté vacía.
+            Así, si la cabina 2 está ocupada de 11:00 a 12:30, no se ofrece a otro cliente en ese intervalo. Los descansos se marcan con un bloqueo de horario en el calendario.
           </p>
           <p class="text-gray-700 mb-4 leading-relaxed">
-            Otro elemento crítico es el <strong>tiempo de preparación entre clientes</strong>. Un tratamiento de 60 minutos necesita al menos 10-15 minutos extra para que la terapeuta limpie y prepare la cabina. Configurar ese "buffer" en el software evita que el siguiente cliente quede citado antes de que la cabina esté lista.
+            Otro elemento crítico es el <strong>tiempo de preparación entre clientes</strong>. Un tratamiento de 60 minutos necesita al menos 10-15 minutos extra para que la terapeuta limpie y prepare la cabina. El margen entre citas se configura para todo el negocio, no por tratamiento.
           </p>
 
           <div class="grid sm:grid-cols-2 gap-4 mt-6">
@@ -233,12 +233,12 @@ const schema = {
             </div>
             <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
               <h3 class="font-semibold text-gray-900 mb-2">Vista por terapeuta</h3>
-              <p class="text-sm text-gray-600">Cada terapeuta ve solo sus citas en las cabinas que tiene asignadas. Puede gestionar su propia disponibilidad sin acceder a la agenda del resto del equipo, lo que simplifica la coordinación diaria.</p>
+              <p class="text-sm text-gray-600">Con los permisos del equipo puedes limitar a un usuario a ver solo sus propias citas.</p>
             </div>
           </div>
 
           <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-900 mt-4">
-            <strong>Consejo:</strong> Si tienes terapeutas polivalentes que pueden usar varias cabinas, configuralas todas en su perfil. El sistema elegirá automáticamente la cabina disponible según el tratamiento, sin que tengas que asignarla manualmente en cada reserva.
+            <strong>Consejo:</strong> Si un tratamiento solo puede hacerse en algunas cabinas, indícalo en los puestos del servicio para que no se reserve en otras.
           </div>
         </div>
 
@@ -253,35 +253,18 @@ const schema = {
           <p class="text-gray-700 mb-4 leading-relaxed">
             Los tratamientos de 60 minutos o más tienen un coste de hueco vacío mucho mayor que un corte de pelo. Un no-show en una sesión de láser de 90 minutos puede suponer 60-90€ directamente perdidos. Los recordatorios bien configurados reducen ese riesgo al evitar los olvidos.
           </p>
-          <p class="text-gray-700 mb-4 leading-relaxed">
-            La diferencia con una peluquería está en el <strong>contenido del recordatorio</strong>. Un recordatorio de estética no es solo "recuerda tu cita mañana": incluye las instrucciones de preparación específicas del tratamiento, que si el cliente ignora pueden obligar a suspender la sesión.
-          </p>
-
-          <div class="grid sm:grid-cols-3 gap-4 mb-6">
-            <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
-              <h3 class="font-semibold text-gray-900 mb-2 text-sm">Recordatorio 48 h antes</h3>
-              <p class="text-xs text-gray-600">Instrucciones de preparación específicas del tratamiento. Ejemplo para láser: "No depiles la zona en las últimas 4 semanas. Acude con la piel limpia y sin cremas."</p>
-            </div>
-            <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
-              <h3 class="font-semibold text-gray-900 mb-2 text-sm">Recordatorio 24 h antes</h3>
-              <p class="text-xs text-gray-600">Confirmación de la cita con opción de cancelar o reagendar. Da tiempo para reasignar el hueco a otra clienta si hay cancelación de última hora.</p>
-            </div>
-            <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
-              <h3 class="font-semibold text-gray-900 mb-2 text-sm">Recordatorio 2 h antes</h3>
-              <p class="text-xs text-gray-600">Último aviso. Alta tasa de lectura en móvil. Incluye dirección del centro y cualquier detalle de acceso (aparcamiento, puerta, etc.).</p>
-            </div>
-          </div>
-
+          <p class="text-gray-700 mb-4">Agenda de Reservas envía un recordatorio automático antes de cada cita, con la antelación que elijas (de 1 a 72 horas; 24 por defecto). La plantilla se personaliza para todo el negocio, no por tratamiento, así que las instrucciones de preparación específicas conviene darlas al reservar o en la descripción del servicio.</p>
+          <p class="text-gray-700 mb-4">Se envía por email (incluido) o por WhatsApp (módulo opcional).</p>
           <p class="text-gray-700 mb-4 leading-relaxed">
             Para profundizar en la estrategia completa de reducción de ausencias, incluyendo el uso del anticipo como herramienta complementaria, consulta nuestra <a href="/guias/reducir-ausencias/" class="text-blue-600 hover:underline font-medium">guía para reducir ausencias</a> en tu negocio.
           </p>
 
           <div class="bg-blue-50 border border-blue-200 rounded-xl p-5 text-sm">
-            <h3 class="font-semibold text-blue-900 mb-2">Como configurarlo en Agenda de Reservas</h3>
+            <h3 class="font-semibold text-blue-900 mb-2">Cómo configurarlo en Agenda de Reservas</h3>
             <ol class="space-y-2 text-blue-800 list-decimal ml-4">
-              <li>Ve a la configuración del servicio y activa los recordatorios automáticos.</li>
-              <li>Elige los momentos de envío (48 h, 24 h, 2 h) según la duración del tratamiento.</li>
-              <li>Redacta el mensaje con las instrucciones de preparación específicas de ese servicio.</li>
+              <li>Ve a Configuración → Notificaciones y activa el recordatorio.</li>
+              <li>Elige la antelación del envío (de 1 a 72 horas; 24 por defecto).</li>
+              <li>Personaliza la plantilla del recordatorio; es común a todos los servicios.</li>
               <li>Selecciona el canal: email (incluido) o WhatsApp (módulo opcional).</li>
             </ol>
           </div>

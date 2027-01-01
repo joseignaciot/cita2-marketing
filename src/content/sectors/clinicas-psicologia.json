@@ -12,12 +12,12 @@
     },
     {
       "title": "Recordatorios que reducen ausencias",
-      "description": "Recordatorio automático 48h y 2h antes por email (o por WhatsApp con el módulo adicional). Menos faltas por olvido, sin que tú tengas que enviar ni un mensaje.",
+      "description": "Un recordatorio automático antes de cada cita, con la antelación que elijas (de 1 a 72 horas), por email o por WhatsApp con el módulo adicional.",
       "icon": "bell"
     },
     {
-      "title": "Historial de pacientes confidencial",
-      "description": "Ficha de cada paciente con notas, preferencias y fechas. Cumplimiento RGPD, datos cifrados, servidores en Europa.",
+      "title": "Ficha de paciente con notas",
+      "description": "Datos de contacto, historial de citas y notas de cada paciente.",
       "icon": "users"
     },
     {
@@ -42,8 +42,8 @@
       "answer": "Sí. Agenda de Reservas cumple con el RGPD europeo. Los datos de tus pacientes se almacenan en servidores europeos, con cifrado en tránsito y reposo. Podemos firmar un acuerdo de encargado del tratamiento (DPA)."
     },
     {
-      "question": "¿Puedo gestionar terapia online y presencial?",
-      "answer": "Sí. Puedes configurar servicios diferenciados: sesiones presenciales, online (con enlace de videollamada automático) o mixtas. Cada modalidad con precio y duración propios."
+      "question": "¿Genera enlaces de videollamada para sesiones online?",
+      "answer": "No. Puedes crear un servicio «sesión online» con su duración y precio, y enviar tú el enlace de videollamada."
     },
     {
       "question": "¿Los recordatorios (email o WhatsApp) respetan la confidencialidad?",

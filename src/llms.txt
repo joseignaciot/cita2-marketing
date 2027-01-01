@@ -2,7 +2,7 @@
 
 > Software de citas y reservas online para negocios de servicios en España: peluquerías, estética, restaurantes y turismo. Cuota mensual fija desde %price:service_business.monthly% €/mes, sin comisiones por reserva. Soporte en español. Alojado en la UE, conforme al RGPD.
 
-Agenda de Reservas es un SaaS español para gestionar citas, reservas online y clientes. Sustituye a la agenda en papel y a plataformas que cobran comisión (como TheFork). Los negocios pagan una cuota fija mensual y reciben reservas 24/7, recordatorios automáticos por WhatsApp/email y pagos online.
+Agenda de Reservas es un SaaS español para gestionar citas, reservas online y clientes. Sustituye a la agenda en papel y a plataformas que cobran comisión (como TheFork). Los negocios pagan una cuota fija mensual y reciben reservas 24/7 y recordatorios automáticos por email. WhatsApp y cobros online son módulos opcionales.
 
 ## Producto
 
@@ -19,9 +19,9 @@ Agenda de Reservas es un SaaS español para gestionar citas, reservas online y c
 - [Software para spas](https://agendadereservas.com/spas/): gestión de reservas para spas y centros de bienestar
 - [Software de reservas para restaurantes](https://agendadereservas.com/restaurantes/): gestión de mesas y turnos
 - [Software para turismo activo](https://agendadereservas.com/turismo/): actividades, aforos y guías
-- [Software para clínicas de psicología](https://agendadereservas.com/clinicas-psicologia/): citas y gestión de pacientes
+- [Software para clínicas de psicología](https://agendadereservas.com/clinicas-psicologia/): citas online para consultas
 - [Software para fisioterapia](https://agendadereservas.com/fisioterapia/): agenda de sesiones
-- [Software para veterinarias](https://agendadereservas.com/veterinarias/): citas y seguimiento de pacientes
+- [Software para veterinarias](https://agendadereservas.com/veterinarias/): citas online para clínicas veterinarias
 - [Software para dentistas](https://agendadereservas.com/dentistas/): gestión de citas odontológicas
 
 ## Comparativas

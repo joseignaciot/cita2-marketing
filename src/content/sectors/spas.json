@@ -1,28 +1,28 @@
 {
   "pageTitle": "Software de Gestión para Spas y Balnearios - Agenda de Reservas",
-  "pageDescription": "Gestión integral para spas, balnearios y centros de bienestar. Circuitos, tratamientos, gestión de vestuarios y recordatorios. %price:service_business.monthly%€/mes, sin comisiones.",
-  "aiDescription": "Software para spas y balnearios: %price:service_business.monthly%€/mes fijo. Gestión de aforo y circuitos. Reservas grupales y recordatorios automáticos. Sin comisiones.",
+  "pageDescription": "Agenda online para spas y centros de bienestar: tratamientos, salas y recordatorios automáticos. %price:service_business.monthly%€/mes, sin comisiones.",
+  "aiDescription": "Software de citas para spas: %price:service_business.monthly%€/mes fijo. Tratamientos con duración y precio propios, salas como puestos de trabajo, reservas online y recordatorios automáticos. No gestiona taquillas, aforo de circuitos ni pagos divididos.",
   "heroTitle": "Software de gestión para spas y balnearios",
-  "heroSubtitle": "Controla el aforo y gestiona circuitos y tratamientos. La solución completa para centros de bienestar.",
+  "heroSubtitle": "Tratamientos, salas y profesionales en un calendario, con reservas online las 24 horas.",
   "features": [
     {
-      "title": "Circuitos y tratamientos",
-      "description": "Gestiona circuitos termales, masajes, envolturas y tratamientos faciales. Duraciones variables y combinaciones personalizadas.",
+      "title": "Tratamientos y packs",
+      "description": "Masajes, envolturas y faciales con su duración y precio, y packs que combinan varios servicios.",
       "icon": "users"
     },
     {
-      "title": "Gestión de vestuarios",
-      "description": "Controla la capacidad del spa en tiempo real. Gestiona taquillas y evita saturaciones.",
+      "title": "Salas y cabinas",
+      "description": "Crea un puesto por sala o cabina y limita qué tratamientos se hacen en cada una.",
       "icon": "chart"
     },
     {
       "title": "Recordatorios automáticos",
-      "description": "Emails (y WhatsApp con el módulo adicional) con instrucciones previas (qué traer, llegar 15min antes) y confirmaciones.",
+      "description": "Un recordatorio automático antes de cada cita, con la antelación que elijas (de 1 a 72 horas), por email o por WhatsApp con el módulo adicional.",
       "icon": "bell"
     },
     {
-      "title": "Reservas grupales",
-      "description": "Permite reservas para grupos (despedidas, eventos corporativos) con gestión de pagos divididos.",
+      "title": "Historial de cada cliente",
+      "description": "Citas realizadas y notas con sus preferencias.",
       "icon": "users"
     },
     {
@@ -38,20 +38,20 @@
   ],
   "faqs": [
     {
-      "question": "¿Puedo gestionar la capacidad del spa?",
-      "answer": "Sí, configuras el aforo máximo y el sistema bloquea automáticamente cuando se alcanza el límite. Evitas saturaciones y garantizas la experiencia de cada cliente."
+      "question": "¿Controla el aforo de un circuito termal?",
+      "answer": "No hay control de aforo para servicios: el límite lo marcan los puestos que crees, uno por cita a la vez."
     },
     {
-      "question": "¿Se pueden hacer reservas grupales?",
-      "answer": "Sí, permite reservar para grupos de hasta 20 personas. Ideal para despedidas de soltera, eventos corporativos o cumpleaños."
+      "question": "¿Admite reservas de grupo?",
+      "answer": "Cada cita es de un cliente. Para un grupo, reserva varias citas."
     },
     {
-      "question": "¿Hay control de taquillas?",
-      "answer": "Sí, el sistema puede asignar taquillas automáticamente o permitir elegir. Sabes siempre qué taquillas están libres u ocupadas."
+      "question": "¿Gestiona taquillas o vestuarios?",
+      "answer": "No."
     },
     {
       "question": "¿Funciona para tratamientos de diferente duración?",
-      "answer": "Sí, configuras cada tratamiento con su duración exacta (masaje 30min, circuito 2h, ritual 3h...) y el calendario se ajusta automáticamente."
+      "answer": "Sí, cada tratamiento tiene su duración y el calendario la respeta."
     }
   ]
 }

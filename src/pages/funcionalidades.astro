@@ -16,7 +16,7 @@ const schema = {
   '@type': 'SoftwareApplication',
   name: 'Agenda de Reservas - Funcionalidades',
   applicationCategory: 'BusinessApplication',
-  featureList: 'Reservas online, Recordatorios automáticos, CRM, Pagos online, WhatsApp Business, Estadísticas'
+  featureList: 'Reservas online, Recordatorios automáticos, CRM, Estadísticas'
 };
 
 const featureCategories = [
@@ -41,7 +41,7 @@ const featureCategories = [
     features: [
       { name: 'Ficha de cliente completa', desc: 'Datos de contacto, historial de citas, preferencias, notas y cumpleaños.' },
       { name: 'Historial de servicios', desc: 'Qué tratamientos ha recibido, cuándo, precios y observaciones.' },
-      { name: 'Etiquetas y segmentación', desc: 'Etiqueta clientes (VIP, nuevo, frecuente) para tratos personalizados.' },
+      { name: 'Etiquetas de comensal', desc: 'En restaurante, etiqueta las reservas (VIP, alergias, dietas) para el servicio.' },
       { name: 'Importación de clientes', desc: 'Importa tus clientes actuales desde un fichero CSV.' },
       { name: 'Exportación de datos', desc: 'Exporta tu base de datos cuando quieras. Tus datos son tuyos.' },
       { name: 'Búsqueda instantánea', desc: 'Encuentra cualquier cliente en segundos por nombre, teléfono o email.' },
@@ -87,11 +87,10 @@ const featureCategories = [
     title: 'Integraciones',
     icon: 'zap',
     features: [
-      { name: 'Google Calendar', desc: 'Sincronización bidireccional. Tus citas en tu calendario personal.' },
+      { name: 'Añadir al calendario', desc: 'Tu cliente guarda su reserva en su calendario (Google, Outlook o Apple) desde el enlace o el email.' },
       { name: 'WhatsApp Business API', desc: 'Conecta tu WhatsApp oficial para mensajes automáticos. Módulo opcional.' },
       { name: 'Stripe y Redsys', desc: 'Procesamiento de pagos seguro. Parte del módulo opcional de Cobros Online.' },
-      { name: 'Zapier (próximamente)', desc: 'Conecta con 5,000+ aplicaciones más.' },
-      { name: 'API REST', desc: 'Para desarrolladores: integra Agenda de Reservas con tus sistemas.' },
+      { name: 'API OCTO (turismo)', desc: 'Conecta tus actividades con revendedores compatibles con el estándar OCTO.' },
       { name: 'Widgets embed', desc: 'Inserta tu calendario de reservas en cualquier web.' },
     ]
   }
