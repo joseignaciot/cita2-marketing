@@ -7,10 +7,10 @@ const whatsapp = prices.addon_whatsapp.monthly;
 
 const page = {
   name: 'Booksy',
-  title: 'Alternativa a Booksy: precios y comparativa',
-  description: 'Booksy cuesta 34,99 € + IVA al mes y 8 € por cada empleado extra. Agenda de Reservas cobra una cuota por negocio con usuarios ilimitados.',
-  h1: 'Booksy frente a Agenda de Reservas: precios reales',
-  intro: `Booksy suma una cuota por cada empleado adicional. Agenda de Reservas cobra ${plan.monthly} € al mes por todo el equipo.`,
+  title: 'Precio de Booksy en 2027 y alternativa sin coste extra',
+  description: 'Booksy cuesta 34,99 € + IVA al mes, más 8 € por cada empleado adicional. Mira el coste para tu equipo y compáralo con una cuota por negocio.',
+  h1: 'Precio de Booksy: cuánto cuesta al mes',
+  intro: `Booksy publica 34,99 € + IVA al mes con un usuario y suma 8 € + IVA por cada empleado adicional. Como alternativa, Agenda de Reservas cobra ${plan.monthly} € + IVA al mes por todo el equipo.`,
   sources: [
     { label: 'biz.booksy.com/es-es/precios', url: 'https://biz.booksy.com/es-es/precios' },
   ],
@@ -39,6 +39,11 @@ const page = {
     { label: '5 empleados', theirs: '66,99 €/mes', ours: `${plan.monthly} €/mes` },
   ],
   costNote: `Cuotas mensuales sin IVA ni extras. Con 3 empleados la diferencia es de unos ${Math.round((50.99 - plan.monthly) * 12)} € al año, sin contar módulos.`,
+  sections: [
+    { heading: '¿Cuánto cuesta Booksy al año?', paragraphs: ['Con las cuotas mensuales publicadas, doce meses suman:'], items: ['1 usuario: 419,88 € + IVA.', '3 usuarios: 611,88 € + IVA.', '5 usuarios: 803,88 € + IVA.', `Agenda de Reservas: ${plan.monthly * 12} € + IVA en doce cuotas mensuales, o ${plan.yearly} € + IVA con pago anual.`] },
+    { heading: 'Qué puede subir la factura', paragraphs: [`En Booksy, además de los empleados adicionales, el Boost es opcional y cobra el 30 % de la primera visita de un cliente nuevo, con un máximo de 50 €. En Agenda de Reservas no hay comisión por reserva, pero los módulos se pagan aparte: por ejemplo, WhatsApp cuesta ${whatsapp} € al mes más las tarifas de Meta.`] },
+  ],
+  migration: true,
   chooseThem: [
     'Quieres captar clientes nuevos con su marketplace.',
     'Tus clientes ya usan la aplicación de Booksy.',
@@ -49,6 +54,7 @@ const page = {
     'Gestionas además un restaurante o actividades turísticas.',
   ],
   faqs: [
+    { q: '¿Cuánto cuesta Booksy al mes?', a: '34,99 € + IVA al mes con un usuario, según su página de precios consultada el 1 de enero de 2027.' },
     { q: '¿Booksy cobra por empleado?', a: 'Sí. Publica 34,99 € + IVA al mes con un usuario y 8 € + IVA al mes por cada empleado adicional.' },
     { q: '¿Cuál es más barato para 3 empleados?', a: `Booksy: 50,99 € + IVA al mes. Agenda de Reservas: ${plan.monthly} € + IVA al mes, sin módulos.` },
   ],

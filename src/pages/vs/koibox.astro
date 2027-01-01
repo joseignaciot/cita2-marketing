@@ -7,10 +7,10 @@ const whatsapp = prices.addon_whatsapp.monthly;
 
 const page = {
   name: 'Koibox',
-  title: 'Alternativa a Koibox: comparativa de precios',
-  description: 'Koibox publica planes de 15 a 55 € al mes según usuarios. Agenda de Reservas cobra una cuota por negocio con usuarios ilimitados. Compara.',
-  h1: 'Koibox frente a Agenda de Reservas',
-  intro: `Koibox cobra según el plan y el número de usuarios. Agenda de Reservas cobra ${plan.monthly} € al mes por negocio.`,
+  title: 'Precios de Koibox en 2027 y alternativa comparada',
+  description: 'Planes de Koibox: Free, Lite 15 €, Basic 30 €, Gold 40 € y Platinum 55 € al mes. Compara usuarios y funciones con una alternativa de cuota única.',
+  h1: 'Precios de Koibox y alternativa',
+  intro: `Koibox publica un plan Free y cuatro de pago: 15, 30, 40 y 55 € al mes más impuestos, según usuarios y funciones. Como alternativa, Agenda de Reservas cobra ${plan.monthly} € + IVA al mes por negocio, con usuarios ilimitados.`,
   sources: [
     { label: 'koibox.cloud/en/pricing', url: 'https://koibox.cloud/en/pricing/' },
   ],
@@ -60,6 +60,7 @@ const page = {
   costNote: 'Facturación mensual, sin impuestos. Koibox tiene planes más baratos que el nuestro (Free y Lite) con menos funciones o usuarios.',
   migration: true,
   sections: [
+    {"heading": "¿Qué plan de Koibox necesitas?", "items": ["Una persona sin reservas online: Free (0 €) o Lite (15 € al mes).", "Reservas online y hasta 3 usuarios: Basic (30 € al mes, 300 € al año).", "Hasta 5 usuarios: Gold (40 € al mes, 400 € al año).", "Hasta 8 usuarios: Platinum (55 € al mes, 550 € al año)."]},
     {"heading": "Qué comparar además de la cuota", "paragraphs": ["Koibox y Agenda de Reservas tienen cuotas parecidas para un equipo pequeño, así que la decisión suele estar en cómo se cuentan los usuarios y en qué plan entra cada función. Con Koibox, las reservas online empiezan en el plan Basic; en Agenda de Reservas están en el plan base."]},
     {"heading": "Lo que incluye nuestro plan base", "items": ["Reservas online, página propia y widget.", "Usuarios ilimitados, cada uno con su agenda.", "Ficha de clientes con historial y notas.", "Recordatorios por email y encuestas de satisfacción.", "Dashboard de citas e ingresos y exportación de datos."]},
     {"heading": "Si vienes de un Kit Digital", "paragraphs": ["Si contrataste tu software actual con una subvención, comprueba en tu acuerdo la duración comprometida y los requisitos de justificación antes de cambiar. Es una condición de tu contrato y de la ayuda, no de ninguna de las dos herramientas."]},
@@ -74,6 +75,7 @@ const page = {
     'Gestionas además un restaurante o actividades turísticas.',
   ],
   faqs: [
+    { q: '¿Cuánto cuesta Koibox al mes?', a: 'Publica Free a 0 €, Lite a 15 €, Basic a 30 €, Gold a 40 € y Platinum a 55 € al mes, sin impuestos (consultado el 1 de enero de 2027).' },
     { q: '¿Koibox tiene prueba gratuita?', a: 'Sí, publica 15 días de prueba gratuita, además de un plan Free.' },
     { q: '¿Qué cuesta más para un equipo de 3?', a: `Koibox Basic cuesta 30 € al mes con 3 usuarios y Agenda de Reservas ${plan.monthly} € al mes: prácticamente lo mismo.` },
     {"q": "¿Puedo importar mis clientes desde Koibox?", "a": "Sí, si los exportas a CSV: nombre, apellidos, teléfono y email. El historial de citas no se importa."},
