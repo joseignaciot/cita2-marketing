@@ -30,3 +30,6 @@ Delegated direct: one writer (2+ non-trivial files).
 
 ## Follow-up found (outside this task's files)
 - `gestionar-turnos-restaurante`, `restaurantes`, `funcionalidades` still state that table bookings charge deposits.
+
+## Follow-up: table deposits
+The app never charges deposits on table bookings (`settings.payments.paymentModeNotForTables`); it offers a card guarantee. Corrected the remaining claims in `gestionar-turnos-restaurante`, `restaurantes`, `restaurantes.json`, `funcionalidades`, `guias/index` and `DashboardMockup`. Build 50 pages, tests 2 pass, site check: only the CMS `/admin/` page is flagged. Not checked visually.

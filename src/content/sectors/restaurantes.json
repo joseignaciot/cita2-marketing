@@ -51,7 +51,7 @@
     },
     {
       "question": "¿Se pueden pedir depósitos?",
-      "answer": "Sí, es opcional y configurable. Puedes pedir depósito para grupos grandes, fines de semana o días especiales. El pago se procesa mediante Stripe o Redsys, con el módulo de Cobros online (desde %price:addon_payments.monthly%€/mes)."
+      "answer": "En las reservas de mesa no se pide depósito ni pago online. Puedes exigir una garantía con tarjeta, con el módulo de Cobros online (desde %price:addon_payments.monthly%€/mes): el comensal registra su tarjeta al reservar y solo se le cobra si no se presenta o cancela tarde."
     },
     {
       "question": "¿Funciona para restaurantes con terraza?",

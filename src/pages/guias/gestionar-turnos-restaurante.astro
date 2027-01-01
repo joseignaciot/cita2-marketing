@@ -17,8 +17,8 @@ const faqItems = [
               a: 'El sistema envía recordatorios por email automáticamente sin configuración adicional. Con el módulo de WhatsApp Business API (+%price:addon_whatsapp.monthly%€/mes), los recordatorios se envían también por WhatsApp. Eliges con qué antelación se envía el recordatorio, de 1 a 72 horas, y el mensaje de WhatsApp incluye un botón al enlace de la reserva.'
             },
             {
-              q: '¿Puedo cobrar depósito solo para grupos grandes?',
-              a: 'Sí, es una de las configuraciones más habituales. Defines el umbral de comensales a partir del cual se activa el depósito, por ejemplo 8 personas, y el importe (fijo por reserva o por comensal). Para reservas por debajo de ese umbral no se aplica ningún cargo. El comensal abona el depósito con tarjeta al confirmar la reserva online.'
+              q: '¿Puedo cobrar un depósito al reservar una mesa?',
+              a: 'No. Las reservas de mesa no piden anticipo ni pago online. Para protegerlas puedes exigir una garantía con tarjeta, con el módulo Cobros Online: el comensal registra su tarjeta al reservar y solo se le cobra si no se presenta o cancela tarde.'
             },
             {
               q: '¿El sistema funciona para terrazas con aforo separado?',
@@ -69,7 +69,7 @@ const schema = {
   description={pageDescription}
   canonicalUrl={canonicalUrl}
   schema={schema}
-  aiDescription="Guía práctica para que restaurantes en España gestionen sus turnos de comida y cena, lista de espera digital y depósitos para grupos grandes con un sistema de reservas propio, sin pagar comisión por comensal a TheFork ni a ningún marketplace. Plan Restaurante de Agenda de Reservas: %price:restaurant.monthly%€/mes fijo."
+  aiDescription="Guía práctica para que restaurantes en España gestionen sus turnos de comida y cena, lista de espera digital y garantía con tarjeta con un sistema de reservas propio, sin pagar comisión por comensal a TheFork ni a ningún marketplace. Plan Restaurante de Agenda de Reservas: %price:restaurant.monthly%€/mes fijo."
 >
   <Header />
 
@@ -101,7 +101,7 @@ const schema = {
           Cómo gestionar los turnos<br class="hidden md:block" /> de tu restaurante sin TheFork
         </h1>
         <p class="text-xl text-gray-300 mb-8 max-w-2xl leading-relaxed">
-          Reservas de mesas, turnos de comida y cena, lista de espera digital y cobro de depósito para grupos: todo desde tu propia web, sin ceder un céntimo por comensal a ningún intermediario.
+          Reservas de mesas, turnos de comida y cena, lista de espera digital y garantía con tarjeta contra no-shows: todo desde tu propia web, sin ceder un céntimo por comensal a ningún intermediario.
         </p>
 
         <div class="flex flex-wrap gap-6 text-sm text-gray-300">
@@ -309,46 +309,20 @@ const schema = {
           </p>
         </div>
 
-        <!-- Paso 5: Depósito para grupos grandes -->
+        <!-- Paso 3: Garantía con tarjeta -->
         <div>
           <div class="flex items-center gap-4 mb-5">
             <span class="flex-shrink-0 w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg">3</span>
             <h2 class="text-2xl font-bold text-gray-900">
-              ¿Cómo cobrar un depósito para reservas de grupos grandes?
+              ¿Cómo proteger las reservas de mesa frente a los no-shows?
             </h2>
           </div>
           <p class="text-gray-700 mb-4 leading-relaxed">
-            El depósito para grupos grandes es la medida más efectiva contra los no-shows en reservas de alto impacto. Un grupo de 10 personas que no aparece puede arruinar la noche de un restaurante mediano. Con un depósito de 10-20€ por persona, el compromiso es real y la tasa de ausencias cae drásticamente.
+            En Agenda de Reservas las reservas de mesa no piden depósito ni pago online. Lo que puedes activar es una garantía con tarjeta: el comensal registra su tarjeta al reservar y solo se le cobra si no se presenta o cancela tarde.
           </p>
           <p class="text-gray-700 mb-4 leading-relaxed">
-            En Agenda de Reservas puedes configurar el cobro de depósito de forma condicional: solo se activa cuando la reserva supera el número de comensales que determines. Para una pareja o una familia de cuatro no hay ningún cargo; para un grupo de cumpleaños de doce personas, el depósito se cobra automáticamente al confirmar.
+            Requiere el módulo Cobros Online. Explica la condición antes de que el comensal reserve: cuánto se cobra y en qué casos. Puedes ampliarlo en la <a href="/guias/depositos-reservas-restaurante/" class="text-blue-600 hover:underline font-medium">guía sobre depósitos y garantías en restaurantes</a>.
           </p>
-
-          <div class="bg-gray-50 rounded-xl border border-gray-200 p-5 mb-6">
-            <h3 class="font-semibold text-gray-900 mb-3">Opciones de depósito para restaurantes</h3>
-            <div class="grid sm:grid-cols-2 gap-4 text-sm">
-              <div>
-                <p class="font-medium text-gray-800 mb-2">Depósito fijo por reserva</p>
-                <p class="text-gray-600">Por ejemplo, 50€ por reserva de grupo, independientemente del número de personas. Sencillo de comunicar y de gestionar.</p>
-              </div>
-              <div>
-                <p class="font-medium text-gray-800 mb-2">Depósito por comensal</p>
-                <p class="text-gray-600">Por ejemplo, 10€ por persona para grupos de 8 o más. Se adapta al tamaño del grupo y resulta más equitativo.</p>
-              </div>
-              <div>
-                <p class="font-medium text-gray-800 mb-2">Prepago del menú</p>
-                <p class="text-gray-600">Para menús cerrados de grupos, puedes cobrar el 100% del menú por adelantado. Elimina completamente el riesgo de no-show.</p>
-              </div>
-              <div>
-                <p class="font-medium text-gray-800 mb-2">Sin depósito para clientes habituales</p>
-                <p class="text-gray-600">Puedes eximir del depósito a clientes con historial de reservas cumplidas, manteniendo la flexibilidad para clientes de confianza.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-900">
-            <strong>Comunicación recomendada:</strong> Presenta el depósito como una "reserva garantizada" para grupos, no como un cargo adicional. El mensaje "Tu mesa queda confirmada con un depósito de X€ que se descuenta del total al llegar" es percibido de forma muy positiva por los comensales que organizan eventos.
-          </div>
         </div>
 
       </section>
@@ -372,7 +346,7 @@ const schema = {
                 'Turnos de comida y cena',
                 'Aforos por turno y zona',
                 'Lista de espera digital',
-                'Depósito para grupos',
+                'Garantía con tarjeta (módulo Cobros Online)',
                 'Recordatorios por email',
                 'Historial de comensales',
                 'Soporte en español'
@@ -433,7 +407,7 @@ const schema = {
               'Configura los turnos de comida y cena con sus aforos máximos',
               'Define las franjas horarias de entrada dentro de cada turno',
               'Activa la lista de espera digital para turnos que se llenen',
-              'Configura el depósito automático para grupos de 8 o más comensales',
+              'Si quieres protegerte de los no-shows, activa la garantía con tarjeta (módulo Cobros Online)',
               'Publica el enlace de reserva en tu web, Instagram y Google Business',
               'Activa los recordatorios automáticos por email (y WhatsApp si tienes el módulo activado)'
             ].map((step, i) => (
