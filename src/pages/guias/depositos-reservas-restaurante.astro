@@ -205,8 +205,8 @@ const schema = {
             <p class="text-2xl font-bold text-gray-900 mb-2">50€</p>
             <p class="text-sm text-gray-600 mb-3">Por reserva, independientemente del tamaño del grupo</p>
             <ul class="text-xs text-gray-500 space-y-1">
-              <li class="flex items-start gap-1"><span class="text-green-600 font-bold mt-0.5">+</span> Muy sencillo de comunicar</li>
-              <li class="flex items-start gap-1"><span class="text-green-600 font-bold mt-0.5">+</span> Fácil de gestionar</li>
+              <li class="flex items-start gap-1"><span class="text-green-700 font-bold mt-0.5">+</span> Muy sencillo de comunicar</li>
+              <li class="flex items-start gap-1"><span class="text-green-700 font-bold mt-0.5">+</span> Fácil de gestionar</li>
               <li class="flex items-start gap-1"><span class="text-red-500 font-bold mt-0.5">−</span> Menos equitativo entre grupos grandes y pequeños</li>
             </ul>
           </div>
@@ -218,9 +218,9 @@ const schema = {
             <p class="text-2xl font-bold text-gray-900 mb-2">10€-15€<span class="text-sm font-normal text-gray-500">/persona</span></p>
             <p class="text-sm text-gray-600 mb-3">Para grupos de 8 o más comensales</p>
             <ul class="text-xs text-gray-500 space-y-1">
-              <li class="flex items-start gap-1"><span class="text-green-600 font-bold mt-0.5">+</span> Se escala con el tamaño del grupo</li>
-              <li class="flex items-start gap-1"><span class="text-green-600 font-bold mt-0.5">+</span> Percibido como justo</li>
-              <li class="flex items-start gap-1"><span class="text-green-600 font-bold mt-0.5">+</span> Descontable del total fácilmente</li>
+              <li class="flex items-start gap-1"><span class="text-green-700 font-bold mt-0.5">+</span> Se escala con el tamaño del grupo</li>
+              <li class="flex items-start gap-1"><span class="text-green-700 font-bold mt-0.5">+</span> Percibido como justo</li>
+              <li class="flex items-start gap-1"><span class="text-green-700 font-bold mt-0.5">+</span> Descontable del total fácilmente</li>
             </ul>
           </div>
           <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
@@ -228,8 +228,8 @@ const schema = {
             <p class="text-2xl font-bold text-gray-900 mb-2">30%-50%</p>
             <p class="text-sm text-gray-600 mb-3">Del presupuesto acordado para menús cerrados</p>
             <ul class="text-xs text-gray-500 space-y-1">
-              <li class="flex items-start gap-1"><span class="text-green-600 font-bold mt-0.5">+</span> Proporcional al riesgo real</li>
-              <li class="flex items-start gap-1"><span class="text-green-600 font-bold mt-0.5">+</span> Ideal para eventos</li>
+              <li class="flex items-start gap-1"><span class="text-green-700 font-bold mt-0.5">+</span> Proporcional al riesgo real</li>
+              <li class="flex items-start gap-1"><span class="text-green-700 font-bold mt-0.5">+</span> Ideal para eventos</li>
               <li class="flex items-start gap-1"><span class="text-red-500 font-bold mt-0.5">−</span> Requiere presupuesto previo</li>
             </ul>
           </div>
@@ -255,22 +255,22 @@ const schema = {
             <tbody class="divide-y divide-gray-100">
               <tr class="hover:bg-gray-50 transition-colors">
                 <td class="py-4 px-5 font-medium text-gray-900">Grupo de 10 personas (no-show)</td>
-                <td class="py-4 px-5 text-red-600 font-medium">−350€ en facturación perdida</td>
+                <td class="py-4 px-5 text-red-700 font-medium">−350€ en facturación perdida</td>
                 <td class="py-4 px-5 text-green-700 font-medium">+100€ de depósito retenido</td>
               </tr>
               <tr class="hover:bg-gray-50 transition-colors">
                 <td class="py-4 px-5 font-medium text-gray-900">Tasa de no-show en grupos</td>
-                <td class="py-4 px-5 text-red-600">20% de las reservas de grupo (supuesto)</td>
+                <td class="py-4 px-5 text-red-700">20% de las reservas de grupo (supuesto)</td>
                 <td class="py-4 px-5 text-green-700">3% (supuesto)</td>
               </tr>
               <tr class="hover:bg-gray-50 transition-colors">
                 <td class="py-4 px-5 font-medium text-gray-900">20 reservas de grupo/mes (10 personas c/u)</td>
-                <td class="py-4 px-5 text-red-600">~4 no-shows = −1.400€/mes</td>
+                <td class="py-4 px-5 text-red-700">~4 no-shows = −1.400€/mes</td>
                 <td class="py-4 px-5 text-green-700">Menos de 1 no-show = pérdida mínima</td>
               </tr>
               <tr class="hover:bg-gray-50 transition-colors">
                 <td class="py-4 px-5 font-medium text-gray-900">Coste anual estimado de los no-shows</td>
-                <td class="py-4 px-5 text-red-600 font-bold">~16.800€/año</td>
+                <td class="py-4 px-5 text-red-700 font-bold">~16.800€/año</td>
                 <td class="py-4 px-5 text-green-700 font-bold">~2.300€/año</td>
               </tr>
             </tbody>
@@ -526,7 +526,7 @@ const schema = {
                 'Sin comisión de Agenda de Reservas sobre el cobro'
               ].map(f => (
                 <li class="flex items-center gap-2">
-                  <svg class="w-4 h-4 text-green-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                  <svg class="w-4 h-4 text-green-700 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
                   {f}
                 </li>
               ))}
@@ -627,7 +627,7 @@ const schema = {
         <h2 class="text-2xl md:text-3xl font-bold mb-4">
           Activa el cobro de depósitos en tu restaurante
         </h2>
-        <p class="text-blue-100 mb-8 max-w-xl mx-auto leading-relaxed">
+        <p class="text-white mb-8 max-w-xl mx-auto leading-relaxed">
           15 días de prueba gratuita sin tarjeta. Configura los turnos, el umbral de depósito y el cobro online antes de decidir. Soporte en español incluido.
         </p>
         <div class="flex flex-wrap justify-center gap-4">

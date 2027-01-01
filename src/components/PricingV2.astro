@@ -9,7 +9,7 @@ const pricing = prices;
 
 const colorMap: Record<string, { border: string; badge: string; price: string; btn: string }> = {
   blue:   { border: 'border-blue-200',   badge: 'bg-blue-100 text-blue-700',   price: 'text-blue-700',   btn: 'bg-blue-600 hover:bg-blue-700' },
-  orange: { border: 'border-orange-200', badge: 'bg-orange-100 text-orange-700', price: 'text-orange-700', btn: 'bg-orange-500 hover:bg-orange-600' },
+  orange: { border: 'border-orange-200', badge: 'bg-orange-100 text-orange-700', price: 'text-orange-700', btn: 'bg-orange-700 hover:bg-orange-800' },
   purple: { border: 'border-purple-200', badge: 'bg-purple-100 text-purple-700', price: 'text-purple-700', btn: 'bg-purple-600 hover:bg-purple-700' },
 };
 
@@ -121,7 +121,7 @@ const baseFeatures = [
       <span class="feature-bubble mb-4 inline-block">Precio transparente</span>
       <h2 class="text-headline text-gray-900 mb-6">
         Elige tu plan base.<br />
-        <span class="text-gray-400">Añade solo lo que necesitas.</span>
+        <span class="text-gray-500">Añade solo lo que necesitas.</span>
       </h2>
       <p class="text-body text-lg">
         Sin comisiones por reserva, sin límites de clientes ni usuarios.
@@ -146,11 +146,11 @@ const baseFeatures = [
           <div class="mb-6">
             <div class="flex items-baseline gap-1">
               <span class={plan.priceClass}><span data-price-key={`${plan.key}.monthly`}>{plan.monthly}</span>€</span>
-              <span class="text-gray-400">/mes</span>
+              <span class="text-gray-500">/mes</span>
             </div>
             <p class="text-sm text-gray-500 mt-1">
               O <strong class="text-gray-700"><span data-price-key={`${plan.key}.yearly`}>{plan.yearly}</span>€/año</strong>
-              <span class="text-green-600 ml-1">(ahorras <span data-price-yearly-saving={plan.key}>{plan.saving}</span>€)</span>
+              <span class="text-green-700 ml-1">(ahorras <span data-price-yearly-saving={plan.key}>{plan.saving}</span>€)</span>
             </p>
           </div>
           <ul class="space-y-2 mb-8 flex-1">
@@ -232,7 +232,7 @@ const baseFeatures = [
             <span data-price-calc="service_business.monthly+addon_whatsapp.monthly+addon_payments.monthly">{pricing.service_business.monthly + pricing.addon_whatsapp.monthly + pricing.addon_payments.monthly}</span>€/mes
           </span>
         </div>
-        <p class="text-gray-500 text-xs pt-1">Precios sin IVA. Las tarifas por mensaje de Meta van aparte.</p>
+        <p class="text-gray-400 text-xs pt-1">Precios sin IVA. Las tarifas por mensaje de Meta van aparte.</p>
       </div>
     </div>
 
