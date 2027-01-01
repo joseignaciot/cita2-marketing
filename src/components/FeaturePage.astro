@@ -1,0 +1,97 @@
+---
+// Shared layout for the module pages. Only describe what the app does today.
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import '../styles/apple-design.css';
+import { prices } from '../lib/pricing.js';
+
+interface Props {
+  slug: string;
+  name: string;
+  title: string;
+  description: string;
+  h1: string;
+  intro: string;
+  priceKey: 'addon_whatsapp' | 'addon_ai_assistant' | 'addon_voice_assistant' | 'addon_invoicing_certified';
+  priceNote: string;
+  sections: { heading: string; text?: string; items?: string[] }[];
+  faqs: { q: string; a: string }[];
+  related: { href: string; label: string }[];
+}
+
+const { slug, name, title, description, h1, intro, priceKey, priceNote, sections, faqs, related } = Astro.props;
+const price = prices[priceKey];
+const canonicalUrl = `https://agendadereservas.com/${slug}/`;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://agendadereservas.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Funcionalidades', item: 'https://agendadereservas.com/funcionalidades/' },
+        { '@type': 'ListItem', position: 3, name, item: canonicalUrl },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map(({ q, a }) => ({
+        '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a },
+      })),
+    },
+  ],
+};
+---
+
+<Layout title={title} description={description} canonicalUrl={canonicalUrl} schema={schema}>
+  <Header />
+  <main>
+    <section class="section-apple bg-white border-b border-gray-100">
+      <div class="container-apple text-center max-w-3xl mx-auto">
+        <nav aria-label="Migas de pan" class="text-sm text-gray-600 mb-6">
+          <a href="/" class="hover:text-gray-900">Inicio</a> › <a href="/funcionalidades/" class="hover:text-gray-900">Funcionalidades</a> › <span>{name}</span>
+        </nav>
+        <h1 class="text-headline text-gray-900 mb-6">{h1}</h1>
+        <p class="text-body text-lg mb-6">{intro}</p>
+        <p class="text-gray-900 font-semibold mb-2">Módulo opcional: +{price.monthly} €/mes o +{price.yearly} €/año, sin IVA.</p>
+        <p class="text-sm text-gray-600 mb-8">{priceNote}</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="https://app.agendadereservas.com" class="btn-apple-primary px-8 py-4">Probar 15 días sin tarjeta</a>
+          <a href="/precios/" class="btn-apple-secondary px-8 py-4">Ver todos los precios</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-apple bg-gray-50">
+      <div class="container-apple max-w-3xl mx-auto space-y-10">
+        {sections.map((s) => (
+          <div>
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">{s.heading}</h2>
+            {s.text && <p class="text-gray-700 leading-relaxed mb-3">{s.text}</p>}
+            {s.items && <ul class="space-y-2 text-gray-700 list-disc pl-5">{s.items.map((i) => <li>{i}</li>)}</ul>}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="section-apple bg-white">
+      <div class="container-apple max-w-3xl mx-auto">
+        <h2 class="text-2xl font-bold text-gray-900 mb-8">Preguntas frecuentes</h2>
+        <div class="space-y-4">
+          {faqs.map(({ q, a }) => (
+            <details class="border border-gray-200 rounded-xl">
+              <summary class="px-6 py-4 cursor-pointer font-semibold text-gray-900">{q}</summary>
+              <p class="px-6 pb-4 text-gray-700 text-sm leading-relaxed">{a}</p>
+            </details>
+          ))}
+        </div>
+        <p class="text-sm text-gray-600 mt-8">
+          Sigue leyendo:
+          {related.map((r, i) => <Fragment>{i > 0 && ' · '}<a href={r.href} class="text-blue-700 underline">{r.label}</a></Fragment>)}
+        </p>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

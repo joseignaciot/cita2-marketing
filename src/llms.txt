@@ -62,3 +62,10 @@ Agenda de Reservas es un SaaS español para gestionar citas, reservas online y c
 - [Contacto](https://agendadereservas.com/contacto): soporte y consultas
 - [Términos y condiciones](https://agendadereservas.com/terminos): condiciones del servicio
 - [Política de privacidad](https://agendadereservas.com/legal/privacidad): protección de datos y RGPD
+
+## Módulos opcionales
+
+- [WhatsApp](https://agendadereservas.com/whatsapp/): confirmaciones, recordatorios y bandeja de conversaciones. Tarifas de Meta aparte.
+- [Asistente con IA](https://agendadereservas.com/asistente-ia/): chat en la web y respuestas por WhatsApp, 100 conversaciones al mes.
+- [Asistente de voz](https://agendadereservas.com/asistente-voz/): solo turismo y actividades, con configuración previa.
+- [Facturación TicketBAI y Verifactu](https://agendadereservas.com/facturacion-ticketbai-verifactu/): Navarra no está soportada.

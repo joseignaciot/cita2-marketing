@@ -8,6 +8,12 @@ const { activeNav } = Astro.props;
 const navItems = [
   { label: 'Producto', href: '/funcionalidades' },
   { label: 'Precios', href: '/precios' },
+  { label: 'Módulos', href: '#', hasDropdown: true, dropdownItems: [
+    { label: 'WhatsApp', href: '/whatsapp/' },
+    { label: 'Asistente con IA', href: '/asistente-ia/' },
+    { label: 'Asistente de voz', href: '/asistente-voz/' },
+    { label: 'TicketBAI y Verifactu', href: '/facturacion-ticketbai-verifactu/' },
+  ]},
   { label: 'Sectores', href: '#', hasDropdown: true, dropdownItems: [
     { label: 'Peluquerías', href: '/peluquerias' },
     { label: 'Centros de estética', href: '/estetica' },
