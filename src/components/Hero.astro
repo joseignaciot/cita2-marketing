@@ -1,11 +1,16 @@
 ---
+import ProductShot from './ProductShot.astro';
+import type { Sector } from '../lib/productShots';
+
 interface Props {
   title: string;
   subtitle: string;
   ctaText?: string;
   ctaHref?: string;
   secondaryCta?: { text: string; href: string };
-  image?: string;
+  sector: Sector;
+  /** Show only the booking page, for pages that show the panel further down. */
+  soloReserva?: boolean;
 }
 
 const { 
@@ -14,7 +19,8 @@ const {
   ctaText = 'Empezar prueba gratis',
   ctaHref = 'https://app.agendadereservas.com',
   secondaryCta,
-  image = '/hero-illustration.svg'
+  sector,
+  soloReserva = false
 } = Astro.props;
 ---
 
@@ -67,23 +73,12 @@ const {
         </div>
       </div>
       
-      <!-- Image -->
-      <div class="relative">
-        <div class="relative bg-white rounded-2xl shadow-2xl p-4 md:p-6 border border-gray-100">
-          <div class="aspect-[4/3] bg-gradient-to-br from-primary-100 to-primary-50 rounded-xl flex items-center justify-center">
-            <div class="text-center p-8">
-              <div class="w-24 h-24 mx-auto mb-4 bg-primary-600 rounded-2xl flex items-center justify-center shadow-lg">
-                <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                </svg>
-              </div>
-              <p class="text-primary-900 font-semibold">Tu agenda, organizada</p>
-              <p class="text-primary-600 text-sm mt-1">Reservas 24/7</p>
-            </div>
-          </div>
-        </div>
-        
-      </div>
+      <!-- Product screenshots -->
+      <ProductShot
+        panel={soloReserva ? undefined : `${sector}-panel`}
+        reserva={`${sector}-reserva`}
+        priority
+      />
     </div>
   </div>
 </section>
