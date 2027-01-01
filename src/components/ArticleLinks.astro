@@ -1,0 +1,14 @@
+---
+// In-body links every blog article carries: its sector, pricing and a comparison or guide.
+interface Props {
+  links: { href: string; label: string }[];
+}
+const { links } = Astro.props;
+---
+
+<p class="text-gray-700 mb-12 text-center">
+  En esta web:
+  {links.map((link, i) => (
+    <Fragment>{i > 0 && ' · '}<a href={link.href} class="text-blue-700 underline">{link.label}</a></Fragment>
+  ))}
+</p>

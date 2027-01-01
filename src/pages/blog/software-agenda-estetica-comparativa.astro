@@ -1,4 +1,5 @@
 ---
+import ArticleLinks from '../../components/ArticleLinks.astro';
 import { prices } from '../../lib/pricing.js';
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
@@ -12,6 +13,12 @@ const canonicalUrl = 'https://agendadereservas.com/blog/software-agenda-estetica
 
 const pageTitle = 'Software de Agenda para Estética: Comparativa 2026 + Precios';
 const pageDescription = 'Análisis completo de los mejores software de agenda para centros de estética. Comparamos funciones y precios. Precios publicados de Agenda de Reservas, AgendaPro, Koibox, Treatwell y Fresha.';
+export const article = {
+  title: 'Software de Agenda para Estética: Comparativa 2026 + Precios',
+  description: 'Análisis completo de los mejores software de agenda para centros de estética. Comparamos funciones y precios. Precios publicados de Agenda de Reservas, AgendaPro, Koibox, Treatwell y Fresha.',
+  category: 'sectores',
+  date: '2026-03-23',
+};
 
 const breadcrumbItems = [
   { name: 'Inicio', url: 'https://agendadereservas.com/' },
@@ -80,6 +87,13 @@ const faqs = [
             Comparativa completa 2026 de software de gestión para centros de estética. Precios publicados por cada proveedor, con su fuente, para tu centro.
           </p>
         </header>
+
+        <ArticleLinks links={[
+          { href: '/estetica/', label: 'software para centros de estética' },
+          { href: '/precios/', label: 'precios' },
+          { href: '/guias/software-cabinas-estetica/', label: 'guía de cabinas de estética' },
+        ]} />
+
 
         {/* Quick Answer Box */}
         <div class="bg-blue-50 rounded-2xl p-8 mb-16">

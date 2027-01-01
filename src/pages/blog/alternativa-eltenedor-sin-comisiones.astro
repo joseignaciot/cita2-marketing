@@ -1,4 +1,5 @@
 ---
+import ArticleLinks from '../../components/ArticleLinks.astro';
 import { prices } from '../../lib/pricing.js';
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
@@ -15,6 +16,12 @@ const canonicalUrl = 'https://agendadereservas.com/blog/alternativa-eltenedor-si
 
 const pageTitle = 'Alternativa a TheFork/ElTenedor: Reservas sin comisiones (2026)';
 const pageDescription = 'TheFork cobra una comisión sobre las reservas de su plataforma. Con un sistema propio pagas una cuota fija mensual y los datos de tus clientes son tuyos. Cómo hacer la transición.';
+export const article = {
+  title: 'Alternativa a TheFork/ElTenedor: Reservas sin comisiones (2026)',
+  description: 'TheFork cobra una comisión sobre las reservas de su plataforma. Con un sistema propio pagas una cuota fija mensual y los datos de tus clientes son tuyos. Cómo hacer la transición.',
+  category: 'marketing',
+  date: '2026-03-22',
+};
 
 const breadcrumbItems = [
   { name: 'Inicio', url: 'https://agendadereservas.com/' },
@@ -83,6 +90,13 @@ const faqs = [
             TheFork cobra comisión sobre las reservas que llegan por su plataforma y no publica el porcentaje. Cómo reducir esa dependencia con un canal de reservas directo.</p>
           
         </header>
+
+        <ArticleLinks links={[
+          { href: '/restaurantes/', label: 'software de reservas para restaurantes' },
+          { href: '/precios/', label: 'precios' },
+          { href: '/vs/thefork/', label: 'comparativa con TheFork' },
+        ]} />
+
 
         <!-- The Problem -->
         <div class="bg-red-50 rounded-2xl p-8 mb-16">

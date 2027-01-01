@@ -12,6 +12,8 @@ readingTime: 5
 
 Las ausencias son el dolor de cabeza de todo negocio de servicios. En una peluquería, una cita perdida no solo significa ingresos que no entran, sino también tiempo valioso que no se recupera.
 
+En esta web tienes el [software para peluquerías](/peluquerias/), los [precios](/precios/) y la [guía para cobrar un anticipo en la peluquería](/guias/cobrar-anticipo-peluqueria/).
+
 ## El problema de las ausencias
 
 En negocios de servicios por cita, las ausencias no avisadas (no-shows) son habituales. El impacto económico depende del ticket medio y el volumen:

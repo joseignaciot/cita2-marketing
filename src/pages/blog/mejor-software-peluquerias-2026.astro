@@ -1,4 +1,5 @@
 ---
+import ArticleLinks from '../../components/ArticleLinks.astro';
 import { prices } from '../../lib/pricing.js';
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
@@ -15,6 +16,12 @@ const canonicalUrl = 'https://agendadereservas.com/blog/mejor-software-peluqueri
 
 const pageTitle = 'Mejor Software para Peluquerías 2026: Comparativa de Precios';
 const pageDescription = 'Análisis completo del mejor software de gestión para peluquerías. Precios publicados de Agenda de Reservas, AgendaPro y Koibox y qué mirar antes de elegir.';
+export const article = {
+  title: 'Mejor Software para Peluquerías 2026: Comparativa de Precios',
+  description: 'Análisis completo del mejor software de gestión para peluquerías. Precios publicados de Agenda de Reservas, AgendaPro y Koibox y qué mirar antes de elegir.',
+  category: 'sectores',
+  date: '2026-03-25',
+};
 
 const breadcrumbItems = [
   { name: 'Inicio', url: 'https://agendadereservas.com/' },
@@ -101,6 +108,13 @@ const faqs = [
           </p>
           
         </header>
+
+        <ArticleLinks links={[
+          { href: '/peluquerias/', label: 'software para peluquerías' },
+          { href: '/precios/', label: 'precios' },
+          { href: '/vs/agendapro/', label: 'comparativa con AgendaPro' },
+        ]} />
+
 
         {/* Quick Answer */}
         <div class="bg-blue-50 rounded-2xl p-8 mb-16">
