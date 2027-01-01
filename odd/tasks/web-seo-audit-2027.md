@@ -17,7 +17,7 @@ Fix SEO problems and contradictions on agendadereservas.com (audit of the 49 sit
 - [x] F3 Structure and content (points 13-21)
 - [x] F4 Technical (points 22-28)
 - [x] V Whole-site verification and Lighthouse before/after (home, /restaurantes/, /precios/)
-- [ ] D Push, PR, 28-point table
+- [x] D Push, PR, 28-point table
 
 ## Notes
 - PR #2 (claude/marketing-verified-features): only the "80%" removals still applied; its sector copy was superseded on main.
@@ -26,5 +26,5 @@ Fix SEO problems and contradictions on agendadereservas.com (audit of the 49 sit
 ## Evidence (2027-01-01)
 - Build: 50 pages; npm test 2/2; whole-site script: one H1, unique title/description, canonical, sitemap (50, with lastmod), 0 broken internal links or anchors.
 - Lighthouse mobile, local static server, LCP before -> after: home 6.2 -> 1.7 s, /restaurantes/ 4.6 -> 1.5 s, /precios/ 2.2 -> 1.4 s.
-- Pending: 301 redirects need a Netlify deploy preview; production PageSpeed not measured.
+- 6 redirects return 301 on deploy preview 3. Pending: production PageSpeed not measured.
 - RDD is off globally; no native review run.
