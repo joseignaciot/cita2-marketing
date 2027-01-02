@@ -6,7 +6,7 @@ import Footer from '../components/Footer.astro';
 import FAQ from '../components/FAQ.astro';
 import pricing from '../content/pricing.json';
 import Icon from '../components/Icon.astro';
-import { Check, X, Scissors, UtensilsCrossed, Compass, Bot, MessageCircle, Star, ChartColumn, Bell, Phone, Globe, Mail, CreditCard, ShieldCheck, FileText, Inbox } from '@lucide/astro';
+import { Check, X, Scissors, UtensilsCrossed, Compass, Bot, MessageCircle, Star, ChartColumn, Bell, Phone, Globe, Mail, CreditCard, ShieldCheck, FileText, Inbox, Ticket } from '@lucide/astro';
 
 // pricing.json "icon" fields are string keys (not emoji) — mapped to Lucide icons here.
 const contentIcons: Record<string, any> = {
@@ -25,6 +25,7 @@ const contentIcons: Record<string, any> = {
   invoice: FileText,
   shield: ShieldCheck,
   inbox: Inbox,
+  ticket: Ticket,
 };
 
 const { pageTitle, pageDescription, businessTypes, includedFree, addons, pricingFAQs } = pricing;
@@ -221,7 +222,7 @@ const canonicalUrl = 'https://agendadereservas.com/precios/';
       <div class="container mx-auto px-4 max-w-5xl">
         <div class="text-center mb-12">
           <h2 class="text-3xl font-bold text-gray-900 mb-3">Módulos opcionales</h2>
-          <p class="text-lg text-gray-600">Añade solo lo que necesitas, cuando lo necesites. Compatible con todos los planes base.</p>
+          <p class="text-lg text-gray-600">Añade solo lo que necesitas, cuando lo necesites. Compatibles con todos los planes base, salvo los que indican lo contrario.</p>
         </div>
 
         <div class="grid md:grid-cols-2 gap-8 mb-16">

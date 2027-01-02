@@ -1,6 +1,6 @@
 {
   "pageTitle": "Precios - Agenda de Reservas | Software de Gestión de Citas",
-  "pageDescription": "Servicios y turismo desde 29€/mes, restaurantes 39€/mes. Reservas online, hub de comunicación e informes incluidos. Módulos opcionales: WhatsApp, asistente con IA, SMS, cobros online, asistente de voz y facturación.",
+  "pageDescription": "Servicios y turismo desde 29€/mes, restaurantes 39€/mes. Reservas online, hub de comunicación e informes incluidos. Módulos opcionales: WhatsApp, asistente con IA, SMS, cobros online, asistente de voz, facturación y bonos de sesiones.",
   "businessTypes": [
     {
       "colorCls": "blue",
@@ -234,6 +234,22 @@
         "Correo del negocio conectado",
         "Presupuestos creados desde el email"
       ]
+    },
+    {
+      "id": "session_bonos",
+      "icon": "ticket",
+      "name": "Bonos de sesiones",
+      "priceKey": "addon_session_bonos.monthly",
+      "priceYearlyKey": "addon_session_bonos.yearly",
+      "price": 9,
+      "yearly": 90,
+      "description": "Solo para negocios de citas (plan Servicios). Crea bonos de varias sesiones de un servicio, véndelos a tus clientes desde el panel y descuenta una sesión con cada cita.",
+      "highlights": [
+        "Bonos con número de sesiones, precio y caducidad",
+        "Venta y canje desde el panel, por tu equipo",
+        "Saldo de sesiones en la ficha del cliente",
+        "Aviso por email antes de que caduque"
+      ]
     }
   ],
   "pricingFAQs": [
@@ -243,11 +259,15 @@
     },
     {
       "question": "¿Los módulos add-on son obligatorios?",
-      "answer": "No. Todos los módulos son opcionales: WhatsApp (+%price:addon_whatsapp.monthly%€), Asistente con IA (+%price:addon_ai_assistant.monthly%€), SMS (+%price:addon_sms.monthly%€), Cobros online (+%price:addon_payments.monthly%€), Asistente de voz (+%price:addon_voice_assistant.monthly%€), Facturación (+%price:addon_invoicing.monthly%€), Facturación certificada (+%price:addon_invoicing_certified.monthly%€) y Bandeja de correo (+%price:addon_email_inbox.monthly%€). Puedes empezar con el plan base y añadir módulos cuando los necesites, sin cambiar de plan. Las reservas online (página pública de reservas con enlace para compartir), el Communication Hub, las encuestas y los informes ya vienen incluidos en el plan base, sin coste adicional. En turismo, además, puedes insertar un widget por actividad en tu web activando el módulo Widget de reservas (hoy 0 €)."
+      "answer": "No. Todos los módulos son opcionales: WhatsApp (+%price:addon_whatsapp.monthly%€), Asistente con IA (+%price:addon_ai_assistant.monthly%€), SMS (+%price:addon_sms.monthly%€), Cobros online (+%price:addon_payments.monthly%€), Asistente de voz (+%price:addon_voice_assistant.monthly%€), Facturación (+%price:addon_invoicing.monthly%€), Facturación certificada (+%price:addon_invoicing_certified.monthly%€), Bandeja de correo (+%price:addon_email_inbox.monthly%€) y, solo para negocios de citas, Bonos de sesiones (+%price:addon_session_bonos.monthly%€). Puedes empezar con el plan base y añadir módulos cuando los necesites, sin cambiar de plan. Las reservas online (página pública de reservas con enlace para compartir), el Communication Hub, las encuestas y los informes ya vienen incluidos en el plan base, sin coste adicional. En turismo, además, puedes insertar un widget por actividad en tu web activando el módulo Widget de reservas (hoy 0 €)."
     },
     {
       "question": "¿Qué incluye el módulo Asistente con IA?",
       "answer": "El chat con IA en la web de tu negocio y las respuestas automáticas por WhatsApp (estas últimas requieren también el módulo WhatsApp). Cuesta %price:addon_ai_assistant.monthly%€/mes o %price:addon_ai_assistant.yearly%€/año e incluye 100 conversaciones al mes. En la web, una conversación es una sesión de chat en la que el cliente escribe; en WhatsApp, cuenta una conversación por cliente y día. Si se agotan las conversaciones del mes, las que ya están abiertas siguen funcionando, los nuevos visitantes de tu web no ven el chat y los mensajes nuevos de WhatsApp llegan a la bandeja de tu equipo sin respuesta automática. El contador se reinicia el día 1 de cada mes."
+    },
+    {
+      "question": "¿Qué incluye el módulo Bonos de sesiones?",
+      "answer": "Es un módulo para negocios de citas (plan Servicios) y cuesta %price:addon_session_bonos.monthly%€/mes o %price:addon_session_bonos.yearly%€/año. Creas bonos de varias sesiones de un servicio (por ejemplo, 10 sesiones), con su precio y su caducidad, y tu equipo los vende al cliente desde el panel; cada cita pagada con el bono descuenta una sesión y el saldo se ve en la ficha del cliente. Si se cancela la cita, la sesión vuelve al bono; si el cliente no se presenta, tú decides si se descuenta, y el cliente recibe un aviso por email antes de que el bono caduque. Los bonos no se venden online y el cliente no puede canjearlos por su cuenta en la página de reservas: la venta y el canje los hace tu equipo."
     },
     {
       "question": "¿Hay algún coste oculto?",

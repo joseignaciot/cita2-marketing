@@ -17,11 +17,13 @@ describe('own prices (src/content/pricing.json)', () => {
       addon_invoicing: 29,
       addon_invoicing_certified: 42,
       addon_email_inbox: 29,
+      addon_session_bonos: 9,
     });
   });
 
   it('fills price tokens and rejects unknown ones', () => {
     assert.equal(fillPrices('%price:restaurant.monthly% €'), '39 €');
+    assert.equal(fillPrices('%price:addon_session_bonos.yearly% €'), '90 €');
     assert.throws(() => fillPrices('%price:nope.monthly%'), /Unknown price token/);
   });
 });

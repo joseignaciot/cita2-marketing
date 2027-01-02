@@ -54,6 +54,9 @@ const modules = [
   `Asistente con IA: +${prices.addon_ai_assistant.monthly} €/mes, 100 conversaciones al mes`,
   `SMS: +${prices.addon_sms.monthly} €/mes (requiere cuenta de Twilio propia)`,
   `Cobros online: +${prices.addon_payments.monthly} €/mes`,
+  ...(plan === 'service_business'
+    ? [`Bonos de sesiones: +${prices.addon_session_bonos.monthly} €/mes (venta y canje desde el panel)`]
+    : []),
 ];
 
 const schema = {

@@ -3,7 +3,7 @@ import { prices } from '../lib/pricing.js';
 // PricingV2 - Modular pricing section
 // Own prices come from src/content/pricing.json
 import Icon from './Icon.astro';
-import { Scissors, UtensilsCrossed, Mountain, MessageCircle, CreditCard, Smartphone, Lock, X, Infinity as InfinityIcon, Check, Phone, FileText, ShieldCheck, Inbox, Bot } from '@lucide/astro';
+import { Scissors, UtensilsCrossed, Mountain, MessageCircle, CreditCard, Smartphone, Lock, X, Infinity as InfinityIcon, Check, Phone, FileText, ShieldCheck, Inbox, Bot, Ticket } from '@lucide/astro';
 
 const pricing = prices;
 
@@ -97,6 +97,12 @@ const addons = [
     icon: Inbox,
     name: 'Bandeja de correo',
     features: ['Correo del negocio conectado', 'Presupuestos creados desde el email'],
+  },
+  {
+    key: 'addon_session_bonos' as const,
+    icon: Ticket,
+    name: 'Bonos de sesiones',
+    features: ['Solo para negocios de citas (plan Servicios)', 'Bonos de varias sesiones con precio y caducidad', 'Venta y canje desde el panel, por tu equipo'],
   },
 ];
 
