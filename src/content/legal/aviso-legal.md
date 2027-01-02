@@ -46,7 +46,7 @@ The Movie Virtual S.L. no se hace responsable de:
 
 ## 6. Legislación aplicable y jurisdicción
 
-Las presentes condiciones se rigen e interpretan conforme a la legislación española. Para la resolución de cualquier controversia derivada del uso del Sitio Web, las partes se someten a la jurisdicción de los Juzgados y Tribunales de Santiago de Compostela, salvo que la normativa de consumo aplicable establezca fuero distinto.
+Las presentes condiciones se rigen e interpretan conforme a la legislación española. Para la resolución de cualquier controversia derivada del uso del Sitio Web, las partes se someten a la jurisdicción de los Juzgados y Tribunales de Donostia - San Sebastián, salvo que la normativa de consumo aplicable establezca fuero distinto.
 
 ## 7. Modificaciones
 
