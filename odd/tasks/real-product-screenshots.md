@@ -44,4 +44,4 @@ Sectors: `peluquerias estetica fisioterapia clinicas dentistas veterinarias tatu
 - Left as is: the drawn chat demo in `turismo.astro` (`#chat-ia`); unused `.mockup-frame` CSS.
 
 ## Next step
-Push and PR wait for the owner.
+PR open: https://github.com/joseignaciot/cita2-marketing/pull/6 (branch rebased on main, build passing; no CI checks configured). Merge and deploy wait for the owner.
