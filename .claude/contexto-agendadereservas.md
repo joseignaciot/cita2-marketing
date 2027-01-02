@@ -6,11 +6,11 @@
 ## Negocio
 
 - **Producto:** Agenda de Reservas — SaaS español de gestión de citas y reservas online.
-- **Titular:** Tecelia Solutions S.L. — Santiago de Compostela, España. Fundada en 2023.
+- **Titular:** The Movie Virtual S.L. — Santiago de Compostela, España. Fundada en 2023.
 - **Web:** https://agendadereservas.com
 - **Contacto:** hola@agendadereservas.com · soporte@agendadereservas.com (respuesta < 2h en horario laboral, en español)
 - **Idioma:** español (es-ES). Mercado objetivo del sitio: España. **Cuota de suscripción en EUR** (ver `pricing.json`).
-- **Producto multi-moneda / multi-país.** El software opera con cualquier moneda y pasarela según el cliente (p. ej. clientes en Chile usan **CLP** y **WEBPAY**; en España, **EUR** y **Stripe**). ⚠️ Por eso NUNCA afirmar que "solo funciona en EUR" o "solo en España": la cuota de AdR está en EUR para el mercado español, pero el motor de reservas y los cobros soportan otras monedas. El argumento "factura desde España con IVA" es correcto porque se refiere a cómo **Tecelia S.L. factura su suscripción** al negocio español.
+- **Producto multi-moneda / multi-país.** El software opera con cualquier moneda y pasarela según el cliente (p. ej. clientes en Chile usan **CLP** y **WEBPAY**; en España, **EUR** y **Stripe**). ⚠️ Por eso NUNCA afirmar que "solo funciona en EUR" o "solo en España": la cuota de AdR está en EUR para el mercado español, pero el motor de reservas y los cobros soportan otras monedas. El argumento "factura desde España con IVA" es correcto porque se refiere a cómo **The Movie Virtual S.L. factura su suscripción** al negocio español.
 - **Diferenciador clave:** cuota mensual fija **sin comisiones por reserva** (vs TheFork/Booksy que cobran comisión), alojado en la UE y conforme al RGPD, soporte en español.
 
 ### Planes

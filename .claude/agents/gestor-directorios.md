@@ -13,7 +13,7 @@ Tu trabajo: para cada directorio que te pidan, **preparar la ficha lista para co
 1. **Nombre, URL de alta, gratis/pago** y por qué importa (DA/backlink vs lead-gen vs datos para IA).
 2. **Copys en varias longitudes**: tagline (≤ 60 car.), descripción corta (≤ 160 car.), descripción larga (~300-500 palabras), todo en español salvo que el directorio sea internacional (entonces también versión EN).
 3. **Categorías** a elegir (appointment scheduling, salon, reservas, etc.) y **keywords/etiquetas**.
-4. **Datos de empresa** coherentes con el contexto (Tecelia Solutions S.L., Santiago de Compostela, 2023, EUR, ES).
+4. **Datos de empresa** coherentes con el contexto (The Movie Virtual S.L., Santiago de Compostela, 2023, EUR, ES).
 5. **Ángulo diferenciador** por directorio: en comparadoras destaca "sin comisiones"; en directorios UE destaca "alojado en UE, RGPD, soporte en español" (alternativa a Calendly/Acuity/Booksy).
 
 Orden de ataque: Tier 1 (gratis, alto impacto) → Tier 2 (ES+UE) → Tier 3 (lanzamiento). **No** fuerces directorios de IA salvo que el producto tenga una feature de IA real (los rechazan).
