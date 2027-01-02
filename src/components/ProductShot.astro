@@ -1,0 +1,74 @@
+---
+// Real app screenshots: desktop shot in a browser frame, booking page in a phone frame.
+// With both, the phone overlaps the browser (and stacks below it on small screens).
+import { Picture } from 'astro:assets';
+import { shot, type ShotName } from '../lib/productShots';
+
+interface Props {
+  panel?: ShotName;
+  reserva?: ShotName;
+  /** Above-the-fold hero image: load eagerly with high priority. */
+  priority?: boolean;
+  /** `sizes` of the desktop shot. */
+  sizes?: string;
+  class?: string;
+}
+
+const {
+  panel,
+  reserva,
+  priority = false,
+  sizes = '(min-width: 1280px) 600px, (min-width: 1024px) 46vw, 92vw',
+  class: className = '',
+} = Astro.props;
+
+const desktop = panel ? shot(panel) : undefined;
+const phone = reserva ? shot(reserva) : undefined;
+const both = Boolean(desktop && phone);
+const loading = priority ? 'eager' : 'lazy';
+---
+
+<div class:list={['relative', both && 'sm:pb-10 sm:pr-6', className]}>
+  {desktop && (
+    <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-2xl dark:border-gray-700">
+      <div class="flex gap-1.5 border-b border-gray-200 bg-gray-100 px-3 py-2 dark:border-gray-700 dark:bg-gray-800" aria-hidden="true">
+        <span class="h-2.5 w-2.5 rounded-full bg-red-400"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-yellow-400"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-green-400"></span>
+      </div>
+      <Picture
+        src={desktop.src}
+        alt={desktop.alt}
+        formats={['avif', 'webp']}
+        fallbackFormat="webp"
+        widths={[480, 768, 1120, 1600, 2048]}
+        sizes={sizes}
+        loading={loading}
+        fetchpriority={priority ? 'high' : 'auto'}
+        decoding="async"
+        class="block h-auto w-full"
+      />
+    </div>
+  )}
+  {phone && (
+    <div
+      class:list={[
+        'mx-auto overflow-hidden rounded-[1.75rem] border-[6px] border-gray-900 bg-gray-900 shadow-2xl dark:border-gray-700',
+        both ? 'relative -mt-8 w-40 sm:absolute sm:bottom-0 sm:right-0 sm:mt-0 sm:w-[24%]' : 'w-full max-w-[280px]',
+      ]}
+    >
+      <Picture
+        src={phone.src}
+        alt={phone.alt}
+        formats={['avif', 'webp']}
+        fallbackFormat="webp"
+        widths={[240, 360, 560, 780]}
+        sizes={both ? '160px' : '268px'}
+        loading={loading}
+        fetchpriority={priority && !desktop ? 'high' : 'auto'}
+        decoding="async"
+        class="block h-auto w-full rounded-[1.4rem]"
+      />
+    </div>
+  )}
+</div>

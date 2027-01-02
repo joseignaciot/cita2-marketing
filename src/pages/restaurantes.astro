@@ -7,7 +7,7 @@ import HeroV2 from '../components/HeroV2.astro';
 import Features from '../components/Features.astro';
 import PricingV2 from '../components/PricingV2.astro';
 import FAQ from '../components/FAQ.astro';
-import DashboardMockup from '../components/DashboardMockup.astro';
+import ProductShot from '../components/ProductShot.astro';
 import '../styles/apple-design.css';
 
 // Contenido editable desde el CMS → public/admin → Páginas de Sector → Restaurantes
@@ -73,6 +73,7 @@ const schema = {
   <main>
     <HeroV2
       sector="restaurantes"
+      soloReserva
       title={heroTitle}
       subtitle={heroSubtitle}
       ctaText="Prueba gratis 15 días"
@@ -85,10 +86,10 @@ const schema = {
       <div class="container-apple">
         <div class="text-center max-w-2xl mx-auto mb-10">
           <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-3">Así gestionas tus reservas</h2>
-          <p class="text-gray-600">Turnos, aforo de sala y reservas de grupos en un panel claro. Datos de ejemplo.</p>
+          <p class="text-gray-600">Plano de sala, mesas ocupadas y reservadas, y avisos de alergias en un panel claro. Datos de ejemplo.</p>
         </div>
-        <div class="max-w-3xl mx-auto">
-          <DashboardMockup sector="restaurantes" />
+        <div class="max-w-5xl mx-auto">
+          <ProductShot panel="restaurantes-panel" sizes="(min-width: 1072px) 1024px, 92vw" />
         </div>
       </div>
     </section>

@@ -10,7 +10,7 @@ import FAQ from '../components/FAQ.astro';
 import CTA from '../components/CTA.astro';
 
 import content from '../content/sectors/estetica.json';
-import DashboardMockup from '../components/DashboardMockup.astro';
+import ProductShot from '../components/ProductShot.astro';
 import Icon from '../components/Icon.astro';
 import { Check, TriangleAlert, X } from '@lucide/astro';
 
@@ -49,7 +49,9 @@ const schema = {
   <Header />
   
   <main>
-    <Hero 
+    <Hero
+      sector="estetica"
+      soloReserva
       title={heroTitle}
       subtitle={heroSubtitle}
       ctaText="Prueba gratis 15 días"
@@ -62,10 +64,10 @@ const schema = {
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-10">
           <h2 class="text-3xl font-bold text-gray-900 mb-3">Así gestionas tu centro de estética</h2>
-          <p class="text-gray-600">Cabinas, reservas y recordatorios de tratamientos en un solo panel. Datos de ejemplo.</p>
+          <p class="text-gray-600">Profesionales, tratamientos y huecos libres en una sola agenda. Datos de ejemplo.</p>
         </div>
-        <div class="max-w-3xl mx-auto">
-          <DashboardMockup sector="estetica" />
+        <div class="max-w-5xl mx-auto">
+          <ProductShot panel="estetica-panel" sizes="(min-width: 1072px) 1024px, 92vw" />
         </div>
       </div>
     </section>

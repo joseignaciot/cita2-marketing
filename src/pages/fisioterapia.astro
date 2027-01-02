@@ -7,7 +7,7 @@ import Features from '../components/Features.astro';
 import Pricing from '../components/Pricing.astro';
 import FAQ from '../components/FAQ.astro';
 import CTA from '../components/CTA.astro';
-import DashboardMockup from '../components/DashboardMockup.astro';
+import ProductShot from '../components/ProductShot.astro';
 
 import content from '../content/sectors/fisioterapia.json';
 
@@ -46,7 +46,9 @@ const schema = {
   <Header />
   
   <main>
-    <Hero 
+    <Hero
+      sector="fisioterapia"
+      soloReserva
       title={heroTitle}
       subtitle={heroSubtitle}
       ctaText="Prueba gratis 15 días"
@@ -59,10 +61,10 @@ const schema = {
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-10">
           <h2 class="text-3xl font-bold text-gray-900 mb-3">Así gestionas tu centro de fisioterapia</h2>
-          <p class="text-gray-600">Boxes, sesiones e historial de pacientes en un panel claro. Datos de ejemplo.</p>
+          <p class="text-gray-600">Las sesiones de cada profesional y los huecos libres en una agenda clara. Datos de ejemplo.</p>
         </div>
-        <div class="max-w-3xl mx-auto">
-          <DashboardMockup sector="fisioterapia" />
+        <div class="max-w-5xl mx-auto">
+          <ProductShot panel="fisioterapia-panel" sizes="(min-width: 1072px) 1024px, 92vw" />
         </div>
       </div>
     </section>

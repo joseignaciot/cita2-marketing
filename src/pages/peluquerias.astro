@@ -8,7 +8,7 @@ import FAQ from '../components/FAQ.astro';
 import CTA from '../components/CTA.astro';
 import Footer from '../components/Footer.astro';
 import content from '../content/sectors/peluquerias.json';
-import DashboardMockup from '../components/DashboardMockup.astro';
+import ProductShot from '../components/ProductShot.astro';
 import Icon from '../components/Icon.astro';
 import { Check, TriangleAlert, X } from '@lucide/astro';
 
@@ -49,6 +49,8 @@ const schema = {
   
   <main>
     <Hero
+      sector="peluquerias"
+      soloReserva
       title={heroTitle}
       subtitle={heroSubtitle}
       ctaText="Prueba gratis 15 días"
@@ -60,10 +62,10 @@ const schema = {
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-10">
           <h2 class="text-3xl font-bold text-gray-900 mb-3">Así gestionas tu peluquería</h2>
-          <p class="text-gray-600">Agenda, recordatorios y la ficha de cada cliente en un panel claro. Datos de ejemplo.</p>
+          <p class="text-gray-600">La agenda de cada profesional, los huecos libres y las citas pagadas de un vistazo. Datos de ejemplo.</p>
         </div>
-        <div class="max-w-3xl mx-auto">
-          <DashboardMockup sector="peluquerias" />
+        <div class="max-w-5xl mx-auto">
+          <ProductShot panel="peluquerias-panel" sizes="(min-width: 1072px) 1024px, 92vw" />
         </div>
       </div>
     </section>
