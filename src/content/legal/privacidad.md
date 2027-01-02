@@ -7,7 +7,7 @@ lastUpdated: 2026-04-01
 ## 1. Responsable del tratamiento
 
 * **Responsable:** The Movie Virtual SL.
-* **Domicilio:** Avenida Carlos I, Donostia-San Sebastián España
+* **Domicilio:** Avenida Carlos I, 10, 20011 Donostia - San Sebastián, España
 * **Email de contacto:** soporte@agendadereservas.com
 
 ## 2. Datos que recopilamos
