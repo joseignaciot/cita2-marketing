@@ -6,7 +6,7 @@
 ## Negocio
 
 - **Producto:** Agenda de Reservas — SaaS español de gestión de citas y reservas online.
-- **Titular:** The Movie Virtual S.L. — Santiago de Compostela, España. Fundada en 2023.
+- **Titular:** The Movie Virtual S.L. — NIF B20693172, Avenida Carlos I, 10, 20011 Donostia - San Sebastián, España. Fundada en 2023.
 - **Web:** https://agendadereservas.com
 - **Contacto:** hola@agendadereservas.com · soporte@agendadereservas.com (respuesta < 2h en horario laboral, en español)
 - **Idioma:** español (es-ES). Mercado objetivo del sitio: España. **Cuota de suscripción en EUR** (ver `pricing.json`).

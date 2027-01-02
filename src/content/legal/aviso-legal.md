@@ -9,7 +9,8 @@ lastUpdated: "2026-04-01"
 En cumplimiento con el deber de información recogido en el artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico (LSSI-CE), se informa:
 
 - **Razón social:** The Movie Virtual S.L.
-- **Domicilio:** Santiago de Compostela, España
+- **NIF:** B20693172
+- **Domicilio:** Avenida Carlos I, 10, 20011 Donostia - San Sebastián, España
 - **Actividad:** Desarrollo y comercialización de software de gestión de citas para negocios
 - **Sitio web:** agendadereservas.com
 - **Email de contacto:** hola@agendadereservas.com
