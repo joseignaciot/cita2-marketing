@@ -41,7 +41,9 @@ const {
 const our = prices[plan];
 const canonicalUrl = `https://agendadereservas.com/vs/${slug}/`;
 const included = [
-  'Página de reservas y widget para tu web',
+  plan === ('tourism_activities' as string)
+    ? 'Página de reservas y widget por actividad para tu web (módulo Widget de reservas, hoy 0 €)'
+    : 'Página de reservas propia con enlace para compartir',
   'Usuarios ilimitados',
   'Sin comisiones por reserva',
   'Recordatorios por email',
