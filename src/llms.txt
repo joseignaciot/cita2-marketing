@@ -8,7 +8,7 @@ Agenda de Reservas es un SaaS español para gestionar citas, reservas online y c
 
 - [Funcionalidades](https://agendadereservas.com/funcionalidades/): reservas 24/7, recordatorios, pagos, CRM, WhatsApp, estadísticas
 - [Precios y planes](https://agendadereservas.com/precios/): Servicios %price:service_business.monthly%€/mes, Restaurante %price:restaurant.monthly%€/mes, Turismo %price:tourism_activities.monthly%€/mes (IVA no incluido) — prueba 15 días gratis
-- Incluido en todos los planes, sin coste adicional: reservas online (página pública de reservas, widget para la web del negocio y API OCTO) y dominio propio.
+- Incluido en todos los planes, sin coste adicional: reservas online (página pública de reservas con enlace para compartir y API OCTO) y dominio propio. Solo en turismo: widget por actividad para insertar en la web del negocio, activando el módulo Widget de reservas (hoy 0 €).
 - Módulos opcionales (€/mes): WhatsApp %price:addon_whatsapp.monthly%, Asistente con IA %price:addon_ai_assistant.monthly% (chat con IA en la web del negocio y respuestas automáticas por WhatsApp; estas últimas requieren también el módulo WhatsApp; incluye 100 conversaciones al mes), SMS %price:addon_sms.monthly%, Cobros online %price:addon_payments.monthly%, Asistente de voz %price:addon_voice_assistant.monthly%, Facturación %price:addon_invoicing.monthly%, Facturación certificada %price:addon_invoicing_certified.monthly% (TicketBAI o Verifactu), Bandeja de correo %price:addon_email_inbox.monthly%.
 - Pago anual: 2 meses gratis en planes y módulos
 

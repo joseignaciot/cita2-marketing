@@ -69,10 +69,11 @@
       "id": "reservas-online",
       "icon": "globe",
       "name": "Reservas online",
-      "description": "Página pública de reservas, widget para insertar en tu web y API OCTO. Sin coste adicional.",
+      "description": "Página pública de reservas con enlace para compartir y API OCTO, sin coste adicional. En turismo, además, widget por actividad para tu web (módulo Widget de reservas, hoy 0 €).",
       "highlights": [
         "Página pública de reservas",
-        "Widget para insertar en tu web",
+        "Enlace de reservas para compartir",
+        "Widget por actividad (turismo)",
         "API OCTO"
       ]
     },
@@ -242,7 +243,7 @@
     },
     {
       "question": "¿Los módulos add-on son obligatorios?",
-      "answer": "No. Todos los módulos son opcionales: WhatsApp (+%price:addon_whatsapp.monthly%€), Asistente con IA (+%price:addon_ai_assistant.monthly%€), SMS (+%price:addon_sms.monthly%€), Cobros online (+%price:addon_payments.monthly%€), Asistente de voz (+%price:addon_voice_assistant.monthly%€), Facturación (+%price:addon_invoicing.monthly%€), Facturación certificada (+%price:addon_invoicing_certified.monthly%€) y Bandeja de correo (+%price:addon_email_inbox.monthly%€). Puedes empezar con el plan base y añadir módulos cuando los necesites, sin cambiar de plan. Las reservas online (página pública de reservas y widget para tu web), el Communication Hub, las encuestas y los informes ya vienen incluidos en el plan base, sin coste adicional."
+      "answer": "No. Todos los módulos son opcionales: WhatsApp (+%price:addon_whatsapp.monthly%€), Asistente con IA (+%price:addon_ai_assistant.monthly%€), SMS (+%price:addon_sms.monthly%€), Cobros online (+%price:addon_payments.monthly%€), Asistente de voz (+%price:addon_voice_assistant.monthly%€), Facturación (+%price:addon_invoicing.monthly%€), Facturación certificada (+%price:addon_invoicing_certified.monthly%€) y Bandeja de correo (+%price:addon_email_inbox.monthly%€). Puedes empezar con el plan base y añadir módulos cuando los necesites, sin cambiar de plan. Las reservas online (página pública de reservas con enlace para compartir), el Communication Hub, las encuestas y los informes ya vienen incluidos en el plan base, sin coste adicional. En turismo, además, puedes insertar un widget por actividad en tu web activando el módulo Widget de reservas (hoy 0 €)."
     },
     {
       "question": "¿Qué incluye el módulo Asistente con IA?",
